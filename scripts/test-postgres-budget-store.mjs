@@ -156,7 +156,7 @@ let idCounter = 0;
 const store = createPostgresBudgetStore({
   pool,
   clock: () => now,
-  uuid: () => [UUID_A, UUID_B, UUID_C, "44444444-4444-4444-8444-444444444444"][idCounter++],
+  uuid: () => `aaaaaaaa-aaaa-4aaa-8aaa-${String(++idCounter).padStart(12, "0")}`,
   reservationTtlMs: 60_000
 });
 
