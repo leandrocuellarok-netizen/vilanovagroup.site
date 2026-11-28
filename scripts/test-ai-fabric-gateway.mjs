@@ -14,7 +14,7 @@ const BASE_REQUEST = {
 const PROMPT = Array(3000).fill("specific").join(" ");
 
 function makeDependencies(overrides = {}) {
-  const calls = { generated: 0, reserved: 0, settled: [], quality: 0 };
+  const calls = { generated: 0, reserved: 0, settled: [], quality: 0, maxCostUsd: null };
   const dependencies = {
     config: {
       allowedOrigins: ["https://app.example"],
@@ -38,7 +38,8 @@ function makeDependencies(overrides = {}) {
     provider: {
       maxCostEnforced: true,
       estimateMaximumCost: async () => 0.8,
-      generate: async () => {
+      generate: async ({ maxCostUsd } = {}) => {
+        calls.maxCostUsd = maxCostUsd;
         calls.generated += 1;
         return {
           text: PROMPT,
@@ -197,6 +198,7 @@ async function payload(response) {
   assert.equal(response.headers.get("cache-control"), "no-store, max-age=0");
   assert.equal(calls.reserved, 1);
   assert.equal(calls.generated, 1);
+  assert.equal(calls.maxCostUsd, 0.8, "provider hard cap must equal the reserved estimate, not the broader request ceiling");
   assert.equal(calls.quality, 1);
   assert.equal(calls.settled.length, 1);
   assert.equal(calls.settled[0].outcome, "completed");

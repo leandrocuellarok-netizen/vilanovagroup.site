@@ -307,7 +307,7 @@ export function createAiFabricHandler(dependencies = {}) {
         request: payload,
         requestId,
         signal,
-        maxCostUsd: ceilingUsd
+        maxCostUsd: maximumCostUsd
       });
     } catch {
       try {
