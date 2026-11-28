@@ -70,7 +70,9 @@ function validateResponse(value){
       assert.ok(value.usage&&value.model_reference,"model output must include usage and non-secret model reference");
       assert.ok(value.usage.input_tokens>=0&&value.usage.output_tokens>=0);
       assert.ok(value.usage.estimated_cost_usd>=0&&value.usage.budget_ceiling_usd>0);
-      assert.ok(["within_limit","stopped_before_generation","stopped_during_generation"].includes(value.usage.budget_state));
+      assert.ok(["within_limit","stopped_before_generation","stopped_during_generation","pending_reconciliation"].includes(value.usage.budget_state));
+      if(value.usage.actual_cost_usd===null)assert.equal(value.usage.budget_state,"pending_reconciliation","unknown actual cost must remain pending reconciliation");
+      else assert.equal(value.usage.budget_state,"within_limit","a reconciled ready response must report its settled budget state");
       assert.ok(value.model_reference.provider_id&&value.model_reference.model_id);
     }
   }else{
@@ -104,6 +106,9 @@ for(const depth of [3000,4500,6000]){
   assert.equal(validateResponse(modelResponse),true);
   assert.throws(()=>validateResponse({...modelResponse,word_count:depth-1}));
 }
+const pendingReconciliationResponse={...baseResponse,generation_mode:"model_gateway",model_connected:true,english_prompt:Array(3000).fill("specific").join(" "),word_count:3000,quality:{intent_preserved:true,target_attained:true,factuality_guardrails_included:true},model_reference:{provider_id:"approved-provider",model_id:"approved-model"},usage:{input_tokens:100,output_tokens:3000,estimated_cost_usd:0.25,actual_cost_usd:null,budget_ceiling_usd:1,budget_state:"pending_reconciliation"}};
+assert.equal(validateResponse(pendingReconciliationResponse),true);
+assert.throws(()=>validateResponse({...pendingReconciliationResponse,usage:{...pendingReconciliationResponse.usage,budget_state:"within_limit"}}));
 assert.throws(()=>validateResponse({...baseResponse,model_connected:true}));
 assert.throws(()=>validateResponse({...baseResponse,quality:{...baseResponse.quality,target_attained:true}}));
 assert.throws(()=>validateResponse({...baseResponse,api_key:"synthetic-secret"}));

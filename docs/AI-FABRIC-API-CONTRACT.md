@@ -98,7 +98,7 @@ All monetary limits are server-side configuration, not client input.
 - Reserve budget atomically before dispatch so concurrent requests cannot overspend the same balance.
 - Enforce input/output token ceilings, per-user and per-IP rate limits, concurrency limits and upstream timeouts.
 - Support cancellation; stop generation when the user cancels or the configured ceiling is reached.
-- Record estimated and actual cost when the provider exposes reliable usage data. Do not invent missing usage.
+- Record estimated and actual cost when the provider exposes reliable usage data. Do not invent missing usage. If actual cost is not yet available, return `actual_cost_usd: null` with `budget_state: pending_reconciliation`; never label an unreconciled charge `within_limit`.
 - Keep automatic credit purchases, auto-recharge and paid account creation disabled. A provider pilot requires explicit authorization and a written spend cap.
 
 ## 6. Quality gates

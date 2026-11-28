@@ -422,7 +422,7 @@ export function createAiFabricHandler(dependencies = {}) {
         estimated_cost_usd: usage.estimatedCostUsd,
         actual_cost_usd: actualCostUsd,
         budget_ceiling_usd: ceilingUsd,
-        budget_state: "within_limit"
+        budget_state: actualCostUsd === null ? "pending_reconciliation" : "within_limit"
       }
     }, 200);
   };

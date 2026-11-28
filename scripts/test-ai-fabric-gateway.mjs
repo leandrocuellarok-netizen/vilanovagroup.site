@@ -206,6 +206,25 @@ async function payload(response) {
       maxCostEnforced: true,
       estimateMaximumCost: async () => 0.8,
       generate: async () => ({
+        text: PROMPT,
+        usage: { inputTokens: 1200, outputTokens: 3000, estimatedCostUsd: 0.6, actualCostUsd: null },
+        modelReference: { providerId: "approved-provider", modelId: "approved-model-v1" }
+      })
+    }
+  });
+  const response = await createAiFabricHandler(dependencies)(request());
+  const body = await payload(response);
+  assert.equal(response.status, 200);
+  assert.equal(body.usage.actual_cost_usd, null);
+  assert.equal(body.usage.budget_state, "pending_reconciliation");
+  assert.equal(calls.settled[0].outcome, "pending_reconciliation");
+}
+{
+  const { dependencies, calls } = makeDependencies({
+    provider: {
+      maxCostEnforced: true,
+      estimateMaximumCost: async () => 0.8,
+      generate: async () => ({
         text: Array(2999).fill("short").join(" "),
         usage: { inputTokens: 100, outputTokens: 2999, estimatedCostUsd: 0.5, actualCostUsd: 0.4 },
         modelReference: { providerId: "approved-provider", modelId: "approved-model" }

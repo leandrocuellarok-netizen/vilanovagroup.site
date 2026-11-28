@@ -165,7 +165,8 @@
           "enum": [
             "within_limit",
             "stopped_before_generation",
-            "stopped_during_generation"
+            "stopped_during_generation",
+            "pending_reconciliation"
           ]
         }
       }
@@ -503,6 +504,66 @@
         "required": [
           "error_code"
         ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "usage": {
+            "properties": {
+              "actual_cost_usd": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "actual_cost_usd"
+            ]
+          }
+        },
+        "required": [
+          "usage"
+        ]
+      },
+      "then": {
+        "properties": {
+          "usage": {
+            "properties": {
+              "budget_state": {
+                "const": "pending_reconciliation"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "usage": {
+            "properties": {
+              "actual_cost_usd": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "actual_cost_usd"
+            ]
+          }
+        },
+        "required": [
+          "usage"
+        ]
+      },
+      "then": {
+        "properties": {
+          "usage": {
+            "properties": {
+              "budget_state": {
+                "const": "within_limit"
+              }
+            }
+          }
+        }
       }
     }
   ]

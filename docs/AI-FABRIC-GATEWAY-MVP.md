@@ -23,7 +23,7 @@ Regression suite: scripts/test-ai-fabric-gateway.mjs
 8. Atomically reserve the estimated maximum against the user's/global budget.
 9. Call the provider with a signal combining client disconnect and timeout, plus a server-owned maximum cost. The provider adapter owns its secret and must enforce its own output-token ceiling.
 10. Run a deterministic local quality gate for intent preservation, English output and factuality guardrails.
-11. Reconcile the budget reservation before returning the prompt. A missing actual-cost figure remains pending reconciliation; an unknown upstream outcome is not silently released.
+11. Reconcile the budget reservation before returning the prompt. A missing actual-cost figure remains pending reconciliation; an unknown upstream outcome is not silently released. A ready response must expose `usage.budget_state: pending_reconciliation` while actual cost is null, never `within_limit`.
 12. Return a no-store response. No prompt content is written to logs or persisted by this module.
 
 ## Dependency contract
