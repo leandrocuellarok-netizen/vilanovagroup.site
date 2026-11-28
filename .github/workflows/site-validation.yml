@@ -52,6 +52,8 @@ jobs:
         run: node scripts/test-postgres-budget-read-model.mjs
       - name: Run AI Fabric profitability regression tests
         run: node scripts/test-ai-fabric-profitability.mjs
+      - name: Run AI Fabric illustrative price-floor regression tests
+        run: node scripts/test-ai-fabric-pricing-model.mjs
       - name: Validate evidence ledger
         run: node scripts/validate-evidence-ledger.mjs
       - name: Run evidence ledger regression tests
