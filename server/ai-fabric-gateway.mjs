@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 
 const REQUEST_KEYS = new Set([
   "task",
@@ -60,7 +60,7 @@ function validateRequest(value) {
   for (const key of Object.keys(value)) {
     if (!REQUEST_KEYS.has(key)) issues.push({ field: key, code: "unknown_property" });
   }
-  for (const key of ["task", "category", "source_language", "output_language", "target_word_count", "retention_mode"]) {
+  for (const key of ["task", "category", "source_language", "output_language", "target_word_count", "retention_mode", "client_request_id"]) {
     if (!(key in value)) issues.push({ field: key, code: "required" });
   }
   if (typeof value.task !== "string" || !value.task.trim() || value.task.length > 1200) {
@@ -139,6 +139,18 @@ function isNonNegativeNumber(value) {
 
 function isNonNegativeInteger(value) {
   return Number.isSafeInteger(value) && value >= 0;
+}
+
+function canonicalize(value) {
+  if (Array.isArray(value)) return "[" + value.map(canonicalize).join(",") + "]";
+  if (value && typeof value === "object") {
+    return "{" + Object.keys(value).sort().map(key => JSON.stringify(key) + ":" + canonicalize(value[key])).join(",") + "}";
+  }
+  return JSON.stringify(value);
+}
+
+function fingerprintRequest(value) {
+  return createHash("sha256").update(canonicalize(value)).digest("hex");
 }
 
 export function createAiFabricHandler(dependencies = {}) {
@@ -274,7 +286,8 @@ export function createAiFabricHandler(dependencies = {}) {
       reservation = await dependencies.reserveBudget({
         principalId: principal.id,
         requestId,
-        clientRequestId: payload.client_request_id || null,
+        clientRequestId: payload.client_request_id,
+        requestFingerprint: fingerprintRequest(payload),
         amountUsd: maximumCostUsd,
         ceilingUsd
       });
@@ -282,6 +295,8 @@ export function createAiFabricHandler(dependencies = {}) {
       return contractFailure("unavailable", requestId, payload.target_word_count, "upstream_unavailable", clock);
     }
     if (!reservation || reservation.reserved !== true || typeof reservation.reservationId !== "string" || !reservation.reservationId.trim()) {
+      if (reservation?.reason === "duplicate_request") return apiError(409, "duplicate_request", requestId);
+      if (reservation?.reason === "idempotency_key_reused") return apiError(409, "idempotency_key_reused", requestId);
       return contractFailure("budget_exceeded", requestId, payload.target_word_count, "budget_ceiling", clock);
     }
 

@@ -10,7 +10,8 @@
     "source_language",
     "output_language",
     "target_word_count",
-    "retention_mode"
+    "retention_mode",
+    "client_request_id"
   ],
   "properties": {
     "task": {

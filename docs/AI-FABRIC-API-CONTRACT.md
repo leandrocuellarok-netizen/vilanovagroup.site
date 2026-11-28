@@ -28,6 +28,7 @@ The executable server-side core is server/ai-fabric-gateway.mjs. Its framework-n
       "output_language": "en",
       "target_word_count": 4500,
       "retention_mode": "ephemeral",
+      "client_request_id": "11111111-1111-4111-8111-111111111111",
       "constraints": ["Argentina", "No invented market data"]
     }
 
@@ -36,6 +37,10 @@ Allowed categories are image, writing, business, report, spreadsheet, automation
 The interface accepts a single Spanish sentence or short brief (maximum 1,200 characters). Constraints are optional and limited to 20 short entries. Target depths are exactly 3,000, 4,500 or 6,000 words.
 
 The client cannot submit a provider, model, API key, bearer token, callback URL, tool permission, arbitrary budget or retention override. Unknown properties are rejected.
+
+### Idempotency and duplicate-charge protection
+
+Every gateway request requires a UUID `client_request_id`. Generate it once for each deliberate Generate action and reuse it for transport retries; create a new UUID only for a new user-initiated generation. The server computes a stable SHA-256 fingerprint from the validated request and passes both values to the budget store. The store must atomically enforce uniqueness on `(principalId, clientRequestId)`: the same key and same fingerprint returns `duplicate_request`; the same key with a different fingerprint returns `idempotency_key_reused`. Both return HTTP 409 before provider dispatch and must not reserve or spend budget again. The current gateway intentionally does not persist prompt output for replay, so a duplicate response is not replayed; the client must surface the conflict rather than silently retrying with a fresh key.
 
 ## 2. Honest response modes
 
@@ -71,7 +76,7 @@ A ready response must include the exact returned word count. A model gateway res
 | HTTP status | Meaning | Required behavior |
 |---|---|---|
 | 200 | Ready or one clarification question | Return schema-valid response; do not fabricate missing inputs |
-| 409 | Configured budget ceiling reached | Return budget_exceeded; do not return partial prompt as complete |
+| 409 | Budget ceiling or duplicate idempotency key | Return budget_exceeded, duplicate_request or idempotency_key_reused; never dispatch a duplicate generation |
 | 422 | Invalid request | Return field-level validation errors without echoing secrets |
 | 429 | User/global rate limit reached | Include a bounded Retry-After; do not retry indefinitely |
 | 503 | No approved provider or upstream unavailable | Return unavailable; retain no prompt and do not fall back to an undisclosed provider |
@@ -95,7 +100,7 @@ All monetary limits are server-side configuration, not client input.
 
 - Set a hard per-request USD ceiling and a monthly/global ceiling before enabling a provider.
 - Estimate cost from the selected model and requested output size before generation where pricing data is available.
-- Reserve budget atomically before dispatch so concurrent requests cannot overspend the same balance.
+- Require a UUID idempotency key and reserve budget atomically before dispatch. Enforce a unique `(principalId, clientRequestId)` claim with a stable request fingerprint so concurrent retries cannot double-charge or change the meaning of an existing key.
 - Enforce input/output token ceilings, per-user and per-IP rate limits, concurrency limits and upstream timeouts.
 - Support cancellation; stop generation when the user cancels or the configured ceiling is reached.
 - Record estimated and actual cost when the provider exposes reliable usage data. Do not invent missing usage. If actual cost is not yet available, return `actual_cost_usd: null` with `budget_state: pending_reconciliation`; never label an unreconciled charge `within_limit`.

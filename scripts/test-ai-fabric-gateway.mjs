@@ -8,7 +8,8 @@ const BASE_REQUEST = {
   source_language: "es",
   output_language: "en",
   target_word_count: 3000,
-  retention_mode: "ephemeral"
+  retention_mode: "ephemeral",
+  client_request_id: UUID
 };
 const PROMPT = Array(3000).fill("specific").join(" ");
 
@@ -296,6 +297,46 @@ async function payload(response) {
   const body = await payload(response);
   assert.equal(response.status, 503);
   assert.equal(body.status, "unavailable");
+}
+
+{
+  const { dependencies, calls } = makeDependencies();
+  const { client_request_id, ...missingKeyRequest } = BASE_REQUEST;
+  const response = await createAiFabricHandler(dependencies)(request(missingKeyRequest));
+  assert.equal(response.status, 422);
+  assert.equal((await payload(response)).error.code, "invalid_request");
+  assert.equal(calls.reserved, 0);
+  assert.equal(calls.generated, 0);
+}
+{
+  const { dependencies, calls } = makeDependencies();
+  const response = await createAiFabricHandler(dependencies)(request({ ...BASE_REQUEST, client_request_id: "not-a-uuid" }));
+  assert.equal(response.status, 422);
+  assert.equal(calls.reserved, 0);
+}
+{
+  const fingerprints = [];
+  const { dependencies } = makeDependencies({
+    reserveBudget: async value => {
+      fingerprints.push(value.requestFingerprint);
+      return { reserved: true, reservationId: "reservation-fingerprint-test" };
+    }
+  });
+  const reordered = Object.fromEntries(Object.entries(BASE_REQUEST).reverse());
+  await createAiFabricHandler(dependencies)(request(BASE_REQUEST));
+  await createAiFabricHandler(dependencies)(request(reordered));
+  assert.match(fingerprints[0], /^[a-f0-9]{64}$/);
+  assert.equal(fingerprints[0], fingerprints[1], "request fingerprint must not depend on JSON property order");
+}
+for (const reason of ["duplicate_request", "idempotency_key_reused"]) {
+  const { dependencies, calls } = makeDependencies({
+    reserveBudget: async () => ({ reserved: false, reason })
+  });
+  const response = await createAiFabricHandler(dependencies)(request());
+  assert.equal(response.status, 409);
+  assert.equal((await payload(response)).error.code, reason);
+  assert.equal(calls.generated, 0, "duplicate idempotency claims must never reach the provider");
+  assert.equal(calls.quality, 0);
 }
 
 assert.equal(UUID.length, 36);

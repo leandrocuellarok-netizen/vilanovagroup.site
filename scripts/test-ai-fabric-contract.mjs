@@ -16,6 +16,7 @@ assert.deepEqual(requestSchema.properties.target_word_count.enum,[3000,4500,6000
 assert.equal(requestSchema.properties.source_language.const,"es");
 assert.equal(requestSchema.properties.output_language.const,"en");
 assert.equal(requestSchema.properties.retention_mode.const,"ephemeral");
+assert.ok(requestSchema.required.includes("client_request_id"),"Billable requests require an idempotency key");
 assert.ok(!("provider" in requestSchema.properties)&&!("model" in requestSchema.properties)&&!("api_key" in requestSchema.properties),"Clients must not select providers or submit credentials");
 assert.ok(responseSchema.allOf.some(rule=>rule.if?.properties?.generation_mode?.const==="model_gateway"),"Model output needs a dedicated conditional contract");
 assert.ok(responseSchema.allOf.some(rule=>rule.if?.properties?.generation_mode?.const==="prototype_template"),"Prototype output needs a separate honest conditional contract");
@@ -85,10 +86,12 @@ function validateResponse(value){
   return true;
 }
 
-const baseRequest={task:"Quiero organizar un proceso de selección para un equipo comercial.",category:"custom",source_language:"es",output_language:"en",target_word_count:3000,retention_mode:"ephemeral"};
+const baseRequest={task:"Quiero organizar un proceso de selección para un equipo comercial.",category:"custom",source_language:"es",output_language:"en",target_word_count:3000,retention_mode:"ephemeral",client_request_id:"11111111-1111-4111-8111-111111111111"};
 for(const category of requestSchema.properties.category.enum){
   for(const depth of requestSchema.properties.target_word_count.enum)assert.equal(validateRequest({...baseRequest,category,target_word_count:depth}),true);
 }
+assert.throws(()=>validateRequest(({client_request_id,...requestWithoutIdempotency}=baseRequest,requestWithoutIdempotency)));
+assert.throws(()=>validateRequest({...baseRequest,client_request_id:"not-a-uuid"}));
 assert.throws(()=>validateRequest({...baseRequest,task:"   "}));
 assert.throws(()=>validateRequest({...baseRequest,task:"x".repeat(1201)}));
 assert.throws(()=>validateRequest({...baseRequest,source_language:"en"}));

@@ -16,7 +16,7 @@ Regression suite: scripts/test-ai-fabric-gateway.mjs
 1. Accept POST only.
 2. Require an exact configured HTTPS origin (localhost may be explicitly allowed for development).
 3. Require application/json and enforce a streaming body-size limit before parsing.
-4. Reject unknown properties and validate the Spanish-to-English request contract.
+4. Reject unknown properties, require a UUID `client_request_id`, and validate the Spanish-to-English request contract.
 5. Authenticate the principal and apply a server-side rate limit.
 6. Require a provider adapter that explicitly declares max-cost enforcement.
 7. Estimate the maximum request cost and reject it before dispatch if it exceeds the server-side per-request ceiling.
@@ -32,21 +32,21 @@ The route supplies these server-only dependencies:
 
 - authenticate(request) returns a principal with a stable internal id or null.
 - consumeRateLimit({ principalId, requestId, limit, windowMs }) must be atomic across concurrent requests and return an explicit allowed boolean. Missing or malformed decisions fail closed.
-- reserveBudget({ principalId, requestId, clientRequestId, amountUsd, ceilingUsd }) atomically reserves the maximum estimated cost and must enforce clientRequestId idempotency when supplied.
+- reserveBudget({ principalId, requestId, clientRequestId, requestFingerprint, amountUsd, ceilingUsd }) atomically reserves the maximum estimated cost and must enforce a unique `(principalId, clientRequestId)` claim. The SHA-256 fingerprint is stable across JSON property order. Return `duplicate_request` for a repeated key with the same fingerprint and `idempotency_key_reused` when the same key is presented with a different fingerprint; neither case may dispatch the provider or reserve budget again.
 - settleBudget({ reservationId, requestId, actualCostUsd, outcome }) reconciles a completed, rejected, failed or unknown request. Unknown charges must remain held for reconciliation.
 - provider.maxCostEnforced must be true.
 - provider.estimateMaximumCost({ request }) returns a finite non-negative USD maximum.
 - provider.generate({ request, requestId, signal, maxCostUsd }) returns plain text, token/cost usage and a non-secret model reference. Provider credentials remain inside the adapter.
 - qualityCheck({ request, output, signal }) is a deterministic local check. A paid model-based critic must be separately costed and included in the budget reservation before it is enabled.
 
-The module deliberately has no default authentication, database, budget store, provider, secret, or network client. Missing security dependencies fail closed. The per-request budget ceiling and origin allowlist are server configuration; neither is accepted from the browser.
+The module deliberately has no default authentication, database, budget store, provider, secret, or network client. The idempotency and fingerprint guarantees remain the responsibility of the injected atomic budget-store adapter; this repository includes only synthetic regression coverage for that contract. Missing security dependencies fail closed. The per-request budget ceiling and origin allowlist are server configuration; neither is accepted from the browser.
 
 ## HTTP behavior
 
 - 200: schema-shaped ready response only after the selected word target, quality gate and budget settlement pass.
 - 400 / 413 / 415: malformed JSON, oversized body or wrong content type.
 - 401 / 403: missing authenticated principal or unapproved origin.
-- 409: budget reservation or maximum-cost check fails; no prompt is returned.
+- 409: budget reservation, maximum-cost check or idempotency conflict fails; no prompt is returned and duplicate requests do not reach the provider.
 - 422: request validation fails; errors contain field names and codes, never submitted values.
 - 429: rate limit reached with a bounded Retry-After header.
 - 503: provider, authentication, budget store or upstream is unavailable. No prototype fallback is silently substituted.
