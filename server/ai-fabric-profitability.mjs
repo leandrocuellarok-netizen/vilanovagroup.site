@@ -1,5 +1,5 @@
-const PERIOD_PATTERN = /^(\\d{4})-(0[1-9]|1[0-2])$/;
-const INTEGER_PATTERN = /^(0|[1-9]\\d*)$/;
+const PERIOD_PATTERN = /^(\d{4})-(0[1-9]|1[0-2])$/;
+const INTEGER_PATTERN = /^(0|[1-9]\d*)$/;
 
 export class ProfitabilityError extends Error {
   constructor(message, code = "profitability_error") {
