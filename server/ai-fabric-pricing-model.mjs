@@ -1,4 +1,4 @@
-const INTEGER_PATTERN = /^(0|[1-9]\\d*)$/;
+const INTEGER_PATTERN = /^(0|[1-9][0-9]*)$/;
 const BASIS_POINTS = 10_000n;
 
 export class PricingModelError extends Error {
