@@ -90,7 +90,9 @@ const baseRequest={task:"Quiero organizar un proceso de selección para un equip
 for(const category of requestSchema.properties.category.enum){
   for(const depth of requestSchema.properties.target_word_count.enum)assert.equal(validateRequest({...baseRequest,category,target_word_count:depth}),true);
 }
-assert.throws(()=>validateRequest(({client_request_id,...requestWithoutIdempotency}=baseRequest,requestWithoutIdempotency)));
+const requestWithoutIdempotency={...baseRequest};
+delete requestWithoutIdempotency.client_request_id;
+assert.throws(()=>validateRequest(requestWithoutIdempotency));
 assert.throws(()=>validateRequest({...baseRequest,client_request_id:"not-a-uuid"}));
 assert.throws(()=>validateRequest({...baseRequest,task:"   "}));
 assert.throws(()=>validateRequest({...baseRequest,task:"x".repeat(1201)}));
