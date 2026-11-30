@@ -88,6 +88,44 @@ assert.ok(readFileSync(robotsPath, "utf8").includes("https://vilanovagroup.site/
 const sitemap = readFileSync(sitemapPath, "utf8");
 assert.ok(sitemap.includes("https://vilanovagroup.site/") && sitemap.includes("https://vilanovagroup.site/mapa-ia/"),
   "Sitemap must include both canonical pages");
+assert.equal(readFileSync(resolve(root, "CNAME"), "utf8").trim(), "vilanovagroup.site",
+  "GitHub Pages custom-domain file must remain unchanged");
+assert.ok(!/\bcontact\b/i.test(html), "Obsolete CONTACT labels and styling must not remain in the main page");
+assert.match(html, /@media\s*\(max-width:\s*760px\)/i, "The main page must include a mobile responsive breakpoint");
+assert.ok(!/<img\b(?![^>]*\balt=)[^>]*>/i.test(html), "Every main-page image must have alternative text");
+assert.ok(html.includes("skip-link") && html.includes("data-language") && html.includes("aria-pressed"),
+  "The main page must expose a skip link and accessible language controls");
+const translationSource = html.match(/const translations=(\{[\s\S]*?\});/);
+assert.ok(translationSource, "The main page bilingual dictionary must exist");
+const translations = JSON.parse(translationSource[1]);
+assert.equal(translations["A system."], "Un sistema.", "Spanish translation must cover the split ecosystem heading");
+assert.ok(!Object.hasOwn(translations, "THE ECOSYSTEM") && !Object.hasOwn(translations, "VENTURES"),
+  "Approved section architecture labels must remain in English");
+assert.ok(html.includes('data-hero-word="the"') && html.includes("heroWords") && html.includes("document.documentElement.lang=lang"),
+  "The hero title and document language must switch between English and Spanish");
+assert.ok(html.includes("data-alt-es") && html.includes("taskField.placeholder") &&
+  html.includes('meta[property="og:locale"]') && html.includes("organizationData.textContent=JSON.stringify(schema,null,2)"),
+  "Language switching must update alternative text, input placeholder, social locale and structured data");
+const docLinks = [...html.matchAll(/href="https:\/\/github\.com\/leandrocuellarok-netizen\/vilanovagroup\.site\/blob\/main\/([^"]+)"/g)]
+  .map(([, path]) => path);
+for (const path of docLinks) {
+  assert.ok(existsSync(resolve(root, path)), "Every public documentation link must resolve in the repository: " + path);
+}
+const mapIds = [...mapPage.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => id);
+assert.deepEqual([...new Set(mapIds.filter((id, index) => mapIds.indexOf(id) !== index)], [],
+  "VILANOVA AI MAP page IDs must be unique");
+for (const [, target] of mapPage.matchAll(/href="#([^"]+)"/g)) {
+  assert.ok(mapIds.includes(target), "VILANOVA AI MAP internal link target #" + target + " must exist");
+}
+assert.match(mapPage, /name="description" content="[^"]*VILANOVA AI MAP/i,
+  "VILANOVA AI MAP page SEO description must retain the exact brand name");
+assert.match(mapPage, /property="og:title" content="[^"]*VILANOVA AI MAP/i,
+  "VILANOVA AI MAP page Open Graph title must retain the exact brand name");
+assert.match(mapPage, /@media\s*\(max-width:\s*700px\)/i, "VILANOVA AI MAP page must include a mobile responsive breakpoint");
+assert.ok(!/<img\b(?![^>]*\balt=)[^>]*>/i.test(mapPage), "Every VILANOVA AI MAP image must have alternative text");
+const mapFooter = mapPage.match(/<footer>([\s\S]*?)<\/footer>/i);
+assert.ok(mapFooter && /^\s*<a href="mailto:strategy@vilanovagroup\.site">STRATEGY@VILANOVAGROUP\.SITE<\/a>\s*$/i.test(mapFooter[1]),
+  "VILANOVA AI MAP footer must contain only the strategy email link");
 
 assert.ok(html.includes("INFLUENCE RADAR AI"), "Influence Radar AI module must exist");
 assert.ok(html.includes("VILANOVA AI FABRIC"), "Vilanova AI Fabric module must exist");
