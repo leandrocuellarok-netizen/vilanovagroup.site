@@ -452,10 +452,10 @@ function render(){const lang=document.documentElement.lang==='en'?'en':'es';cons
 render();setInterval(render,1000);new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();</script><script id="vilanova-code-lab">
 (()=>{const html=document.getElementById('lab-html'),css=document.getElementById('lab-css'),js=document.getElementById('lab-js'),preview=document.getElementById('lab-preview'),status=document.getElementById('lab-status');if(!html||!css||!js||!preview)return;
-const initial=[html.value,css.value,js.value];
-function run(){const source='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+css.value.replace(/<\/style/gi,'<\\/style')+'</style></head><body>'+html.value+'<script>'+js.value.replace(/<\/script/gi,'<\\/script')+'<\\/script></body></html>';preview.srcdoc=source;if(status)status.textContent='PREVIEW UPDATED / SANDBOX ACTIVE'}
+const initial=[html.value,css.value,js.value],endScript='</scr'+'ipt>';
+function run(){const safeCss=css.value.replace(/<\\/style/gi,'<\\\\/style'),safeJs=js.value.replace(/<\\/script/gi,'<\\\\/script');const source='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+safeCss+'</style></head><body>'+html.value+'<script>'+safeJs+endScript+'</body></html>';preview.srcdoc=source;if(status)status.textContent='PREVIEW UPDATED / SANDBOX ACTIVE'}
 document.getElementById('lab-run')?.addEventListener('click',run);
-document.getElementById('lab-reset')?.addEventListener('click',()=>{[html.value,css.value,js.value]=initial;run();if(status)status.textContent='EXAMPLE RESTORED'});
+document.getElementById('lab-reset')?.addEventListener('click',()=>{html.value=initial[0];css.value=initial[1];js.value=initial[2];run();if(status)status.textContent='EXAMPLE RESTORED'});
 run();
 })();
 </script></body></html>
