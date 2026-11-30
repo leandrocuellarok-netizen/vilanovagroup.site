@@ -263,6 +263,7 @@ try {
     const result = spawnSync(process.execPath, ["--check", mapTemp], { encoding: "utf8" });
     assert.equal(result.status, 0, "VILANOVA AI MAP inline JavaScript must parse: " + (result.stderr || result.stdout));
   }
+ } finally {
   rmSync(tempDir, { recursive: true, force: true });
 }
 
