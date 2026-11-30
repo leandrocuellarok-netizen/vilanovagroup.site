@@ -253,7 +253,6 @@ try {
     checkedScripts++;
   }
   assert.ok(checkedScripts > 0, "At least one executable inline script must be checked");
-  rmSync(mapTemp, { force: true });
   const mapTemp = join(tempDir, "map-page-inline.js");
   for (const [, attrs, source] of mapPage.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
     if (/type=["']application\/ld\+json["']/i.test(attrs)) {
