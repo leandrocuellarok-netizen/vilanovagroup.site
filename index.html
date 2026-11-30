@@ -46,7 +46,7 @@
 }
 </script>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#090909;--paper:#d9d6cc;--muted:#77766f;--line:#33332f;--acid:#d4ff3f;--mono:'DM Mono',monospace;--sans:'Space Grotesk',sans-serif;--x:50vw;--y:50vh}
 *{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}body{margin:0;background:var(--bg);color:var(--paper);font-family:var(--sans);overflow-x:hidden;cursor:auto}a{color:inherit;text-decoration:none;cursor:pointer}button,summary{cursor:pointer}html.custom-cursor-ready body,html.custom-cursor-ready a,html.custom-cursor-ready button,html.custom-cursor-ready summary{cursor:none}a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--acid);outline-offset:5px}button{font:inherit}.skip-link{position:fixed;z-index:100;top:8px;left:8px;padding:12px 16px;background:var(--acid);color:#090909;font:11px var(--mono);transform:translateY(-160%)}.skip-link:focus{transform:translateY(0)}section[id]{scroll-margin-top:100px}::selection{background:var(--acid);color:#080808}
@@ -140,6 +140,19 @@ footer{border-top-color:#c8ff3650}
 .visual-archive-frame iframe{display:block;width:100%;height:438px;max-width:100%;border:0;background:#111}
 .visual-archive-meta{display:flex;justify-content:space-between;gap:16px;margin-top:16px;color:#777;font:9px var(--mono);letter-spacing:.14em}
 @media(max-width:760px){.visual-archive{padding-top:85px;padding-bottom:65px}.visual-archive-frame{min-height:438px}.visual-archive-frame iframe{height:438px}.visual-archive-meta{flex-direction:column;gap:8px}}
+</style>
+<style id="vilanova-terminal-typography">
+:root{--sans:'Share Tech Mono',monospace;--mono:'Share Tech Mono',monospace;--display:'VT323',monospace}
+body,button,input,textarea,select{font-family:var(--sans)}
+.brand,nav a,.status,.micro,.eyebrow,.num,.scroll,.intel-caption,.media-meta,.media-card-top,.media-placeholder,.media-entities,.media-stamp,.network-plate figcaption,.archive-plate figcaption,.visual-archive-meta,footer a{font-family:var(--mono)}
+.hero h1,.section-head h2,.row h3,.opportunity-panel h3,.media-card h3,.media-report h3,.network-grid h3{font-family:var(--display);font-weight:400;letter-spacing:.015em;line-height:.82;text-transform:uppercase}
+.hero h1{font-size:clamp(76px,14vw,220px);letter-spacing:.005em;text-shadow:2px 0 #ff315b66,-2px 0 #24e8ff66,0 0 22px #ffffff16}
+.hero h1 span{-webkit-text-stroke:1px #d9d6cc}
+.section-head h2{font-size:clamp(58px,9vw,132px);letter-spacing:.01em;text-shadow:1px 0 #ff315b55,-1px 0 #24e8ff55}
+.row h3,.opportunity-panel h3,.media-card h3,.media-report h3,.network-grid h3{letter-spacing:0}
+.hero-bottom p,.eco-text,.opportunity-panel p,.media-intro>p,.media-card p,.media-report p,.network-grid p,.visual-archive-intro{font-family:var(--sans)}
+@media(max-width:760px){.hero h1{font-size:clamp(68px,18vw,128px)}.section-head h2{font-size:clamp(54px,15vw,88px)}}
+@media(prefers-reduced-motion:reduce){.hero h1,.section-head h2{text-shadow:none}}
 </style>
 </head>
 <body>
