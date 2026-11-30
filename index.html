@@ -48,7 +48,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#090909;--paper:#d9d6cc;--muted:#77766f;--line:#33332f;--acid:#d4ff3f;--mono:'DM Mono',monospace;--sans:'Space Grotesk',sans-serif;--x:50vw;--y:50vh}
+:root{--bg:#090909;--paper:#faf1e4;--muted:#77766f;--line:#33332f;--acid:#540511;--mono:'DM Mono',monospace;--sans:'Space Grotesk',sans-serif;--x:50vw;--y:50vh}
 *{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}body{margin:0;background:var(--bg);color:var(--paper);font-family:var(--sans);overflow-x:hidden;cursor:auto}a{color:inherit;text-decoration:none;cursor:pointer}button,summary{cursor:pointer}html.custom-cursor-ready body,html.custom-cursor-ready a,html.custom-cursor-ready button,html.custom-cursor-ready summary{cursor:none}a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--acid);outline-offset:5px}button{font:inherit}.skip-link{position:fixed;z-index:100;top:8px;left:8px;padding:12px 16px;background:var(--acid);color:#090909;font:11px var(--mono);transform:translateY(-160%)}.skip-link:focus{transform:translateY(0)}section[id]{scroll-margin-top:100px}::selection{background:var(--acid);color:#080808}
 #grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:30;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");animation:grain .22s steps(2) infinite}@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(2%,-1%)}50%{transform:translate(-1%,2%)}75%{transform:translate(1%,1%)}100%{transform:translate(-2%,-1%)}}
 #cursor{display:none;position:fixed;z-index:60;left:var(--x);top:var(--y);width:34px;height:34px;border:1px solid var(--acid);border-radius:50%;transform:translate(-50%,-50%) rotate(0deg);pointer-events:none;mix-blend-mode:difference;transition:width .28s cubic-bezier(.2,.8,.2,1),height .28s cubic-bezier(.2,.8,.2,1),border-radius .28s,transform .28s,background .28s;display:grid;place-items:center;color:var(--acid);font:7px var(--mono);letter-spacing:.12em}html.custom-cursor-ready #cursor{display:grid}#cursor:before,#cursor:after{content:'';position:absolute;background:var(--acid);pointer-events:none}#cursor:before{width:1px;height:48px;opacity:.7}#cursor:after{height:1px;width:48px;opacity:.7}#cursor span{position:relative;z-index:1;padding:3px;background:#090909;color:var(--acid)}body.hovering #cursor{width:72px;height:72px;border-radius:2px;transform:translate(-50%,-50%) rotate(45deg);background:#d4ff3f18}#cursor[data-mode="view"]{border-radius:3px;width:54px;height:54px}#cursor[data-mode="view"] span{transform:rotate(-45deg)}#cursor[data-mode="move"]{border-radius:50% 50% 2px 50%;transform:translate(-50%,-50%) rotate(45deg);width:62px;height:62px}#cursor[data-mode="move"] span{transform:rotate(-45deg)}#cursor[data-mode="action"]{width:82px;height:82px;border-radius:50%;background:#d4ff3f;color:#090909}#cursor[data-mode="action"] span{background:transparent;color:#090909}#cursor[data-mode="action"]:before,#cursor[data-mode="action"]:after{background:#090909}
@@ -139,15 +139,31 @@ body,button,input,textarea,select{font-family:var(--sans)}
 @media(prefers-reduced-motion:reduce){.hero h1,.section-head h2{text-shadow:none}}
 </style>
 <style id="vilanova-color-logo">.brand-logo{display:flex;align-items:center;flex:0 0 auto;width:clamp(118px,13vw,190px);height:42px;letter-spacing:0}.brand-logo img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center;filter:none;mix-blend-mode:normal}@media(max-width:760px){.brand-logo{width:clamp(112px,30vw,150px);height:34px}}</style>
-</head>
+<style id="vilanova-burgundy-system">
+:root{--bg:#090706;--paper:#faf1e4;--muted:#b6a69f;--line:#4a2027;--acid:#540511}
+::selection{background:#540511;color:#faf1e4}
+header{border-bottom-color:#540511}
+header .status i,.media-meta i{background:#540511;box-shadow:0 0 14px #540511}
+header nav a:hover,header nav a:focus-visible{color:#c98b95}
+.section-head .micro,.micro,.num,.idx,.kind{color:#b77b85}
+.section-head{border-bottom-color:#540511}
+.row,.media-card,.opportunity-panel,.radar-shell,.fabric-shell{border-color:#63202d}
+.row:hover,.row:focus-within{background:rgba(84,5,17,.22)}
+.opportunity-panel,.media-card-top,.radar-head{border-color:#540511}
+.opportunity-actions a,.evidence-protocol-link{border-color:#540511}
+.opportunity-actions a:hover,.evidence-protocol-link:hover{background:#540511;color:#faf1e4}
+.brand-logo img{filter:drop-shadow(0 0 10px rgba(84,5,17,.38))}
+.home-title{font-family:'VT323',monospace!important;letter-spacing:.025em!important;color:#faf1e4;text-transform:uppercase}
+.home-title:after{content:"";display:block;width:clamp(80px,16vw,210px);height:5px;margin-top:24px;background:#540511}
+</style><style id="home-only">main>section{display:none!important}main>.hero,main>.ticker{display:block!important}main>.hero{min-height:calc(100vh - 90px)}.home-title{font-size:clamp(76px,16vw,220px)!important}</style></head>
 <body>
 <a class="skip-link" href="#main-content">SKIP TO CONTENT</a>
 <div id="reading-progress" role="progressbar" aria-label="Page reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
 <div id="grain" aria-hidden="true"></div><div id="cursor" aria-hidden="true"><span>SCAN</span></div>
-<header><a class="brand brand-logo" href="#top" aria-label="Vilanova Group — back to top"><img src="/assets/LOGOVILANOVAGROUP.png" alt="VILANOVA GROUP" width="220" height="72"></a><div class="status"><i></i>ECOSYSTEM STATUS: IN MOTION</div><nav aria-label="Primary navigation"><a href="#ecosystem">THE ECOSYSTEM</a><a href="#ventures">VENTURES</a><a href="#intelligence">VILANOVA AI MEDIA</a><a href="#ai-solutions">VILANOVA AI SOLUTIONS</a><a href="#network">NETWORK</a></nav><div class="language-switch" role="group" aria-label="Language / Idioma"><button type="button" data-language="es" aria-pressed="true">ES</button><span class="divider">/</span><button type="button" data-language="en" aria-pressed="false">EN</button></div></header>
+<header><a class="brand brand-logo" href="#top" aria-label="Vilanova Group — back to top"><img src="/assets/LOGOVILANOVAGROUP.png" alt="VILANOVA GROUP" width="220" height="72"></a><div class="status"><i></i>ECOSYSTEM STATUS: IN MOTION</div><nav aria-label="Primary navigation"><a href="/ecosistema/">ECOSISTEMA</a><a href="/ventures/">VENTURES</a><a href="/vilanova-ai-media/">VILANOVA AI MEDIA</a><a href="/vilanova-ai-solutions/">VILANOVA AI SOLUTIONS</a><a href="/network/">NETWORK</a></nav><div class="language-switch" role="group" aria-label="Language / Idioma"><button type="button" data-language="es" aria-pressed="true">ES</button><span class="divider">/</span><button type="button" data-language="en" aria-pressed="false">EN</button></div></header>
 <main id="main-content">
 <div class="hero" id="top">
-<div class="hero-copy"><div class="eyebrow">Independent ecosystem / Est. by Leandro A. Cuellar</div><h1><span class="hero-word hero-word-solid" data-hero-word="the">THE</span><span class="indent" data-hero-word="unseen">UNSEEN</span><span class="hero-word hero-word-solid" data-hero-word="ecosystem">ECOSYSTEM</span><span style="font-size:.16em;letter-spacing:.08em;color:var(--acid);vertical-align:top;margin-left:12px">[ VG—001 ]</span></h1></div>
+<div class="hero-copy"><div class="eyebrow">Independent ecosystem / Est. by Leandro A. Cuellar</div><h1 class="home-title">ECOSISTEMA</h1></div>
 <div class="hero-bottom"><p>We connect ideas, ventures, intelligence and people to shape what comes next. A system in constant evolution.</p><div class="scroll">SCROLL TO ENTER</div></div>
 </div>
 <div class="ticker"><span>OBSERVE / QUESTION / CONNECT / BUILD / EVOLVE / OBSERVE / QUESTION / CONNECT / BUILD / EVOLVE / </span></div>
