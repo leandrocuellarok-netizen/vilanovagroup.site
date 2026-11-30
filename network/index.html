@@ -155,12 +155,20 @@ header nav a:hover,header nav a:focus-visible{color:#c98b95}
 .brand-logo img{filter:drop-shadow(0 0 10px rgba(84,5,17,.38))}
 .home-title{font-family:'VT323',monospace!important;letter-spacing:.025em!important;color:#faf1e4;text-transform:uppercase}
 .home-title:after{content:"";display:block;width:clamp(80px,16vw,210px);height:5px;margin-top:24px;background:#540511}
-</style><style id="route-network">main>.hero,main>.ticker{display:none!important}main>section{display:none!important}main>section#network{display:block!important}main{padding-top:70px}header nav a[aria-current="page"]{color:#faf1e4;border-bottom:2px solid #540511;padding-bottom:8px}.route-home{display:inline-flex;margin:22px 0 0;color:#d8b7bb;font:12px 'Share Tech Mono',monospace;letter-spacing:.1em}.route-home:hover{color:#fff}</style></head>
+</style><style id="route-network">main>.hero,main>.ticker{display:none!important}main>section{display:none!important}main>section#network{display:block!important}main{padding-top:70px}header nav a[aria-current="page"]{color:#faf1e4;border-bottom:2px solid #540511;padding-bottom:8px}.route-home{display:inline-flex;margin:22px 0 0;color:#d8b7bb;font:12px 'Share Tech Mono',monospace;letter-spacing:.1em}.route-home:hover{color:#fff}</style><style id="midnight-countdown-style">
+.midnight-countdowns{display:flex;align-items:center;gap:clamp(10px,1.5vw,22px);padding:5px 10px;border-left:1px solid #540511;border-right:1px solid #540511}
+.midnight-counter{display:grid;grid-template-columns:auto auto;column-gap:7px;align-items:center;min-width:110px}
+.midnight-counter .zone{grid-column:1/-1;color:#b77b85;font:9px 'Share Tech Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.midnight-counter .remaining{color:#faf1e4;font:clamp(16px,1.55vw,21px) 'VT323',monospace;letter-spacing:.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.midnight-counter .label{color:#9e8e87;font:8px 'Share Tech Mono',monospace;letter-spacing:.1em}
+@media(max-width:980px){header{flex-wrap:wrap}.midnight-countdowns{order:4;width:100%;justify-content:center;border:0;border-top:1px solid rgba(84,5,17,.6);padding:8px 0}.midnight-counter{min-width:125px}}
+@media(max-width:420px){.midnight-countdowns{gap:14px}.midnight-counter{min-width:0}.midnight-counter .remaining{font-size:18px}}
+</style></head>
 <body>
 <a class="skip-link" href="#main-content">SKIP TO CONTENT</a>
 <div id="reading-progress" role="progressbar" aria-label="Page reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
 <div id="grain" aria-hidden="true"></div><div id="cursor" aria-hidden="true"><span>SCAN</span></div>
-<header><a class="brand brand-logo" href="#top" aria-label="Vilanova Group — back to top"><img src="/assets/LOGOVILANOVAGROUP.png" alt="VILANOVA GROUP" width="220" height="72"></a><div class="status"><i></i>ECOSYSTEM STATUS: IN MOTION</div><nav aria-label="Primary navigation"><a href="/ecosistema/">ECOSISTEMA</a><a href="/ventures/">VENTURES</a><a href="/vilanova-ai-media/">VILANOVA AI MEDIA</a><a href="/vilanova-ai-solutions/">VILANOVA AI SOLUTIONS</a><a href="/network/">NETWORK</a></nav><div class="language-switch" role="group" aria-label="Language / Idioma"><button type="button" data-language="es" aria-pressed="true">ES</button><span class="divider">/</span><button type="button" data-language="en" aria-pressed="false">EN</button></div></header>
+<header><a class="brand brand-logo" href="#top" aria-label="Vilanova Group — back to top"><img src="/assets/LOGOVILANOVAGROUP.png" alt="VILANOVA GROUP" width="220" height="72"></a><div class="midnight-countdowns" aria-label="Countdown to midnight in Buenos Aires and the United States"><div class="midnight-counter" id="buenos-aires"><span class="zone">BUENOS AIRES</span><span class="remaining">--:--:--</span><span class="label">PARA MEDIANOCHE</span></div><div class="midnight-counter" id="usa"><span class="zone">EE.UU. · ESTE</span><span class="remaining">--:--:--</span><span class="label">PARA MEDIANOCHE</span></div></div><nav aria-label="Primary navigation"><a href="/ecosistema/">ECOSISTEMA</a><a href="/ventures/">VENTURES</a><a href="/vilanova-ai-media/">VILANOVA AI MEDIA</a><a href="/vilanova-ai-solutions/">VILANOVA AI SOLUTIONS</a><a href="/network/">NETWORK</a></nav><div class="language-switch" role="group" aria-label="Language / Idioma"><button type="button" data-language="es" aria-pressed="true">ES</button><span class="divider">/</span><button type="button" data-language="en" aria-pressed="false">EN</button></div></header>
 <main id="main-content"><a class="route-home" href="/">← INICIO / ECOSISTEMA</a>
 <div class="hero" id="top">
 <div class="hero-copy"><div class="eyebrow">Independent ecosystem / Est. by Leandro A. Cuellar</div><h1 class="home-title">ECOSISTEMA</h1></div>
@@ -369,4 +377,13 @@ function setLanguage(lang){const spanish=lang==='es';for(const [node,source] of 
 document.querySelectorAll('[data-language]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.language)));setLanguage('es');
 })();
 </script>
-</body></html>
+<script id="midnight-countdown-script">
+(()=>{const root=document.querySelector('.midnight-countdowns');if(!root)return;
+const zones=[{id:'buenos-aires',zone:'America/Argentina/Buenos_Aires',es:'BUENOS AIRES',en:'BUENOS AIRES'},{id:'usa',zone:'America/New_York',es:'EE.UU. · ESTE',en:'USA · EASTERN'}];
+const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'UTC',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+function parts(date,tz){return Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'}).formatToParts(date).filter(p=>p.type!=='literal').map(p=>[p.type,Number(p.value)]))}
+function nextMidnight(now,tz){const p=parts(now,tz);const localAsUtc=Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second);const offset=localAsUtc-Math.floor(now.getTime()/1000)*1000;let target=Date.UTC(p.year,p.month-1,p.day+1,0,0,0)-offset;let check=parts(new Date(target),tz);if(check.hour!==0||check.minute!==0){target+=((24-check.hour)%24)*3600000-check.minute*60000-check.second*1000;}return target}
+function render(){const lang=document.documentElement.lang==='en'?'en':'es';const now=new Date();zones.forEach(z=>{const el=root.querySelector('#'+z.id);if(!el)return;let ms=Math.max(0,nextMidnight(now,z.zone)-now.getTime());let total=Math.floor(ms/1000);const h=Math.floor(total/3600),m=Math.floor(total%3600/60),sec=total%60;el.querySelector('.zone').textContent=lang==='es'?z.es:z.en;el.querySelector('.remaining').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');el.querySelector('.label').textContent=lang==='es'?'PARA MEDIANOCHE':'TO MIDNIGHT';});}
+render();setInterval(render,250);new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script></body></html>
