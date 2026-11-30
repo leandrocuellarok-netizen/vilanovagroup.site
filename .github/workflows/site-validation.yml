@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   validate:
-    name: Validate the English site and intelligence tooling
+    name: Validate the bilingual site and intelligence tooling
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
