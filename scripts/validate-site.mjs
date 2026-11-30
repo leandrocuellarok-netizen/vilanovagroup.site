@@ -51,9 +51,43 @@ for (const [, target] of html.matchAll(/href="#([^"]+)"/g)) {
   assert.ok(idSet.has(target), "Internal link target #" + target + " must exist");
 }
 
-const mailto = [...html.matchAll(/mailto:([^"'?]+)/g)].map(([, address]) => address);
+const mailto = [...new Set([...html.matchAll(/mailto:([^"'?]+)/g)].map(([, address]) => address))];
 assert.deepEqual(mailto, ["strategy@vilanovagroup.site"], "The only contact channel must be the approved strategy email");
-// Footer presentation is intentionally kept minimal; the approved strategy email is the only contact channel.
+const footerMatch = html.match(/<footer>([\s\S]*?)<\/footer>/i);
+assert.ok(footerMatch, "A footer must exist");
+assert.match(footerMatch[1], /^\s*<a href="mailto:strategy@vilanovagroup\.site">STRATEGY@VILANOVAGROUP\.SITE<\/a>\s*$/i,
+  "The footer must contain only the strategy email link");
+assert.ok(html.includes("VILANOVA AI MAP"), "The VILANOVA AI MAP brand must appear in the main page");
+assert.ok(html.includes('href="/mapa-ia/"'), "The main page must link to the approved VILANOVA AI MAP route");
+assert.match(html, /name="description" content="[^"]*VILANOVA AI MAP/i, "Main SEO description must retain VILANOVA AI MAP");
+assert.match(html, /property="og:title" content="[^"]*VILANOVA AI MAP/i, "Open Graph title must retain VILANOVA AI MAP");
+assert.match(html, /name="twitter:title" content="[^"]*VILANOVA AI MAP/i, "Twitter title must retain VILANOVA AI MAP");
+assert.ok(html.includes('meta[property="og:description"]') && html.includes('meta[name="twitter:description"]'),
+  "Language switching must update social descriptions");
+const organizationJson = html.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/i);
+assert.ok(organizationJson, "Organization structured data must exist");
+const organizationData = JSON.parse(organizationJson[1]);
+assert.equal(organizationData.employee.name, "Erica M. Acosta", "Structured data must use Erica's full approved name");
+assert.equal(organizationData.employee.jobTitle, "General Coordinator", "Structured data must identify the General Coordinator role");
+assert.equal(organizationData.areaServed.name, "Provincia de Buenos Aires, Argentina", "Structured data must state the supported geographic area");
+assert.equal(organizationData.subjectOf.url, "https://vilanovagroup.site/mapa-ia/", "Structured data must point to the approved VILANOVA AI MAP route");
+const mapPagePath = resolve(root, "mapa-ia/index.html");
+assert.ok(existsSync(mapPagePath), "The /mapa-ia/ route must resolve to a GitHub Pages index file");
+const mapPage = readFileSync(mapPagePath, "utf8");
+assert.match(mapPage, /<html lang="en"/i, "The VILANOVA AI MAP page must declare its initial language");
+assert.ok(mapPage.includes("VILANOVA AI MAP"), "The map route must preserve the exact brand name");
+assert.ok(mapPage.includes('rel="canonical" href="https://vilanovagroup.site/mapa-ia/"'), "The map route must declare its canonical URL");
+assert.ok(mapPage.includes("does not currently display a live cadastral map") && mapPage.includes("NO LIVE PARCEL FEED"),
+  "The map route must disclose that live cadastral data is not connected");
+assert.ok(mapPage.includes("aria-pressed") && mapPage.includes("prefers-reduced-motion:reduce") && mapPage.includes("focus-visible"),
+  "The map route must preserve keyboard focus, language-state and reduced-motion accessibility");
+const robotsPath = resolve(root, "robots.txt");
+const sitemapPath = resolve(root, "sitemap.xml");
+assert.ok(existsSync(robotsPath) && existsSync(sitemapPath), "Robots policy and XML sitemap must exist");
+assert.ok(readFileSync(robotsPath, "utf8").includes("https://vilanovagroup.site/sitemap.xml"), "Robots policy must expose the sitemap");
+const sitemap = readFileSync(sitemapPath, "utf8");
+assert.ok(sitemap.includes("https://vilanovagroup.site/") && sitemap.includes("https://vilanovagroup.site/mapa-ia/"),
+  "Sitemap must include both canonical pages");
 
 assert.ok(html.includes("INFLUENCE RADAR AI"), "Influence Radar AI module must exist");
 assert.ok(html.includes("VILANOVA AI FABRIC"), "Vilanova AI Fabric module must exist");
@@ -219,7 +253,17 @@ try {
     checkedScripts++;
   }
   assert.ok(checkedScripts > 0, "At least one executable inline script must be checked");
-} finally {
+  rmSync(mapTemp, { force: true });
+  const mapTemp = join(tempDir, "map-page-inline.js");
+  for (const [, attrs, source] of mapPage.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    if (/type=["']application\/ld\+json["']/i.test(attrs)) {
+      JSON.parse(source);
+      continue;
+    }
+    writeFileSync(mapTemp, source, "utf8");
+    const result = spawnSync(process.execPath, ["--check", mapTemp], { encoding: "utf8" });
+    assert.equal(result.status, 0, "VILANOVA AI MAP inline JavaScript must parse: " + (result.stderr || result.stdout));
+  }
   rmSync(tempDir, { recursive: true, force: true });
 }
 
