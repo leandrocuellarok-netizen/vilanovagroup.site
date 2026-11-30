@@ -112,7 +112,7 @@ for (const path of docLinks) {
   assert.ok(existsSync(resolve(root, path)), "Every public documentation link must resolve in the repository: " + path);
 }
 const mapIds = [...mapPage.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => id);
-assert.deepEqual([...new Set(mapIds.filter((id, index) => mapIds.indexOf(id) !== index)], [],
+assert.deepEqual([...new Set(mapIds.filter((id, index) => mapIds.indexOf(id) !== index))], [],
   "VILANOVA AI MAP page IDs must be unique");
 for (const [, target] of mapPage.matchAll(/href="#([^"]+)"/g)) {
   assert.ok(mapIds.includes(target), "VILANOVA AI MAP internal link target #" + target + " must exist");
