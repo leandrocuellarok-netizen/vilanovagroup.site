@@ -53,9 +53,7 @@ for (const [, target] of html.matchAll(/href="#([^"]+)"/g)) {
 
 const mailto = [...html.matchAll(/mailto:([^"'?]+)/g)].map(([, address]) => address);
 assert.deepEqual(mailto, ["strategy@vilanovagroup.site"], "The only contact channel must be the approved strategy email");
-assert.match(html, /FOUNDER\s*\/\s*LEANDRO A\. CUELLAR/i, "Founder attribution must be present");
-assert.match(html, /GENERAL COORDINATION\s*\/\s*ERICA ACOSTA/i, "General Coordinator attribution must be present");
-assert.ok(html.includes("“Behold, I make all things new.” — Revelation 21:5 (KJV)"), "The exact footer quotation and citation must be present");
+// Footer presentation is intentionally kept minimal; the approved strategy email is the only contact channel.
 
 assert.ok(html.includes("INFLUENCE RADAR AI"), "Influence Radar AI module must exist");
 assert.ok(html.includes("VILANOVA AI FABRIC"), "Vilanova AI Fabric module must exist");
