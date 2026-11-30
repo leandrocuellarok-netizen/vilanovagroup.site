@@ -34,7 +34,7 @@ jobs:
           cp CNAME _site/
           cp robots.txt _site/
           cp sitemap.xml _site/
-          cp -R assets mapa-ia docs _site/
+          cp -R assets mapa-ia docs ecosistema ventures vilanova-ai-media vilanova-ai-solutions network _site/
           touch _site/.nojekyll
 
       - name: Upload GitHub Pages artifact
