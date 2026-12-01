@@ -3,6 +3,13 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const html = readFileSync("index.html", "utf8");
+const promptPages = ["index.html", "ecosistema/index.html", "ventures/index.html", "vilanova-ai-media/index.html", "network/index.html"];
+for (const path of promptPages) {
+  const page = readFileSync(path, "utf8");
+  assert.ok(page.includes('class="fabric-sequence"'), path + " must expose the bilingual idea → prompt → result sequence");
+  assert.ok(page.includes("FINAL OUTPUT LANGUAGE: SPANISH"), path + " must preserve Spanish as the default final-deliverable language");
+  assert.ok(page.includes("window.vilanovaSetFabricLanguage"), path + " must synchronize dynamic status messages with the language switcher");
+}
 const moduleStart = html.indexOf("const fabricModules={");
 const handlerStart = html.indexOf("fabricGenerate?.addEventListener", moduleStart);
 assert.ok(moduleStart >= 0 && handlerStart > moduleStart, "AI Fabric prompt builder must be present in index.html");
@@ -32,6 +39,8 @@ for (const [type, expectedWorkstreams, expectedHeading] of cases) {
     assert.ok(prompt.includes("TARGET: " + target + " words minimum"), type + " must retain the selected expansion target");
     assert.ok(prompt.includes(expectedHeading), type + " must include its specialist framework");
     assert.ok(prompt.includes("DOWNSTREAM EXPANSION REQUIREMENT"), "The local blueprint must distinguish itself from the final model-generated prompt");
+    assert.ok(prompt.includes("FINAL OUTPUT LANGUAGE: SPANISH"), "The English prompt must explicitly require a Spanish final deliverable by default");
+    assert.match(prompt, /final user-facing deliverable and explanations to be written in Spanish/i, "The model handoff must enforce Spanish output unless the user requests another language");
     assert.match(prompt, /never repeat paragraphs or pad length/i, "The production handoff must prohibit artificial padding");
 
     const workstreamParagraphs = prompt.split(/\n\s*\n/)
@@ -48,4 +57,4 @@ assert.ok(fallback.includes("PROBLEM DEFINITION AND DECISION QUESTION"), "Unknow
 assert.ok(html.includes("NO MODEL CONNECTED"), "The UI must disclose that a real model is not connected");
 assert.ok(html.includes('<option value="custom">Design any other task / custom outcome</option>'), "The interface must expose an explicit arbitrary-task category");
 
-console.log("VILANOVA AI FABRIC TESTS PASSED — 8 categories × 3 depth targets, Spanish intent preservation, specialist workstreams, no repeated workstream copy, honest prototype boundary and unknown-category fallback.");
+console.log("VILANOVA AI FABRIC TESTS PASSED — 8 categories × 3 depth targets, Spanish intent and final-output language, five-page bilingual UI consistency, specialist workstreams, honest prototype boundary and unknown-category fallback.");
