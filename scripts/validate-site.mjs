@@ -119,10 +119,10 @@ assert.ok(mapPage.includes("aria-pressed") && mapPage.includes("prefers-reduced-
   "The map route must preserve keyboard focus, language-state and reduced-motion accessibility");
 assert.ok(mapPage.includes('id="yellow-native-pointer"') && mapPage.includes("body{cursor:url('/assets/yellow-pointer.svg') 3 2,auto!important}"), "The VILANOVA AI MAP route must use the standard yellow arrow cursor");
 const sectionRoutes = [
-  { path: "ecosistema/index.html", url: "https://vilanovagroup.site/ecosistema/", href: "/ecosistema/", label: "ECOSISTEMA" },
-  { path: "ventures/index.html", url: "https://vilanovagroup.site/ventures/", href: "/ventures/", label: "VENTURES" },
-  { path: "vilanova-ai-media/index.html", url: "https://vilanovagroup.site/vilanova-ai-media/", href: "/vilanova-ai-media/", label: "VILANOVA AI MEDIA" },
-  { path: "network/index.html", url: "https://vilanovagroup.site/network/", href: "/network/", label: "NETWORK" }
+  { path: "ecosistema/index.html", url: "https://vilanovagroup.site/ecosistema/", href: "/ecosistema/", label: "THE ECOSYSTEM", heroTitle: "THE ECOSYSTEM", heroTitleEs: "EL ECOSISTEMA", heroEyebrow: "SYSTEM ARCHITECTURE / EST. BY LEANDRO A. CUELLAR", heroEyebrowEs: "ARQUITECTURA DEL SISTEMA / FUNDADO POR LEANDRO A. CUELLAR", heroIntro: "We connect ideas, ventures, intelligence and people to shape what comes next. A system in constant evolution.", heroIntroEs: "Conectamos ideas, iniciativas, inteligencia y personas para dar forma a lo que viene. Un sistema en constante evolución." },
+  { path: "ventures/index.html", url: "https://vilanovagroup.site/ventures/", href: "/ventures/", label: "VENTURES", heroTitle: "VENTURES", heroTitleEs: "INICIATIVAS", heroEyebrow: "SELECTED INITIATIVES / CULTURE · MEDIA · EDUCATION", heroEyebrowEs: "INICIATIVAS SELECCIONADAS / CULTURA · MEDIOS · EDUCACIÓN", heroIntro: "A portfolio of initiatives and institutional projects across culture, media, civic work, education and brand identity.", heroIntroEs: "Un portafolio de iniciativas y proyectos institucionales en cultura, medios, acción ciudadana, educación e identidad de marca." },
+  { path: "vilanova-ai-media/index.html", url: "https://vilanovagroup.site/vilanova-ai-media/", href: "/vilanova-ai-media/", label: "VILANOVA AI MEDIA", heroTitle: "SIGNALS", heroTitleEs: "SEÑALES", heroEyebrow: "MEDIA RESEARCH / GROUPS · FORMATS · SIGNALS", heroEyebrowEs: "INVESTIGACIÓN DE MEDIOS / GRUPOS · FORMATOS · SEÑALES", heroIntro: "An editorial research space for technology, media signals and influence.", heroIntroEs: "Un espacio editorial de investigación sobre tecnología, señales de medios e influencia." },
+  { path: "network/index.html", url: "https://vilanovagroup.site/network/", href: "/network/", label: "NETWORK", heroTitle: "NETWORK", heroTitleEs: "RED", heroEyebrow: "RELATIONSHIP INFRASTRUCTURE / EXCHANGE · CONNECTION · EXPANSION", heroEyebrowEs: "INFRAESTRUCTURA DE RELACIONES / INTERCAMBIO · CONEXIÓN · EXPANSIÓN", heroIntro: "A thematic view of exchange, connection and expansion across people, ideas and initiatives within VILANOVA GROUP.", heroIntroEs: "Una mirada temática al intercambio, la conexión y la expansión entre personas, ideas e iniciativas de VILANOVA GROUP." }
 ];
 for (const route of sectionRoutes) {
   const pagePath = resolve(root, route.path);
@@ -142,6 +142,17 @@ for (const route of sectionRoutes) {
   const pageNav = navStart >= 0 && navEnd >= 0 ? page.slice(navStart, navEnd + 6) : "";
   assert.ok(pageNav, "Each section must expose primary navigation: " + route.path);
   assert.ok(pageNav.includes(`<a href="${route.href}" aria-current="page">`), "The current section must be identified in navigation: " + route.path);
+  assert.ok(pageNav.includes(`>${route.label}</a>`), "The primary navigation must use the approved English section label: " + route.path);
+  const translationsStart = page.indexOf("const translations=");
+  const translationsEnd = page.indexOf("const original=new Map();", translationsStart);
+  const translations = translationsStart >= 0 && translationsEnd > translationsStart ? page.slice(translationsStart, translationsEnd) : "";
+  for (const [english, spanish] of [[route.heroTitle, route.heroTitleEs], [route.heroEyebrow, route.heroEyebrowEs], [route.heroIntro, route.heroIntroEs], ["THE ECOSYSTEM", "EL ECOSISTEMA"], ["VENTURES", "INICIATIVAS"], ["NETWORK", "RED"], ["← HOME / THE ECOSYSTEM", "← INICIO / EL ECOSISTEMA"]]) {
+    assert.ok(translations.includes(JSON.stringify(english) + ":" + JSON.stringify(spanish)), "The section must translate its hero and navigation label: " + route.path + " / " + english);
+  }
+  assert.ok(page.includes(`<h1 class="home-title">${route.heroTitle}</h1>`), "Each section must have its own editorial hero heading: " + route.path);
+  assert.ok(page.includes(`<div class="eyebrow">${route.heroEyebrow}</div>`), "Each section must have its own technical hero eyebrow: " + route.path);
+  assert.ok(page.includes(`<div class="hero-bottom"><p>${route.heroIntro}</p>`), "Each section must have its own descriptive hero introduction: " + route.path);
+  assert.ok(page.includes('<a class="route-home" href="/">← HOME / THE ECOSYSTEM</a>'), "Each section must use the bilingual home breadcrumb: " + route.path);
   assert.ok(pageNav.includes('href="/#ai-solutions"'), "VILANOVA AI SOLUTIONS must link to its homepage anchor: " + route.path);
   assert.ok(page.includes('<div id="cursor" aria-hidden="true"><span>SCAN</span></div>') && page.includes('id="yellow-native-pointer"') && page.includes("body{cursor:url('/assets/yellow-pointer.svg') 3 2,auto!important}") && page.includes("#cursor{display:none!important}"), "Every primary section must use the standard yellow arrow cursor: " + route.path);
   assert.ok(!pageNav.includes("/vilanova-ai-solutions/"), "Navigation must not link to the removed standalone AI Solutions route: " + route.path);
