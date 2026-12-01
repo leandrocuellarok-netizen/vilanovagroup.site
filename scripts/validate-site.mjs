@@ -288,7 +288,8 @@ assert.ok(html.includes('<div class="hero-ambient" aria-hidden="true"><img src="
 assert.ok(html.includes('<div id="cursor" aria-hidden="true"><span>SCAN</span></div>') && html.includes('id="yellow-native-pointer"') && html.includes("body{cursor:url('/assets/yellow-pointer.svg') 3 2,auto!important}") && html.includes("#cursor{display:none!important}"), "The homepage must use a standard yellow arrow and hide the legacy cursor overlay");
 assert.ok(html.includes('id="hero-ambient-motion"') && html.includes("@keyframes yellow-horse-run") &&
   html.includes("@media(prefers-reduced-motion:reduce)"), "The yellow horse must move when allowed and remain static for reduced-motion users");
-assert.ok(html.includes("yellow-horse.svg") && html.includes("#f2cf35"), "The hero horse artwork must retain its approved yellow SVG treatment");
+const horseArtwork = readFileSync(resolve(root, "assets/yellow-horse.svg"), "utf8");
+assert.ok(html.includes("yellow-horse.svg") && horseArtwork.includes("#f2cf35"), "The hero horse artwork must retain its approved yellow SVG treatment");
 assert.ok(existsSync(resolve(root, "assets/yellow-horse.svg")) && existsSync(resolve(root, "assets/yellow-pointer.svg")), "The original hero horse and yellow pointer SVG assets must exist in the repository");
 assert.ok(!html.includes('<img src="/assets/yellow-horse-cursor.svg"'), "The legacy horse cursor artwork must not be used as the active pointer");
 assert.ok(html.includes("hero-ambient img{animation:none!important;transform:none!important}"), "The horse background must fall back to a static image when reduced motion is requested");
