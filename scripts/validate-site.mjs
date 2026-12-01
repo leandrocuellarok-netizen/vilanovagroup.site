@@ -136,14 +136,17 @@ const opportunityPages = [
   { path: "ecosistema/index.html", page: readFileSync(resolve(root, "ecosistema/index.html"), "utf8") }
 ];
 for (const entry of opportunityPages) {
-  const actionPanel = entry.page.match(/<div class="opportunity-actions">([\\s\\S]*?)<\\/div>/i);
-  assert.ok(actionPanel, "The real-estate opportunity action panel must exist on " + entry.path);
-  const actionHrefs = [...actionPanel[1].matchAll(/<a\\b[^>]*href="([^"]+)"/gi)].map(([, href]) => href);
+  const actionStart = entry.page.indexOf('<div class="opportunity-actions">');
+  const actionEnd = entry.page.indexOf("</div>", actionStart);
+  assert.ok(actionStart >= 0 && actionEnd > actionStart,
+    "The real-estate opportunity action panel must exist on " + entry.path);
+  const actionMarkup = entry.page.slice(actionStart, actionEnd + 6);
+  const actionHrefs = [...actionMarkup.matchAll(/<a\b[^>]*href="([^"]+)"/gi)].map(([, href]) => href);
   assert.equal(actionHrefs.length, 2, "The opportunity panel must expose exactly two clear next steps on " + entry.path);
   assert.equal(actionHrefs[0], "/mapa-ia/", "The research route must remain the secondary action on " + entry.path);
-  assert.match(actionHrefs[1], /^mailto:strategy@vilanovagroup\\.site\\?subject=/i,
+  assert.ok(actionHrefs[1].startsWith("mailto:strategy@vilanovagroup.site?subject="),
     "The primary conversation action must use the approved strategy email on " + entry.path);
-  assert.ok(actionPanel[1].includes("EXPLORE VILANOVA AI MAP") && actionPanel[1].includes("START A CONVERSATION"),
+  assert.ok(actionMarkup.includes("EXPLORE VILANOVA AI MAP") && actionMarkup.includes("START A CONVERSATION"),
     "The opportunity actions must retain their explicit labels on " + entry.path);
 }
 assert.ok(editorialCss.includes("#ecosystem .opportunity-actions a::before") &&
