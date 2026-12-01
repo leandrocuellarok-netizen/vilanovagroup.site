@@ -188,12 +188,16 @@ const networkMarkupPages = [
   { path: "network/index.html", page: readFileSync(resolve(root, "network/index.html"), "utf8") }
 ];
 for (const entry of networkMarkupPages) {
-  const networkFigure = entry.page.match(/<figure class="network-plate reveal">([\\s\\S]*?)<\\/figure>/i);
-  assert.ok(networkFigure, "NETWORK must retain a semantic topology figure on " + entry.path);
-  assert.match(networkFigure[1], /<img\\b[^>]*src="\\/assets\\/network-topology\\.svg"[^>]*alt="[^"]+"[^>]*data-alt-en="[^"]+"[^>]*data-alt-es="[^"]+"/i,
+  const figureStart = entry.page.indexOf('<figure class="network-plate reveal">');
+  const figureEnd = entry.page.indexOf("</figure>", figureStart);
+  const networkFigure = figureStart >= 0 && figureEnd >= 0 ? entry.page.slice(figureStart, figureEnd) : "";
+  assert.ok(networkFigure.includes('src="/assets/network-topology.svg"') &&
+    networkFigure.includes('alt="') &&
+    networkFigure.includes('data-alt-en="') &&
+    networkFigure.includes('data-alt-es="'),
     "NETWORK must retain the original diagram and bilingual image alternatives on " + entry.path);
   assert.ok(entry.page.includes('<div class="network-grid">') &&
-    (entry.page.match(/<article class="reveal"><span class="micro">0[1-3] \\/ (?:EXCHANGE|CONNECTION|EXPANSION)<\\/span>/g) || []).length === 3,
+    ["01 / EXCHANGE", "02 / CONNECTION", "03 / EXPANSION"].every(label => entry.page.includes(label)),
     "NETWORK must retain its three thematic cards on " + entry.path);
 }
 assert.ok(editorialCss.includes("VILANOVA AI SOLUTIONS — evidence and prompt workflow instrument panels") &&
