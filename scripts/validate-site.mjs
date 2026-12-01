@@ -290,6 +290,7 @@ assert.ok(html.includes("yellow-horse.svg") && html.includes("yellow-horse-curso
 assert.ok(existsSync(resolve(root, "assets/yellow-horse.svg")) && existsSync(resolve(root, "assets/yellow-horse-cursor.svg")), "Both original yellow horse SVG assets must exist in the repository");
 assert.ok(html.includes("#cursor:before,#cursor:after{display:none}") && html.includes("#cursor img{display:block"), "The cursor must show the horse icon rather than the previous scanning reticle");
 assert.ok(html.includes("hero-ambient img{animation:none!important;transform:none!important}"), "The horse background must fall back to a static image when reduced motion is requested");
+assert.ok(html.includes("#cursor{transition:none!important}"), "The yellow horse cursor must respect reduced-motion preferences");
 assert.ok(!/<img\b(?![^>]*\balt=)[^>]*>/i.test(html), "Every main-page image must have alternative text");
 assert.ok(html.includes("skip-link") && html.includes("data-language") && html.includes("aria-pressed"),
   "The main page must expose a skip link and accessible language controls");
