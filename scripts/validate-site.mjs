@@ -8,6 +8,7 @@ const root = process.cwd();
 const htmlPath = resolve(root, "index.html");
 assert.ok(existsSync(htmlPath), "index.html must exist");
 const html = readFileSync(htmlPath, "utf8");
+const structuralHtml = html.replace(/<script\b[\s\S]*?<\/script>/gi, "");
 const auditScript = readFileSync(resolve(root, "scripts/audit-influencer-freshness.mjs"), "utf8");
 const auditTests = readFileSync(resolve(root, "scripts/test-influencer-freshness.mjs"), "utf8");
 const reviewDocs = readFileSync(resolve(root, "docs/PROFILE-REVIEW-CADENCE.md"), "utf8");
@@ -41,16 +42,16 @@ assert.deepEqual(navLinks.map(x => x.href), expectedNavHrefs, "Primary navigatio
 assert.ok(html.includes("02 / VENTURES") && !html.includes("02 / RESULTS"),
   "The homepage must use the approved VENTURES section label");
 
-const sectionIds = [...html.matchAll(/<section\b[^>]*\bid="([^"]+)"/gi)].map(([, id]) => id);
+const sectionIds = [...structuralHtml.matchAll(/<section\b[^>]*\bid="([^"]+)"/gi)].map(([, id]) => id);
 assert.deepEqual(sectionIds, expectedSections, "The page must contain exactly the five approved primary sections");
 assert.ok(!/id="contact"/i.test(html), "A CONTACT section must not return");
 assert.ok(!/href="#contact"/i.test(html), "A CONTACT navigation or content link must not return");
 
-const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => id);
+const ids = [...structuralHtml.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => id);
 const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index);
 assert.deepEqual([...new Set(duplicateIds)], [], "HTML IDs must be unique");
 const idSet = new Set(ids);
-for (const [, target] of html.matchAll(/href="#([^"]+)"/g)) {
+for (const [, target] of structuralHtml.matchAll(/href="#([^"]+)"/g)) {
   assert.ok(idSet.has(target), "Internal link target #" + target + " must exist");
 }
 
