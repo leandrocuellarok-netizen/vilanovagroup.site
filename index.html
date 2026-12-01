@@ -551,7 +551,7 @@ render();setInterval(render,1000);new MutationObserver(render).observe(document.
 (()=>{const html=document.getElementById('lab-html'),css=document.getElementById('lab-css'),js=document.getElementById('lab-js'),preview=document.getElementById('lab-preview'),status=document.getElementById('lab-status'),note=document.getElementById('action-studio-note');if(!html||!css||!js||!preview)return;
 const initial=[html.value,css.value,js.value],endScript='</scr'+'ipt>';
 const escapeClosingTag=(source,tag)=>source.replace(new RegExp('</'+tag,'gi'),'<'+String.fromCharCode(92)+'/'+tag);
-function run(){const safeCss=escapeClosingTag(css.value,'style'),safeJs=escapeClosingTag(js.value,'script');const source='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+safeCss+'</style></head><body>'+html.value+'<script>'+safeJs+endScript+'</body></html>';preview.srcdoc=source;if(status)status.textContent='PREVIEW UPDATED / SANDBOX ACTIVE'}
+function run(){const safeCss=escapeClosingTag(css.value,'style'),safeJs=escapeClosingTag(js.value,'script');const source='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+safeCss+'</style></head><body>'+html.value+'<scr'+'ipt>'+safeJs+endScript+'</body></html>';preview.srcdoc=source;if(status)status.textContent='PREVIEW UPDATED / SANDBOX ACTIVE'}
 const actions={
 requiem:{
 html:'<main class="requiem"><p class="eyebrow">VILANOVA / SIGNAL 01</p><h1>YELLOW REQUIEM</h1><p>THE WORLD HAS CHANGED ITS COLOR.</p><button id="requiem-play" type="button">PLAY MOZART — DIES IRAE</button><audio id="requiem-audio" preload="none" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/W._A._Mozart_-_Requiem%2C_K._626_%28Bruno_Walter%2C_Wiener_Philharmoniker%2C_Wiener_Staatsopernchor%2C_1956%29_-_03._Dies_irae.ogg"></audio><small>W. A. MOZART / REQUIEM K. 626 / DIES IRAE / RECORDING: 1956</small></main>',
@@ -570,7 +570,7 @@ js:"const screen=document.getElementById('apocalypse-screen'),wall=screen.queryS
 }
 };
 function loadAction(key){const a=actions[key];if(!a)return;html.value=a.html;css.value=a.css;js.value=a.js;run();if(note)note.textContent='ACTION LOADED: '+key.toUpperCase()+' / RUNNING IN THE ISOLATED PREVIEW ONLY.'}
-function snippet(key){const a=actions[key];return '<!-- VILANOVA CODE LAB / '+key.toUpperCase()+' -->\n'+a.html+'\n<style>\n'+a.css+'\n</style>\n<script>\n'+a.js+'\n<'+ '/script>'}
+function snippet(key){const a=actions[key];return '<!-- VILANOVA CODE LAB / '+key.toUpperCase()+' -->\n'+a.html+'\n<style>\n'+a.css+'\n</style>\n<scr'+'ipt>\n'+a.js+'\n<'+ '/script>'}
 document.querySelectorAll('[data-action-run]').forEach(button=>button.addEventListener('click',()=>loadAction(button.dataset.actionRun)));
 document.querySelectorAll('[data-action-copy]').forEach(button=>button.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(snippet(button.dataset.actionCopy));if(note)note.textContent='CODE COPIED: '+button.dataset.actionCopy.toUpperCase()+' / READY TO REVIEW AND INTEGRATE.'}catch(error){if(note)note.textContent='CLIPBOARD PERMISSION UNAVAILABLE. LOAD THE ACTION AND COPY FROM THE EDITORS.'}}));
 document.getElementById('lab-run')?.addEventListener('click',run);
