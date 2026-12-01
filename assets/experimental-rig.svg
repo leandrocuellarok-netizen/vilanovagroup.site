@@ -43,7 +43,7 @@
  <path d="M900 88V210M880 205H920"/>
  <path d="M600 450H710M1090 450H1200"/>
 </g>
-<g fill="#d4ff3f"><circle cx="900" cy="300" r="7"/><circle cx="710" cy="450" r="6"/><circle cx="1090" cy="450" r="6"/><circle cx="900" cy="590" r="7"/></g>
+<g fill="#d2a0a4"><circle cx="900" cy="300" r="7"/><circle cx="710" cy="450" r="6"/><circle cx="1090" cy="450" r="6"/><circle cx="900" cy="590" r="7"/></g>
 <!-- Calibration and archive typography -->
 <g fill="#d9d6cc" font-family="monospace" letter-spacing="4">
  <text x="80" y="90" font-size="18">VILANOVA / ARCHIVE</text>
@@ -53,7 +53,7 @@
  <text x="1710" y="90" font-size="12" text-anchor="end">VG—002 / 02</text>
  <text x="1710" y="850" font-size="10" text-anchor="end" opacity=".55">OBSERVE / RECORD / QUESTION</text>
 </g>
-<g stroke="#d4ff3f" stroke-width="2" opacity=".72"><path d="M80 170h90M125 125v90M1630 170h90M1675 125v90M80 730h90M125 685v90M1630 730h90M1675 685v90"/></g>
+<g stroke="#d2a0a4" stroke-width="2" opacity=".72"><path d="M80 170h90M125 125v90M1630 170h90M1675 125v90M80 730h90M125 685v90M1630 730h90M1675 685v90"/></g>
 <g stroke="#d8d5cb" stroke-width="2" opacity=".35">
  <path d="M480 250h42M480 265h24M480 280h42M1278 250h42M1296 265h24M1278 280h42"/>
  <path d="M480 700h42M480 715h24M480 730h42M1278 700h42M1296 715h24M1278 730h42"/>
