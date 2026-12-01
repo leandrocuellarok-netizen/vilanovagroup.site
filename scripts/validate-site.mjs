@@ -100,7 +100,7 @@ assert.ok(mapPage.includes("does not currently display a live cadastral map") &&
   "The map route must disclose that live cadastral data is not connected");
 assert.ok(mapPage.includes("aria-pressed") && mapPage.includes("prefers-reduced-motion:reduce") && mapPage.includes("focus-visible"),
   "The map route must preserve keyboard focus, language-state and reduced-motion accessibility");
-assert.ok(mapPage.includes('cursor:url("/assets/yellow-horse-cursor.svg") 10 8,auto') && mapPage.includes('cursor:url("/assets/yellow-horse-cursor.svg") 10 8,pointer'), "The VILANOVA AI MAP route must use the yellow horse cursor with a native fallback");
+assert.ok(mapPage.includes('id="yellow-native-pointer"') && mapPage.includes("body{cursor:url('/assets/yellow-pointer.svg') 3 2,auto!important}"), "The VILANOVA AI MAP route must use the standard yellow arrow cursor");
 const sectionRoutes = [
   { path: "ecosistema/index.html", url: "https://vilanovagroup.site/ecosistema/", href: "/ecosistema/", label: "ECOSISTEMA" },
   { path: "ventures/index.html", url: "https://vilanovagroup.site/ventures/", href: "/ventures/", label: "VENTURES" },
@@ -124,7 +124,7 @@ for (const route of sectionRoutes) {
   assert.ok(pageNav, "Each section must expose primary navigation: " + route.path);
   assert.ok(pageNav.includes(`<a href="${route.href}" aria-current="page">`), "The current section must be identified in navigation: " + route.path);
   assert.ok(pageNav.includes('href="/#ai-solutions"'), "VILANOVA AI SOLUTIONS must link to its homepage anchor: " + route.path);
-  assert.ok(page.includes('<img src="/assets/yellow-horse-cursor.svg" alt="" width="66" height="48">') && page.includes('id="yellow-horse-cursor"'), "Every primary section must use the yellow horse cursor: " + route.path);
+  assert.ok(page.includes('<div id="cursor" aria-hidden="true"><span>SCAN</span></div>') && page.includes('id="yellow-native-pointer"') && page.includes("body{cursor:url('/assets/yellow-pointer.svg') 3 2,auto!important}") && page.includes("#cursor{display:none!important}"), "Every primary section must use the standard yellow arrow cursor: " + route.path);
   assert.ok(!pageNav.includes("/vilanova-ai-solutions/"), "Navigation must not link to the removed standalone AI Solutions route: " + route.path);
 }
 const mediaMarkupPages = [{ path: "index.html", page: html }, ...sectionRoutes.map(route => ({
@@ -283,14 +283,14 @@ assert.ok(!/\bcontact\b/i.test(html), "Obsolete CONTACT labels and styling must 
 assert.match(html, /@media\s*\(max-width:\s*760px\)/i, "The main page must include a mobile responsive breakpoint");
 assert.ok(!/pinterest/i.test(html), "The homepage must not retain Pinterest embeds, scripts, branding or references");
 assert.ok(html.includes('<div class="hero-ambient" aria-hidden="true"><img src="/assets/yellow-horse.svg" alt="" width="1200" height="760" decoding="async"></div>'), "The homepage hero must display the original yellow horse artwork");
-assert.ok(html.includes('<img src="/assets/yellow-horse-cursor.svg" alt="" width="66" height="48">'), "The custom pointer must use the original yellow horse cursor artwork");
+assert.ok(html.includes('<div id="cursor" aria-hidden="true"><span>SCAN</span></div>') && html.includes('id="yellow-native-pointer"') && html.includes("body{cursor:url('/assets/yellow-pointer.svg') 3 2,auto!important}") && html.includes("#cursor{display:none!important}"), "The homepage must use a standard yellow arrow and hide the legacy cursor overlay");
 assert.ok(html.includes('id="hero-ambient-motion"') && html.includes("@keyframes yellow-horse-run") &&
   html.includes("@media(prefers-reduced-motion:reduce)"), "The yellow horse must move when allowed and remain static for reduced-motion users");
-assert.ok(html.includes("yellow-horse.svg") && html.includes("yellow-horse-cursor.svg") && html.includes("#f2cf35"), "The horse artwork must use the approved yellow SVG assets");
-assert.ok(existsSync(resolve(root, "assets/yellow-horse.svg")) && existsSync(resolve(root, "assets/yellow-horse-cursor.svg")), "Both original yellow horse SVG assets must exist in the repository");
-assert.ok(html.includes("#cursor:before,#cursor:after{display:none}") && html.includes("#cursor img{display:block"), "The cursor must show the horse icon rather than the previous scanning reticle");
+assert.ok(html.includes("yellow-horse.svg") && html.includes("#f2cf35"), "The hero horse artwork must retain its approved yellow SVG treatment");
+assert.ok(existsSync(resolve(root, "assets/yellow-horse.svg")) && existsSync(resolve(root, "assets/yellow-pointer.svg")), "The original hero horse and yellow pointer SVG assets must exist in the repository");
+assert.ok(!html.includes('<img src="/assets/yellow-horse-cursor.svg"'), "The legacy horse cursor artwork must not be used as the active pointer");
 assert.ok(html.includes("hero-ambient img{animation:none!important;transform:none!important}"), "The horse background must fall back to a static image when reduced motion is requested");
-assert.ok(html.includes("#cursor{transition:none!important}"), "The yellow horse cursor must respect reduced-motion preferences");
+
 assert.ok(!/<img\b(?![^>]*\balt=)[^>]*>/i.test(html), "Every main-page image must have alternative text");
 assert.ok(html.includes("skip-link") && html.includes("data-language") && html.includes("aria-pressed"),
   "The main page must expose a skip link and accessible language controls");
