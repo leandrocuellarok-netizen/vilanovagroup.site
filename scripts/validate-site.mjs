@@ -456,6 +456,30 @@ assert.equal(influencerDirectory.schema_version, "1.0.0", "Influencer directory 
 assert.ok(Array.isArray(influencerDirectory.profiles), "Influencer directory profiles must be an array");
 assert.ok(html.includes('href="https://github.com/leandrocuellarok-netizen/vilanovagroup.site/blob/main/docs/ARGENTINA-INFLUENCER-DIRECTORY.md"'), "The public site must link to the Argentina influencer directory protocol");
 
+const ecosystemProfilePage = readFileSync(resolve(root, "ecosistema/index.html"), "utf8");
+const editorialStyles = readFileSync(resolve(root, "assets/editorial-instrument.css"), "utf8");
+assert.ok(!/<style id="ecosystem-people-style">/i.test(ecosystemProfilePage),
+  "THE ECOSYSTEM role profiles must use the shared editorial stylesheet");
+assert.ok(ecosystemProfilePage.includes('class="ecosystem-people"') &&
+  ecosystemProfilePage.includes('class="ecosystem-closing"'),
+  "THE ECOSYSTEM page must retain its paired institutional role profiles and closing statement");
+assert.equal((ecosystemProfilePage.match(/class="ecosystem-person"/g) || []).length, 2,
+  "THE ECOSYSTEM must present exactly the founder and general coordinator profiles");
+assert.ok(ecosystemProfilePage.includes("Leandro A. Cuellar") &&
+  ecosystemProfilePage.includes("Erica M. Acosta") &&
+  ecosystemProfilePage.includes("FOUNDER / STRATEGY") &&
+  ecosystemProfilePage.includes("GENERAL COORDINATION / OPPORTUNITY ORIGINATION"),
+  "THE ECOSYSTEM profiles must preserve the approved people, roles and strategic focus");
+assert.ok(editorialStyles.includes("#ecosystem .ecosystem-people") &&
+  editorialStyles.includes("#ecosystem .ecosystem-person::after") &&
+  editorialStyles.includes("counter-increment: ecosystem-role"),
+  "THE ECOSYSTEM role profiles must use the shared numbered editorial treatment");
+assert.ok(editorialStyles.includes("@media (max-width: 700px)") &&
+  editorialStyles.includes("@media (prefers-reduced-motion: reduce)") &&
+  editorialStyles.includes("@media (forced-colors: active)") &&
+  editorialStyles.includes("#ecosystem .ecosystem-person h3 a:focus-visible"),
+  "THE ECOSYSTEM role profiles must preserve responsive, reduced-motion, high-contrast and keyboard-focus states");
+
 const assetPaths = [...new Set([...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map(([, path]) => path))];
 for (const asset of assetPaths) {
   assert.ok(existsSync(resolve(root, "." + asset)), "Referenced asset must exist: " + asset);
