@@ -130,6 +130,35 @@ for (const entry of mediaMarkupPages) {
     "The media signal caption must not be duplicated on " + entry.path);
 }
 const editorialCss = readFileSync(resolve(root, "assets/editorial-instrument.css"), "utf8");
+
+const opportunityPages = [
+  { path: "index.html", page: html },
+  { path: "ecosistema/index.html", page: readFileSync(resolve(root, "ecosistema/index.html"), "utf8") }
+];
+for (const entry of opportunityPages) {
+  const actionPanel = entry.page.match(/<div class="opportunity-actions">([\\s\\S]*?)<\\/div>/i);
+  assert.ok(actionPanel, "The real-estate opportunity action panel must exist on " + entry.path);
+  const actionHrefs = [...actionPanel[1].matchAll(/<a\\b[^>]*href="([^"]+)"/gi)].map(([, href]) => href);
+  assert.equal(actionHrefs.length, 2, "The opportunity panel must expose exactly two clear next steps on " + entry.path);
+  assert.equal(actionHrefs[0], "/mapa-ia/", "The research route must remain the secondary action on " + entry.path);
+  assert.match(actionHrefs[1], /^mailto:strategy@vilanovagroup\\.site\\?subject=/i,
+    "The primary conversation action must use the approved strategy email on " + entry.path);
+  assert.ok(actionPanel[1].includes("EXPLORE VILANOVA AI MAP") && actionPanel[1].includes("START A CONVERSATION"),
+    "The opportunity actions must retain their explicit labels on " + entry.path);
+}
+assert.ok(editorialCss.includes("#ecosystem .opportunity-actions a::before") &&
+  editorialCss.includes('#ecosystem .opportunity-actions a:last-child::before') &&
+  editorialCss.includes('content: "01"') && editorialCss.includes('content: "02"'),
+  "The opportunity action rail must distinguish the primary conversation step from the map research route");
+assert.ok(editorialCss.includes("@media (max-width: 900px)") &&
+  editorialCss.includes("@media (max-width: 760px)") &&
+  editorialCss.includes("@media (max-width: 560px)"),
+  "The opportunity action rail must adapt across tablet and mobile breakpoints");
+assert.ok(editorialCss.includes("#ecosystem .opportunity-actions a:focus-visible") &&
+  editorialCss.includes("@media (prefers-reduced-motion: reduce)") &&
+  editorialCss.includes("@media (forced-colors: active)"),
+  "The opportunity action rail must preserve keyboard focus, reduced-motion and forced-colors accessibility");
+
 const paletteAuditPages = [
   { path: "index.html", page: html },
   ...sectionRoutes.map(route => ({ path: route.path, page: readFileSync(resolve(root, route.path), "utf8") })),
