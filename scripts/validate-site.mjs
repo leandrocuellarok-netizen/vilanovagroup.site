@@ -492,6 +492,14 @@ for (const [source, target] of ecosystemRoleTranslations) {
     "THE ECOSYSTEM role profile must translate into Spanish: " + source);
 }
 
+const ecosystemFooterMatch = ecosystemProfilePage.match(/<footer>([\\s\\S]*?)<\\/footer>/i);
+assert.ok(ecosystemFooterMatch, "THE ECOSYSTEM page must retain its footer");
+assert.match(ecosystemFooterMatch[1], /^\\s*<a href="mailto:strategy@vilanovagroup\\.site">STRATEGY@VILANOVAGROUP\\.SITE<\\/a>\\s*$/i,
+  "THE ECOSYSTEM footer must contain only the strategy email link");
+assert.ok(ecosystemProfilePage.includes('href="/mapa-ia/"') &&
+  !/id="contact"|href="#contact"/i.test(ecosystemProfilePage),
+  "THE ECOSYSTEM page must preserve VILANOVA AI MAP and must not reintroduce CONTACT");
+
 const assetPaths = [...new Set([...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map(([, path]) => path))];
 for (const asset of assetPaths) {
   assert.ok(existsSync(resolve(root, "." + asset)), "Referenced asset must exist: " + asset);
