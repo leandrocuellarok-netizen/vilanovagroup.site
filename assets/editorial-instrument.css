@@ -172,3 +172,11 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   .section-head, .section-head .num { border-color: CanvasText; }
   .section-head:before, .section-head .micro:before { background: CanvasText; border-color: CanvasText; }
 }
+
+/* Clear page context in the shared navigation. */
+nav a[aria-current="page"] {
+  color: #d2a0a4;
+}
+nav a[aria-current="page"]:after {
+  transform: scaleX(1);
+}
