@@ -541,3 +541,167 @@ nav a[aria-current="page"]:after {
     box-shadow: none;
   }
 }
+
+
+/* THE ECOSYSTEM — institutional narrative and opportunity conversion. */
+#ecosystem .eco-grid {
+  gap: clamp(28px, 5.2vw, 78px);
+  align-items: stretch;
+}
+#ecosystem .eco-image {
+  min-height: clamp(320px, 39vw, 540px);
+  height: auto;
+  aspect-ratio: 1.08 / 1;
+  background:
+    radial-gradient(ellipse at 52% 46%, rgba(141,43,58,.17), transparent 58%),
+    repeating-linear-gradient(90deg, transparent 0 31px, rgba(210,160,164,.035) 32px, transparent 33px),
+    #090607;
+  box-shadow: 0 22px 54px rgba(0,0,0,.24), inset 0 0 42px rgba(84,5,17,.12);
+}
+#ecosystem .eco-image::before {
+  inset: 12px;
+  border-color: rgba(210,160,164,.34);
+}
+#ecosystem .eco-text {
+  position: relative;
+  isolation: isolate;
+  max-width: 760px;
+  padding: clamp(24px, 3.2vw, 44px);
+  border: 1px solid rgba(141,43,58,.42);
+  background:
+    linear-gradient(145deg, rgba(84,5,17,.19), rgba(12,8,9,.88) 68%),
+    repeating-linear-gradient(0deg, transparent 0 27px, rgba(210,160,164,.025) 28px, transparent 29px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 18px 44px rgba(0,0,0,.18);
+  color: #d0c5c0;
+  font-size: clamp(16px, 1.35vw, 20px);
+  line-height: 1.78;
+  text-wrap: pretty;
+}
+#ecosystem .eco-text::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 62px;
+  height: 2px;
+  background: #8d2b3a;
+  box-shadow: 0 0 16px rgba(141,43,58,.4);
+}
+#ecosystem .eco-text .micro {
+  margin-bottom: clamp(18px, 2.3vw, 30px);
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(141,43,58,.38);
+  color: #d2a0a4;
+  font-size: 10px;
+  letter-spacing: .16em;
+  line-height: 1.5;
+}
+#ecosystem .eco-text em a {
+  color: #e0b7bc;
+  text-decoration: underline;
+  text-decoration-color: rgba(210,160,164,.55);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  transition: color .2s ease, text-decoration-color .2s ease;
+}
+#ecosystem .eco-text em a:hover {
+  color: #fff0ec;
+  text-decoration-color: #fff0ec;
+}
+#ecosystem .eco-text em a:focus-visible,
+#ecosystem .opportunity-actions a:focus-visible {
+  outline: 2px solid #f0c8cd;
+  outline-offset: 4px;
+}
+#ecosystem .opportunity-panel {
+  border-color: rgba(141,43,58,.64);
+  background:
+    linear-gradient(115deg, rgba(84,5,17,.24), rgba(10,7,8,.96) 66%),
+    repeating-linear-gradient(90deg, transparent 0 35px, rgba(210,160,164,.025) 36px, transparent 37px);
+  box-shadow: inset 3px 0 0 #8d2b3a, 0 18px 42px rgba(0,0,0,.16);
+}
+#ecosystem .opportunity-panel h3 {
+  max-width: 19ch;
+  line-height: .98;
+  text-wrap: balance;
+}
+#ecosystem .opportunity-panel p {
+  max-width: 72ch;
+  color: #c5b8b3;
+  line-height: 1.8;
+}
+#ecosystem .opportunity-actions {
+  gap: 10px;
+}
+#ecosystem .opportunity-actions a {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(210,160,164,.54);
+  padding: 13px 16px;
+  color: #e0b7bc;
+  text-align: center;
+  line-height: 1.5;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+#ecosystem .opportunity-actions a:last-child {
+  order: -1;
+  border-color: #8d2b3a;
+  background: linear-gradient(135deg, #6f1c2b, #4a0711);
+  color: #fff4ed;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 8px 22px rgba(84,5,17,.2);
+}
+#ecosystem .opportunity-actions a:hover {
+  padding-left: 16px;
+  border-color: #d2a0a4;
+  background: rgba(84,5,17,.38);
+  color: #fff4ed;
+  transform: translateY(-2px);
+}
+#ecosystem .opportunity-actions a:last-child:hover {
+  background: linear-gradient(135deg, #852b3b, #5a0b18);
+}
+@media (max-width: 760px) {
+  #ecosystem .eco-grid {
+    gap: 22px;
+  }
+  #ecosystem .eco-image {
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+  }
+  #ecosystem .eco-text {
+    max-width: none;
+    padding: 24px 20px;
+    font-size: 16px;
+    line-height: 1.72;
+  }
+  #ecosystem .opportunity-panel {
+    gap: 22px;
+    padding: 22px 18px;
+  }
+  #ecosystem .opportunity-actions {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ecosystem .eco-text em a,
+  #ecosystem .opportunity-actions a {
+    transition: none;
+  }
+  #ecosystem .opportunity-actions a:hover {
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  #ecosystem .eco-text,
+  #ecosystem .opportunity-panel,
+  #ecosystem .opportunity-actions a {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+  #ecosystem .eco-text::before {
+    background: CanvasText;
+    box-shadow: none;
+  }
+}
