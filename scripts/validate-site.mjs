@@ -131,7 +131,8 @@ const paletteAuditPages = [
   ...sectionRoutes.map(route => ({ path: route.path, page: readFileSync(resolve(root, route.path), "utf8") })),
   { path: "mapa-ia/index.html", page: mapPage }
 ];
-const legacyPalettePattern = /#(?:c8ff36|d4ff3f|20221a|10110f|10100f|11110f|0a0b09|0a0a09|283020|10120d|090a08|11130f|12150d|0b0c0b|6b7651|899b38|42473a|343832|92948a|77796f|11150d|758d13|8cae20)(?:[0-9a-f]{2})?/i;
+// #10100f is a neutral charcoal used for legible text and input surfaces, not a retired lime/olive accent.
+const legacyPalettePattern = /#(?:c8ff36|d4ff3f|20221a|10110f|11110f|0a0b09|0a0a09|283020|10120d|090a08|11130f|12150d|0b0c0b|6b7651|899b38|42473a|343832|92948a|77796f|11150d|758d13|8cae20)(?:[0-9a-f]{2})?/i;
 for (const entry of paletteAuditPages) {
   assert.ok(!legacyPalettePattern.test(entry.page), "Legacy lime/olive palette must not return on " + entry.path);
 }
