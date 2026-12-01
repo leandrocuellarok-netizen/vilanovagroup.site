@@ -124,6 +124,14 @@ assert.ok(editorialCss.includes(".intel-visual .intel-caption") &&
   editorialCss.includes("@media (prefers-reduced-motion: reduce)") &&
   editorialCss.includes(".intel .media-marquee b"),
   "The shared editorial system must style the media caption, reduce image motion and use the burgundy signal palette");
+assert.match(editorialCss, /\.results-grid\s*>\s*\.result-card:first-child\s*\{[\s\S]*?grid-column:\s*1\s*\/\s*-1;/,
+  "The lead RESULTS initiative must receive a full-width editorial treatment");
+assert.match(editorialCss, /@media\s*\(max-width:\s*760px\)[\s\S]*?\.results-grid\s*>\s*\.result-card:first-child[\s\S]*?grid-template-areas:\s*"meta"\s*"title"\s*"copy"\s*"action"/,
+  "The lead RESULTS treatment must reflow into a single-column mobile layout");
+assert.match(editorialCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.results-grid\s*>\s*\.result-card:not\(:first-child\)[\s\S]*?transition:\s*none/,
+  "RESULTS card motion must respect reduced-motion preferences");
+assert.match(editorialCss, /@media\s*\(forced-colors:\s*active\)[\s\S]*?\.results-grid\s*>\s*\.result-card:first-child/,
+  "The lead RESULTS treatment must retain a forced-colors fallback");
 const robotsPath = resolve(root, "robots.txt");
 const sitemapPath = resolve(root, "sitemap.xml");
 assert.ok(existsSync(robotsPath) && existsSync(sitemapPath), "Robots policy and XML sitemap must exist");
