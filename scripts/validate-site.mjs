@@ -183,7 +183,7 @@ const paletteAuditPages = [
 // #10100f is a neutral charcoal used for legible text and input surfaces, not a retired lime/olive accent.
 const legacyPalettePattern = /#(?:c8ff36|d4ff3f|20221a|10110f|11110f|0a0b09|0a0a09|283020|10120d|090a08|11130f|12150d|0b0c0b|6b7651|899b38|42473a|343832|92948a|77796f|11150d|758d13|8cae20)(?:[0-9a-f]{2})?/i;
 for (const entry of paletteAuditPages) {
-  const activeMarkup = entry.page.replace(/<script\\b[\\s\\S]*?<\\/script>/gi, "");
+  const activeMarkup = entry.page.replace(/<script\b[\s\S]*?<\/script>/gi, "");
   assert.ok(!legacyPalettePattern.test(activeMarkup), "Legacy lime/olive palette must not return in active markup on " + entry.path);
 }
 const originalVisualAssets = [
