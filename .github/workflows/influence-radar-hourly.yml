@@ -1,0 +1,35 @@
+name: INFLUENCE RADAR AI — Hourly discovery
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: influence-radar-hourly
+  cancel-in-progress: false
+jobs:
+  discover:
+    name: Discover Argentina influence-related news candidates
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run offline regression tests
+        run: |
+          node scripts/test-gdelt-doc-adapter.mjs
+          node scripts/test-media-review-queue.mjs
+      - name: Discover public news candidates from the last 24 hours
+        run: node scripts/run-influence-radar-discovery.mjs
+      - name: Upload discovery and human-review queue
+        uses: actions/upload-artifact@v4
+        with:
+          name: influence-radar-${{ github.run_number }}
+          path: artifacts/influence-radar/
+          if-no-files-found: error
+          retention-days: 14
