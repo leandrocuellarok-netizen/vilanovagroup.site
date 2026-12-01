@@ -480,6 +480,18 @@ assert.ok(editorialStyles.includes("@media (max-width: 700px)") &&
   editorialStyles.includes("#ecosystem .ecosystem-person h3 a:focus-visible"),
   "THE ECOSYSTEM role profiles must preserve responsive, reduced-motion, high-contrast and keyboard-focus states");
 
+const ecosystemRoleTranslations = [
+  ["FOUNDER / STRATEGY", "FUNDADOR / ESTRATEGIA"],
+  ["Founder of VILANOVA GROUP. His work and perspective shape the ecosystem's strategic direction and its development as an independent network of ventures and initiatives.", "Fundador de VILANOVA GROUP. Su trabajo y perspectiva orientan la dirección estratégica del ecosistema y su desarrollo como una red independiente de iniciativas y emprendimientos."],
+  ["GENERAL COORDINATION / OPPORTUNITY ORIGINATION", "COORDINACIÓN GENERAL / ORIGINACIÓN DE OPORTUNIDADES"],
+  ["General Coordinator, focused on originating real-estate opportunities across Buenos Aires Province: connecting landowners and project holders with people seeking to invest, develop or partner.", "Coordinadora General, enfocada en originar oportunidades inmobiliarias en la Provincia de Buenos Aires: conecta propietarios de terrenos y titulares de proyectos con personas interesadas en invertir, desarrollar o asociarse."],
+  ["Not limited by a single industry. Defined by the connections it creates, the questions it asks and the things it brings into existence.", "No se limita a una sola industria. Se define por las conexiones que crea, las preguntas que plantea y aquello que ayuda a hacer realidad."]
+];
+for (const [source, target] of ecosystemRoleTranslations) {
+  assert.ok(ecosystemProfilePage.includes(JSON.stringify(source) + ":" + JSON.stringify(target)),
+    "THE ECOSYSTEM role profile must translate into Spanish: " + source);
+}
+
 const assetPaths = [...new Set([...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map(([, path]) => path))];
 for (const asset of assetPaths) {
   assert.ok(existsSync(resolve(root, "." + asset)), "Referenced asset must exist: " + asset);
