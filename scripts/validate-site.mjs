@@ -164,6 +164,13 @@ assert.match(editorialCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*
   "RESULTS card motion must respect reduced-motion preferences");
 assert.match(editorialCss, /@media\s*\(forced-colors:\s*active\)[\s\S]*?\.results-grid\s*>\s*\.result-card:first-child/,
   "The lead RESULTS treatment must retain a forced-colors fallback");
+assert.ok(editorialCss.includes("RESULTS — archival instrumentation for supporting initiatives") &&
+  editorialCss.includes(".results-grid > .result-card:not(:first-child)::after"),
+  "Supporting VENTURES cards must carry the restrained archival corner instrumentation");
+assert.ok(editorialCss.includes(":focus-within") &&
+  editorialCss.includes("prefers-reduced-motion: reduce") &&
+  editorialCss.includes("forced-colors: active"),
+  "Supporting VENTURES cards must preserve keyboard, reduced-motion and forced-colors states");
 const robotsPath = resolve(root, "robots.txt");
 const sitemapPath = resolve(root, "sitemap.xml");
 assert.ok(existsSync(robotsPath) && existsSync(sitemapPath), "Robots policy and XML sitemap must exist");
