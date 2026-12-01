@@ -27,9 +27,9 @@ const siteContentHasReviewExport = auditScript.includes("exportReviewQueueCsv") 
   auditTests.includes("Formula-like") && reviewDocs.includes("--csv > influencer-review-queue.csv") &&
   workflow.includes("actions/upload-artifact@v4");
 
-const expectedSections = ["ecosystem", "ventures", "intelligence", "ai-solutions", "network"];
+const expectedSections = ["ecosystem", "ventures", "intelligence", "network", "ai-solutions"];
 const expectedNav = ["THE ECOSYSTEM", "RESULTS", "VILANOVA AI MEDIA", "VILANOVA AI SOLUTIONS", "NETWORK"];
-const expectedNavHrefs = ["/ecosistema/", "/ventures/", "/vilanova-ai-media/", "/vilanova-ai-solutions/", "/network/"];
+const expectedNavHrefs = ["/ecosistema/", "/ventures/", "/vilanova-ai-media/", "#ai-solutions", "/network/"];
 
 assert.match(html, /<html\s+lang="en"/i, "The document must be English");
 const navMatch = html.match(/<nav\b[^>]*aria-label="Primary navigation"[^>]*>([\s\S]*?)<\/nav>/i);
