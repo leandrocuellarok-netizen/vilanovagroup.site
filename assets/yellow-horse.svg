@@ -1,26 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
-<title id="title">Yellow galloping horse</title><desc id="desc">Original golden-yellow vector silhouette of a horse in a running pose.</desc>
-<g fill="#f2cf35">
-<path d="M220 340c-43-23-78-57-100-100 47 22 86 47 126 84l30 28-56-12Z"/>
-<path d="M304 279c75-65 184-94 302-78 91 12 159 48 214 98l72 3c29 1 52 15 66 40l20 37-41 14-52-23-76 11c-64 42-145 67-239 66-111-1-201-41-266-104l-45-64 45 0Z"/>
-<path d="M728 303c-5-73 16-126 61-168l66-62 20 16-35 67 53 43-16 27-68-22c-20 33-28 68-22 107l-59-8Z"/>
-<path d="M836 72c18-16 43-24 67-18l37 10-13 23-45-3-28 27-18-39Z"/>
-<path d="M913 79c29-4 53 7 66 29l-24 17-38-20-29 4-9-23 34-7Z"/>
-<path d="M855 51 844 7l22 9 21 35-32 0Z"/>
-<path d="M901 55 913 13l18 17-7 37-23-12Z"/>
-<path d="M740 290c-39-28-69-65-91-111l28-11c34 44 68 70 111 83l-48 39Z"/>
-<path d="M315 383c-37 56-56 109-57 160l-4 87 37 5 29-87 48-91-53-74Z"/>
-<path d="M382 402c-7 55 2 105 27 151l52 93 34-18-31-101 4-104-86-21Z"/>
-<path d="M676 390c35 41 57 86 63 136l10 87 38 0 9-93-21-114-99-16Z"/>
-<path d="M759 372c51 21 91 52 119 95l52 80 33-19-37-91c-27-64-76-109-145-137l-22 72Z"/>
-<path d="M251 632h73l-7 24c-5 14-18 22-38 22h-48l20-46Z"/>
-<path d="M453 637h70l19 28c5 9-1 18-15 18h-49l-25-46Z"/>
-<path d="M750 600h67l17 28c6 11 1 19-14 19h-58l-12-47Z"/>
-<path d="M924 525h67l24 31c7 10 2 20-13 20h-52l-26-51Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+<title id="title">A yellow cybernetic warhorse</title>
+<desc id="desc">A menacing, anatomically recognisable golden mechanical stallion with an armored neck, angular mane, red sensor eye, exposed joints and articulated legs.</desc>
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff18a"/><stop offset=".28" stop-color="#f7d83b"/><stop offset=".68" stop-color="#dca900"/><stop offset="1" stop-color="#8c6500"/></linearGradient>
+ <linearGradient id="shadowGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f9d93b"/><stop offset="1" stop-color="#9a7000"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#44403a"/><stop offset=".45" stop-color="#111313"/><stop offset="1" stop-color="#5b5140"/></linearGradient>
+ <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="circuit" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M0 17H11V7H25M17 34V25H31" fill="none" stroke="#fff19a" stroke-width="1" opacity=".45"/><circle cx="25" cy="7" r="2" fill="#fff19a" opacity=".55"/></pattern>
+</defs>
+<g opacity=".2" fill="none" stroke="#e7bd22"><path d="M100 730H1320M170 760H1240M230 790H1170"/><circle cx="720" cy="430" r="360" stroke-dasharray="3 18"/><circle cx="720" cy="430" r="405" stroke-dasharray="1 24"/></g>
+<!-- tail -->
+<path d="M300 390C220 340 175 260 120 210C180 310 174 374 92 445C205 414 270 482 320 530L360 460Z" fill="#171819" stroke="#f2cf35" stroke-width="13"/>
+<path d="M285 410Q185 345 135 270M300 448Q210 445 145 493M278 390Q218 302 196 260" fill="none" stroke="#f2cf35" stroke-width="7"/>
+<!-- rear quarters and torso: strong equine anatomy -->
+<path d="M290 360C360 285 495 260 625 290C725 310 805 355 890 380L970 470C920 565 795 620 650 610L435 590C335 565 270 490 265 420Z" fill="url(#gold)" stroke="#171819" stroke-width="18" stroke-linejoin="round"/>
+<path d="M305 365C390 310 490 300 580 320L535 410L430 470L320 450Z" fill="#191b1a" stroke="#f2cf35" stroke-width="9"/>
+<path d="M345 365L440 332L500 350L451 407L350 425Z" fill="url(#gold)" stroke="#171819" stroke-width="8"/>
+<path d="M490 320Q625 275 760 360L835 430L730 488L590 448L520 405Z" fill="url(#shadowGold)" stroke="#171819" stroke-width="12"/>
+<path d="M540 330L650 310L725 360L672 410L560 393Z" fill="url(#circuit)" opacity=".85"/>
+<!-- armored chest and powerful neck -->
+<path d="M780 365C830 280 845 190 915 125C967 76 1030 68 1080 93L1120 155C1060 190 1038 253 1040 330L1000 465L920 525L830 480Z" fill="url(#gold)" stroke="#171819" stroke-width="19" stroke-linejoin="round"/>
+<path d="M826 365Q858 260 920 176L975 137L1008 175L950 275L928 402L870 460Z" fill="#1b1d1b" stroke="#f2cf35" stroke-width="10"/>
+<path d="M870 351L927 244L1005 204L1027 253L969 354L918 430Z" fill="url(#gold)" stroke="#171819" stroke-width="9"/>
+<path d="M895 340L938 272L983 249L960 315L922 383Z" fill="url(#circuit)"/>
+<path d="M820 438L875 398L946 422L927 492L866 530L815 490Z" fill="url(#steel)" stroke="#f2cf35" stroke-width="9"/>
+<path d="M845 445L884 430L910 445L894 476L856 484Z" fill="#f2cf35"/>
+<!-- head: long equine skull, cheek, muzzle -->
+<path d="M1010 170C1040 126 1090 105 1140 125L1195 166L1235 230L1225 284L1172 310L1110 285L1060 322L1015 292L1025 238Z" fill="url(#gold)" stroke="#171819" stroke-width="17" stroke-linejoin="round"/>
+<path d="M1090 132L1070 43L1110 82L1140 112L1127 148Z" fill="#f2cf35" stroke="#171819" stroke-width="12" stroke-linejoin="round"/>
+<path d="M1144 128L1198 62L1185 151L1172 180Z" fill="#e7b900" stroke="#171819" stroke-width="12" stroke-linejoin="round"/>
+<path d="M1080 175L1134 151L1178 178L1151 222L1092 227Z" fill="#171919" stroke="#f2cf35" stroke-width="7"/>
+<path d="M1102 190L1144 179L1164 191L1137 207Z" fill="#ff2929" filter="url(#glow)"/>
+<path d="M1173 218L1245 248L1284 288L1250 323L1171 309L1136 276Z" fill="url(#shadowGold)" stroke="#171819" stroke-width="12" stroke-linejoin="round"/>
+<path d="M1210 264L1272 284L1253 306L1192 291Z" fill="#181a19" stroke="#f2cf35" stroke-width="5"/>
+<path d="M1238 290L1260 296" stroke="#ff3333" stroke-width="7" stroke-linecap="round"/>
+<path d="M1090 229L1125 244L1115 279L1074 286L1055 263Z" fill="url(#steel)" stroke="#f2cf35" stroke-width="7"/>
+<path d="M1080 252L1111 261" stroke="#f2cf35" stroke-width="4"/>
+<!-- jagged mane: clearly horse-like, swept back -->
+<path d="M1070 104L1037 28L1022 92L975 12L985 116L930 45L948 154L890 102L926 194L864 168L914 234L970 211L1022 158Z" fill="#171919" stroke="#f2cf35" stroke-width="9" stroke-linejoin="round"/>
+<path d="M1036 54L1028 117M980 45L1000 123M927 88L974 164M893 146L951 194" stroke="#f2cf35" stroke-width="5"/>
+<!-- armored dorsal plates -->
+<path d="M370 310L440 257L500 278L464 329L395 357Z" fill="#171919" stroke="#f2cf35" stroke-width="8"/>
+<path d="M465 295L540 246L600 272L560 328L490 347Z" fill="url(#gold)" stroke="#171919" stroke-width="8"/>
+<path d="M555 292L620 248L687 279L655 339L585 353Z" fill="#171919" stroke="#f2cf35" stroke-width="8"/>
+<path d="M648 320L715 283L778 323L739 379L678 380Z" fill="url(#gold)" stroke="#171819" stroke-width="8"/>
+<!-- forelegs with articulated joints -->
+<path d="M860 485L930 486L965 570L943 670L915 748L865 746L876 655L850 576Z" fill="url(#gold)" stroke="#171819" stroke-width="15" stroke-linejoin="round"/>
+<path d="M868 555L932 566L924 605L871 599Z" fill="url(#steel)" stroke="#f2cf35" stroke-width="7"/>
+<circle cx="899" cy="579" r="18" fill="#151818" stroke="#f2cf35" stroke-width="8"/>
+<path d="M913 610L952 621L932 688L890 675Z" fill="#171919" stroke="#f2cf35" stroke-width="8"/>
+<path d="M878 737L928 738L945 785L918 810L845 803L855 775Z" fill="#171919" stroke="#f2cf35" stroke-width="10"/>
+<path d="M845 803L921 810" stroke="#ffdb35" stroke-width="8"/>
+<path d="M750 505L805 490L834 571L810 653L790 745L744 745L752 648L724 575Z" fill="url(#gold)" stroke="#171819" stroke-width="14" stroke-linejoin="round"/>
+<path d="M748 571L817 579L800 616L744 608Z" fill="url(#steel)" stroke="#f2cf35" stroke-width="7"/>
+<circle cx="779" cy="591" r="15" fill="#141717" stroke="#f2cf35" stroke-width="7"/>
+<path d="M752 733L801 739L818 785L790 806L719 800L727 775Z" fill="#171919" stroke="#f2cf35" stroke-width="9"/>
+<!-- hind legs, bent and muscular -->
+<path d="M380 480L450 477L478 548L432 612L380 684L335 658L373 573L337 530Z" fill="url(#gold)" stroke="#171819" stroke-width="15" stroke-linejoin="round"/>
+<path d="M365 554L432 574L414 613L352 597Z" fill="url(#steel)" stroke="#f2cf35" stroke-width="7"/>
+<circle cx="390" cy="584" r="16" fill="#111" stroke="#f2cf35" stroke-width="7"/>
+<path d="M373 647L421 666L392 741L352 758L326 728Z" fill="#171919" stroke="#f2cf35" stroke-width="9"/>
+<path d="M325 750L389 743L403 788L372 809L304 791Z" fill="#171919" stroke="#f2cf35" stroke-width="9"/>
+<path d="M305 792L385 805" stroke="#ffdb35" stroke-width="8"/>
+<path d="M500 495L565 485L594 560L567 634L545 706L500 697L510 619L478 556Z" fill="url(#gold)" stroke="#171819" stroke-width="14"/>
+<path d="M500 558L570 566L555 604L493 598Z" fill="url(#steel)" stroke="#f2cf35" stroke-width="7"/>
+<circle cx="532" cy="580" r="15" fill="#111" stroke="#f2cf35" stroke-width="7"/>
+<path d="M502 693L550 704L558 754L529 780L471 760L482 733Z" fill="#171919" stroke="#f2cf35" stroke-width="9"/>
+<!-- fine luminous traces and panel seams -->
+<g fill="none" stroke="#fff0a0" stroke-width="3" opacity=".85">
+<path d="M350 390L415 375L450 388M530 365L590 347L636 361M690 371L739 396M930 294L967 272L997 278M1043 218L1074 204"/>
+<path d="M390 440L422 455L455 442M610 435L650 453L683 439M884 500L908 521L925 506"/>
 </g>
-<g fill="#f2cf35" opacity=".9">
-<path d="M290 262c-24-44-29-82-13-115 12 42 31 70 60 90l-47 25Z"/>
-<path d="M327 250c-8-48 2-83 31-107-7 43-2 74 18 101l-49 6Z"/>
-<path d="M362 244c10-42 32-68 66-79-22 32-30 59-25 84l-41-5Z"/>
-</g>
+<g fill="#ff2c2c" filter="url(#glow)"><circle cx="1142" cy="194" r="6"/><circle cx="900" cy="579" r="4"/><circle cx="779" cy="591" r="4"/></g>
+<g fill="#f2cf35" font-family="monospace" font-size="18" letter-spacing="4"><text x="85" y="850">VG / SYNTHETIC EQUINE UNIT 001</text><text x="1060" y="850">2040</text></g>
 </svg>
