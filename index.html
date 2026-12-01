@@ -227,25 +227,31 @@ body:has(main#main-content) #network{display:none!important}
 .hero{isolation:isolate}
 .hero:before{z-index:2;pointer-events:none}
 .hero:after{content:none!important}
-.hero-ambient{position:absolute;z-index:1;inset:7% 0 5% 25%;overflow:hidden;pointer-events:none;opacity:.34;transform-origin:58% 50%;background-image:linear-gradient(112deg,rgba(9,7,6,.06) 0%,rgba(9,7,6,.28) 48%,rgba(9,7,6,.72) 100%),url('/assets/specimen-plate.svg');background-size:cover;background-position:center;background-repeat:no-repeat;filter:grayscale(1) sepia(.42) saturate(.78) hue-rotate(300deg) brightness(.68) contrast(1.12);-webkit-mask-image:radial-gradient(ellipse at 58% 50%,#000 15%,transparent 76%);mask-image:radial-gradient(ellipse at 58% 50%,#000 15%,transparent 76%);animation:hero-ambient-drift 34s ease-in-out infinite alternate}
-.hero-ambient:before{content:'';position:absolute;inset:-18%;background:radial-gradient(ellipse at 52% 48%,rgba(141,43,58,.24),transparent 48%),linear-gradient(125deg,transparent 34%,rgba(183,123,133,.10) 50%,transparent 66%);mix-blend-mode:screen;animation:hero-ambient-light 21s ease-in-out infinite alternate}
-.hero-ambient:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(9,7,6,.48) 24%,transparent 58%,rgba(9,7,6,.22) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 28%,transparent 78%,rgba(9,7,6,.38) 100%)}
+.hero-ambient{position:absolute;z-index:1;inset:5% -3% 4% 18%;overflow:hidden;pointer-events:none;opacity:.9;transform-origin:58% 50%;-webkit-mask-image:radial-gradient(ellipse at 58% 50%,#000 18%,transparent 82%);mask-image:radial-gradient(ellipse at 58% 50%,#000 18%,transparent 82%)}
+.hero-ambient img{display:block;width:100%;height:100%;object-fit:contain;object-position:center right;filter:drop-shadow(0 14px 38px rgba(242,207,53,.12));animation:yellow-horse-run 3.2s ease-in-out infinite alternate}
+.hero-ambient:before{content:'';position:absolute;z-index:1;inset:-18%;background:radial-gradient(ellipse at 60% 48%,rgba(242,207,53,.12),transparent 48%),linear-gradient(125deg,transparent 34%,rgba(242,207,53,.06) 50%,transparent 66%);mix-blend-mode:screen;pointer-events:none}
+.hero-ambient:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(9,7,6,.42) 18%,transparent 52%,rgba(9,7,6,.08) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 28%,transparent 78%,rgba(9,7,6,.28) 100%);pointer-events:none}
 .hero-copy,.hero-bottom{position:relative;z-index:3}
-@keyframes hero-ambient-drift{0%{transform:translate3d(1.2%,0,0) scale(1.02)}100%{transform:translate3d(-1.8%,-1.1%,0) scale(1.075)}}
-@keyframes hero-ambient-light{0%{transform:translate3d(-2%,1%,0) rotate(-2deg);opacity:.45}100%{transform:translate3d(2%,-1%,0) rotate(2deg);opacity:.9}}
-@media(max-width:760px){.hero-ambient{inset:14% -28% 8% 8%;opacity:.25;background-position:58% center}.hero:before{z-index:2}}
-@media(prefers-reduced-motion:reduce){.hero-ambient,.hero-ambient:before{animation:none!important;transform:none!important}.hero-ambient{opacity:.2}}
+@keyframes yellow-horse-run{0%{transform:translate3d(-2.8%,1.2%,0) scale(1)}45%{transform:translate3d(0,-1.1%,0) scale(1.025)}100%{transform:translate3d(2.8%,.6%,0) scale(1.045)}}
+#cursor{width:66px;height:48px;border:0;border-radius:0;background:transparent;mix-blend-mode:normal;transform:translate(-50%,-50%);transition:transform .18s ease,width .18s ease,height .18s ease;place-items:center}
+#cursor:before,#cursor:after{display:none}
+#cursor img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.65))}
+#cursor span{display:none}
+body.hovering #cursor{width:76px;height:56px;border:0;border-radius:0;background:transparent;transform:translate(-50%,-50%) scale(1.08)}
+#cursor[data-mode="view"],#cursor[data-mode="move"],#cursor[data-mode="action"]{width:66px;height:48px;border:0;border-radius:0;background:transparent;transform:translate(-50%,-50%)}
+@media(max-width:760px){.hero-ambient{inset:15% -36% 8% -2%;opacity:.55}.hero-ambient img{object-position:58% center}.hero:before{z-index:2}}
+@media(prefers-reduced-motion:reduce){.hero-ambient img{animation:none!important;transform:none!important}.hero-ambient:before{animation:none!important}.hero-ambient{opacity:.78}}
 @media(forced-colors:active){.hero-ambient{display:none}}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">SKIP TO CONTENT</a>
 <div id="reading-progress" role="progressbar" aria-label="Page reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
-<div id="grain" aria-hidden="true"></div><div id="cursor" aria-hidden="true"><span>SCAN</span></div>
+<div id="grain" aria-hidden="true"></div><div id="cursor" aria-hidden="true"><img src="/assets/yellow-horse-cursor.svg" alt="" width="66" height="48"><span>SCAN</span></div>
 <header><a class="brand brand-logo" href="#top" aria-label="Vilanova Group — back to top"><img src="/assets/LOGOVILANOVAGROUP.png" alt="VILANOVA GROUP" width="220" height="72"></a><div class="midnight-countdowns" aria-label="Countdown to midnight in Buenos Aires and the United States"><div class="midnight-counter" id="buenos-aires"><span class="zone">BUENOS AIRES</span><span class="remaining">--:--:--</span><span class="label">PARA MEDIANOCHE</span></div><div class="midnight-counter" id="usa"><span class="zone">EE.UU. · ESTE</span><span class="remaining">--:--:--</span><span class="label">PARA MEDIANOCHE</span></div></div><nav aria-label="Primary navigation"><a href="/ecosistema/">THE ECOSYSTEM</a><a href="/ventures/">VENTURES</a><a href="/vilanova-ai-media/">VILANOVA AI MEDIA</a><a href="#ai-solutions">VILANOVA AI SOLUTIONS</a><a href="/network/">NETWORK</a></nav><div class="language-switch" role="group" aria-label="Language / Idioma"><button type="button" data-language="es" aria-pressed="true">ES</button><span class="divider">/</span><button type="button" data-language="en" aria-pressed="false">EN</button></div></header>
 <main id="main-content">
 <div class="hero" id="top">
-<div class="hero-ambient" aria-hidden="true"></div>
+<div class="hero-ambient" aria-hidden="true"><img src="/assets/yellow-horse.svg" alt="" width="1200" height="760" decoding="async"></div>
 
 <div class="hero-copy"><div class="eyebrow">Independent ecosystem / Founded by Leandro A. Cuellar / General Coordinator: Erica M. Acosta</div><h1 class="home-title"><span data-hero-word="ecosystem" class="hero-word-solid">ECOSYSTEM</span><span class="indent hero-year">2040</span></h1></div>
 <div class="hero-bottom"><p>We connect ideas, ventures, intelligence and people to shape what comes next. A system in constant evolution.</p><div class="scroll">SCROLL TO ENTER</div></div>
