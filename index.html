@@ -203,6 +203,7 @@ header nav a:hover,header nav a:focus-visible{color:#c98b95}
 .risk-news-card p{color:#aaa;font-size:13px;line-height:1.65}
 .risk-news-card a{margin-top:auto}
 .risk-watch-foot{padding-top:18px;color:#777;font:10px 'Share Tech Mono',monospace;letter-spacing:.09em}
+@media (prefers-reduced-motion: reduce){.error-code{animation:none;opacity:1}}
 @media(max-width:760px){.code-lab-editors,.risk-news-grid{grid-template-columns:1fr}.code-lab-editors textarea{min-height:170px}.risk-news-card{min-height:0}.error-code{font-size:14px}}
 </style></head>
 <body>
@@ -455,7 +456,8 @@ render();setInterval(render,1000);new MutationObserver(render).observe(document.
 })();</script><script id="vilanova-code-lab">
 (()=>{const html=document.getElementById('lab-html'),css=document.getElementById('lab-css'),js=document.getElementById('lab-js'),preview=document.getElementById('lab-preview'),status=document.getElementById('lab-status');if(!html||!css||!js||!preview)return;
 const initial=[html.value,css.value,js.value],endScript='</scr'+'ipt>';
-function run(){const safeCss=css.value.replace(/<\\/style/gi,'<\\\\/style'),safeJs=js.value.replace(/<\\/script/gi,'<\\\\/script');const source='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+safeCss+'</style></head><body>'+html.value+'<script>'+safeJs+endScript+'</body></html>';preview.srcdoc=source;if(status)status.textContent='PREVIEW UPDATED / SANDBOX ACTIVE'}
+const escapeClosingTag=(source,tag)=>source.replace(new RegExp('</'+tag,'gi'),'<'+String.fromCharCode(92)+'/'+tag);
+function run(){const safeCss=escapeClosingTag(css.value,'style'),safeJs=escapeClosingTag(js.value,'script');const source='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+safeCss+'</style></head><body>'+html.value+'<script>'+safeJs+endScript+'</body></html>';preview.srcdoc=source;if(status)status.textContent='PREVIEW UPDATED / SANDBOX ACTIVE'}
 document.getElementById('lab-run')?.addEventListener('click',run);
 document.getElementById('lab-reset')?.addEventListener('click',()=>{html.value=initial[0];css.value=initial[1];js.value=initial[2];run();if(status)status.textContent='EXAMPLE RESTORED'});
 run();
