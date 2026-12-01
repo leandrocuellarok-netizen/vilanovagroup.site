@@ -28,7 +28,7 @@ const siteContentHasReviewExport = auditScript.includes("exportReviewQueueCsv") 
   workflow.includes("actions/upload-artifact@v4");
 
 const expectedSections = ["ecosystem", "ventures", "intelligence", "network", "ai-solutions"];
-const expectedNav = ["THE ECOSYSTEM", "RESULTS", "VILANOVA AI MEDIA", "VILANOVA AI SOLUTIONS", "NETWORK"];
+const expectedNav = ["THE ECOSYSTEM", "VENTURES", "VILANOVA AI MEDIA", "VILANOVA AI SOLUTIONS", "NETWORK"];
 const expectedNavHrefs = ["/ecosistema/", "/ventures/", "/vilanova-ai-media/", "#ai-solutions", "/network/"];
 
 assert.match(html, /<html\s+lang="en"/i, "The document must be English");
@@ -38,6 +38,8 @@ const navLinks = [...navMatch[1].matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*
   .map(([, href, label]) => ({ href, label: label.replace(/<[^>]*>/g, "").trim() }));
 assert.deepEqual(navLinks.map(x => x.label), expectedNav, "Primary navigation labels and order must match the approved architecture");
 assert.deepEqual(navLinks.map(x => x.href), expectedNavHrefs, "Primary navigation must link to the five dedicated section pages");
+assert.ok(html.includes("02 / VENTURES") && !html.includes("02 / RESULTS"),
+  "The homepage must use the approved VENTURES section label");
 
 const sectionIds = [...html.matchAll(/<section\b[^>]*\bid="([^"]+)"/gi)].map(([, id]) => id);
 assert.deepEqual(sectionIds, expectedSections, "The page must contain exactly the five approved primary sections");
@@ -90,7 +92,7 @@ assert.ok(mapPage.includes("aria-pressed") && mapPage.includes("prefers-reduced-
   "The map route must preserve keyboard focus, language-state and reduced-motion accessibility");
 const sectionRoutes = [
   { path: "ecosistema/index.html", url: "https://vilanovagroup.site/ecosistema/", href: "/ecosistema/", label: "ECOSISTEMA" },
-  { path: "ventures/index.html", url: "https://vilanovagroup.site/ventures/", href: "/ventures/", label: "RESULTS" },
+  { path: "ventures/index.html", url: "https://vilanovagroup.site/ventures/", href: "/ventures/", label: "VENTURES" },
   { path: "vilanova-ai-media/index.html", url: "https://vilanovagroup.site/vilanova-ai-media/", href: "/vilanova-ai-media/", label: "VILANOVA AI MEDIA" },
   { path: "network/index.html", url: "https://vilanovagroup.site/network/", href: "/network/", label: "NETWORK" }
 ];
@@ -103,6 +105,8 @@ for (const route of sectionRoutes) {
   assert.match(page, /name="description" content="[^"]*VILANOVA AI MAP/i, "Each section SEO description must preserve VILANOVA AI MAP: " + route.path);
   assert.match(page, /property="og:title" content="[^"]*VILANOVA AI MAP/i, "Each section Open Graph title must preserve VILANOVA AI MAP: " + route.path);
   assert.ok(page.includes("const pageMeta="), "Each section must retain bilingual page-specific metadata: " + route.path);
+  assert.ok(page.includes("02 / VENTURES") && !page.includes("02 / RESULTS"),
+    "The approved VENTURES section label must remain consistent on " + route.path);
   const navStart = page.indexOf("<nav");
   const navEnd = page.indexOf("</nav>", navStart);
   const pageNav = navStart >= 0 && navEnd >= 0 ? page.slice(navStart, navEnd + 6) : "";
