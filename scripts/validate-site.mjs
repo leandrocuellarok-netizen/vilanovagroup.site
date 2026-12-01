@@ -69,11 +69,13 @@ assert.ok(html.includes("Enfoque estratégico: estrategia, investigación, conex
 assert.ok(!/APOCALIPSIS 9:6|APOCALYPSE SIGNAL|scripture-marquee|errorBlink|class="error-code"/i.test(html), "Apocalyptic and blinking error treatments must not return to the homepage");
 assert.ok(html.includes("APOCALIPSIS VERSION TECH"), "The homepage must retain the requested APOCALIPSIS VERSION TECH edition line");
 assert.ok(html.includes("class=\"ticker home-signal-ticker\"") && html.includes("STRATEGY / RESEARCH / CONNECTION / OPPORTUNITY"), "The existing institutional marquee must remain intact");
-const riskGrid = html.match(/<div class="risk-news-grid">([\\s\\S]*?)<\\/div><div class="risk-watch-foot">/i);
-assert.ok(riskGrid, "The frontier signals news grid must exist");
-assert.equal((riskGrid[1].match(/class="risk-news-card"/g) || []).length, 6, "The risk watch must contain the five existing stories plus the new Canada cyber alert");
-assert.ok(riskGrid[1].includes("https://apnews.com/article/6414f4539cba0da4da2fa724f6e36a37"), "The Canada cyber alert must link to its Associated Press source");
-assert.ok(riskGrid[1].includes("Canada warns AI-assisted intrusion could take public services offline"), "The Canada cyber alert headline must be present");
+const riskGridStart = html.indexOf('<div class="risk-news-grid">');
+const riskGridEnd = html.indexOf('<div class="risk-watch-foot">', riskGridStart);
+assert.ok(riskGridStart >= 0 && riskGridEnd > riskGridStart, "The frontier signals news grid must exist");
+const riskGrid = html.slice(riskGridStart, riskGridEnd);
+assert.equal((riskGrid.match(/class="risk-news-card"/g) || []).length, 6, "The risk watch must contain the five existing stories plus the new Canada cyber alert");
+assert.ok(riskGrid.includes("https://apnews.com/article/6414f4539cba0da4da2fa724f6e36a37"), "The Canada cyber alert must link to its Associated Press source");
+assert.ok(riskGrid.includes("Canada warns AI-assisted intrusion could take public services offline"), "The Canada cyber alert headline must be present");
 assert.ok(html.includes("Canadá advierte que una intrusión asistida por IA podría dejar servicios públicos fuera de línea"), "The new risk story must have a Spanish translation");
 assert.ok(html.includes(".home-signal-ticker>span{display:flex") && html.includes("@media(forced-colors:active)"), "The signal strip must retain responsive and forced-colors styling");
 assert.match(html, /name="description" content="[^"]*VILANOVA AI MAP/i, "Main SEO description must retain VILANOVA AI MAP");
