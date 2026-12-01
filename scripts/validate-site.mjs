@@ -60,6 +60,12 @@ assert.match(footerMatch[1], /^\s*<a href="mailto:strategy@vilanovagroup\.site">
   "The footer must contain only the strategy email link");
 assert.ok(html.includes("VILANOVA AI MAP"), "The VILANOVA AI MAP brand must appear in the main page");
 assert.ok(html.includes('href="/mapa-ia/"'), "The main page must link to the approved VILANOVA AI MAP route");
+assert.ok(html.includes('class="ticker home-signal-ticker"'), "The homepage must use the restrained institutional signal strip");
+assert.ok(html.includes("STRATEGY / RESEARCH / CONNECTION / OPPORTUNITY") && html.includes("ESTRATEGIA / INVESTIGACIÓN / CONEXIÓN / OPORTUNIDAD"), "The signal strip must remain bilingual");
+assert.ok(html.includes("SYSTEM IN EVOLUTION") && html.includes("SISTEMA EN EVOLUCIÓN"), "The signal status must remain bilingual");
+assert.ok(html.includes("Enfoque estratégico: estrategia, investigación, conexión y oportunidades") && html.includes("Strategic focus: strategy, research, connection and opportunity"), "The signal strip accessible label must follow the selected language");
+assert.ok(!/APOCALIPSIS 9:6|APOCALYPSE SIGNAL|scripture-marquee|errorBlink|class="error-code"/i.test(html), "Apocalyptic and blinking error treatments must not return to the homepage");
+assert.ok(html.includes(".home-signal-ticker>span{display:flex") && html.includes("@media(forced-colors:active)"), "The signal strip must retain responsive and forced-colors styling");
 assert.match(html, /name="description" content="[^"]*VILANOVA AI MAP/i, "Main SEO description must retain VILANOVA AI MAP");
 assert.match(html, /property="og:title" content="[^"]*VILANOVA AI MAP/i, "Open Graph title must retain VILANOVA AI MAP");
 assert.match(html, /name="twitter:title" content="[^"]*VILANOVA AI MAP/i, "Twitter title must retain VILANOVA AI MAP");
