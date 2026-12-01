@@ -97,11 +97,13 @@ for (const route of sectionRoutes) {
   assert.match(page, /name="description" content="[^"]*VILANOVA AI MAP/i, "Each section SEO description must preserve VILANOVA AI MAP: " + route.path);
   assert.match(page, /property="og:title" content="[^"]*VILANOVA AI MAP/i, "Each section Open Graph title must preserve VILANOVA AI MAP: " + route.path);
   assert.ok(page.includes("const pageMeta="), "Each section must retain bilingual page-specific metadata: " + route.path);
-  const pageNav = page.match(/<nav\\b[^>]*>[\\s\\S]*?<\\/nav>/i);
+  const navStart = page.indexOf("<nav");
+  const navEnd = page.indexOf("</nav>", navStart);
+  const pageNav = navStart >= 0 && navEnd >= 0 ? page.slice(navStart, navEnd + 6) : "";
   assert.ok(pageNav, "Each section must expose primary navigation: " + route.path);
-  assert.ok(pageNav[0].includes(`<a href="${route.href}" aria-current="page">`), "The current section must be identified in navigation: " + route.path);
-  assert.ok(pageNav[0].includes('href="/#ai-solutions"'), "VILANOVA AI SOLUTIONS must link to its homepage anchor: " + route.path);
-  assert.ok(!pageNav[0].includes("/vilanova-ai-solutions/"), "Navigation must not link to the removed standalone AI Solutions route: " + route.path);
+  assert.ok(pageNav.includes(`<a href="${route.href}" aria-current="page">`), "The current section must be identified in navigation: " + route.path);
+  assert.ok(pageNav.includes('href="/#ai-solutions"'), "VILANOVA AI SOLUTIONS must link to its homepage anchor: " + route.path);
+  assert.ok(!pageNav.includes("/vilanova-ai-solutions/"), "Navigation must not link to the removed standalone AI Solutions route: " + route.path);
 }
 const robotsPath = resolve(root, "robots.txt");
 const sitemapPath = resolve(root, "sitemap.xml");
