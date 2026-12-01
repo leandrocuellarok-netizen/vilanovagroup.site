@@ -1059,3 +1059,208 @@ nav a[aria-current="page"]:after {
     box-shadow: none;
   }
 }
+
+
+/* VILANOVA AI SOLUTIONS — evidence and prompt workflow instrument panels. */
+.solutions-deck {
+  max-width: 860px;
+  color: #c9bdb7;
+  line-height: 1.72;
+}
+.radar-shell {
+  position: relative;
+  isolation: isolate;
+  border-color: rgba(141,43,58,.58);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(141,43,58,.16), transparent 38%),
+    linear-gradient(145deg, #100b0c 0%, #0b0909 62%, #080707 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 22px 52px rgba(0,0,0,.22);
+}
+.radar-shell::before {
+  content: "RADAR / 01";
+  position: absolute;
+  z-index: 0;
+  top: 78px;
+  right: 16px;
+  color: rgba(210,160,164,.055);
+  font: clamp(44px,8vw,108px) "VT323", monospace;
+  letter-spacing: .04em;
+  pointer-events: none;
+  user-select: none;
+}
+.radar-shell > * {
+  position: relative;
+  z-index: 1;
+}
+.radar-head {
+  background: linear-gradient(90deg, rgba(84,5,17,.18), rgba(9,7,6,.18));
+}
+.radar-head .micro {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d2a0a4;
+}
+.radar-head .micro::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+.radar-metrics {
+  border-color: rgba(141,43,58,.42);
+  background: rgba(4,4,4,.34);
+}
+.radar-metrics div {
+  min-width: 0;
+  background: linear-gradient(145deg, rgba(84,5,17,.09), transparent 82%);
+  border-right-color: rgba(141,43,58,.32);
+}
+.radar-metrics small {
+  color: #d2a0a4;
+  line-height: 1.55;
+}
+.radar-metrics span {
+  color: #b8aaa4;
+  line-height: 1.55;
+}
+.radar-empty {
+  background: linear-gradient(90deg, rgba(84,5,17,.12), transparent 76%);
+}
+.radar-orbit {
+  border-color: rgba(210,160,164,.58);
+  box-shadow: inset 0 0 0 8px rgba(141,43,58,.07), 0 0 32px rgba(141,43,58,.12);
+}
+.radar-orbit:before {
+  border-color: rgba(210,160,164,.36);
+}
+.radar-orbit:after {
+  border-color: #d2a0a4;
+}
+.radar-method {
+  color: #c0b3ad;
+}
+.fabric-shell .fabric-sequence {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: rgba(210,160,164,.38);
+  background: linear-gradient(120deg, rgba(84,5,17,.16), rgba(6,5,5,.72));
+}
+.fabric-shell .fabric-sequence::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 16.6667%;
+  right: 16.6667%;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(210,160,164,.56) 18%, rgba(210,160,164,.32) 82%, transparent);
+  pointer-events: none;
+}
+.fabric-shell .fabric-step {
+  position: relative;
+  z-index: 1;
+  min-height: 68px;
+  background: transparent;
+  border-right-color: rgba(141,43,58,.42);
+}
+.fabric-shell .fabric-step b {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border: 1px solid rgba(210,160,164,.58);
+  background: #0b0809;
+  color: #e2b8bd;
+  box-shadow: 0 0 0 4px rgba(141,43,58,.08);
+}
+.fabric-shell .fabric-step span {
+  line-height: 1.6;
+}
+.fabric-shell .fabric-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border-color: rgba(210,160,164,.44);
+  background: rgba(5,4,4,.78);
+  color: #e2b8bd;
+}
+.fabric-shell .fabric-code::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+.fabric-shell .fabric-foot {
+  border-top-color: rgba(141,43,58,.42);
+  background: linear-gradient(90deg, rgba(84,5,17,.08), transparent 65%);
+}
+@media (max-width: 760px) {
+  .radar-shell::before {
+    top: 86px;
+    right: 8px;
+    font-size: 52px;
+  }
+  .radar-metrics div {
+    min-height: 118px;
+    padding: 16px 12px;
+  }
+  .radar-metrics small {
+    font-size: 8px;
+  }
+  .radar-empty {
+    gap: 18px;
+  }
+  .fabric-shell .fabric-sequence::before {
+    left: 31px;
+    right: auto;
+    top: 31px;
+    bottom: 31px;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(180deg, transparent, rgba(210,160,164,.56) 18%, rgba(210,160,164,.32) 82%, transparent);
+  }
+  .fabric-shell .fabric-step {
+    min-height: 58px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .radar-orbit {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .radar-shell {
+    border-color: CanvasText;
+    background: Canvas;
+    box-shadow: none;
+  }
+  .radar-shell::before {
+    display: none;
+  }
+  .radar-head .micro::before {
+    border-color: CanvasText;
+  }
+  .fabric-shell .fabric-sequence {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+  .fabric-shell .fabric-sequence::before {
+    background: CanvasText;
+  }
+  .fabric-shell .fabric-step b {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+  .fabric-shell .fabric-code::before {
+    border-color: CanvasText;
+  }
+}
