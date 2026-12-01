@@ -164,6 +164,11 @@ assert.equal(readFileSync(resolve(root, "CNAME"), "utf8").trim(), "vilanovagroup
   "GitHub Pages custom-domain file must remain unchanged");
 assert.ok(!/\bcontact\b/i.test(html), "Obsolete CONTACT labels and styling must not remain in the main page");
 assert.match(html, /@media\s*\(max-width:\s*760px\)/i, "The main page must include a mobile responsive breakpoint");
+assert.ok(!/pinterest/i.test(html), "The homepage must not retain Pinterest embeds, scripts, branding or references");
+assert.ok(html.includes('<div class="hero-ambient" aria-hidden="true"></div>'), "The homepage must use the original decorative ambient layer");
+assert.ok(html.includes('id="hero-ambient-motion"') && html.includes("@keyframes hero-ambient-drift") &&
+  html.includes("@media(prefers-reduced-motion:reduce)"), "The ambient motion must include its own animation and reduced-motion fallback");
+assert.ok(html.includes("specimen-plate.svg") && html.includes("hero-ambient:before"), "The ambient layer must use the existing original artwork with a restrained visual overlay");
 assert.ok(!/<img\b(?![^>]*\balt=)[^>]*>/i.test(html), "Every main-page image must have alternative text");
 assert.ok(html.includes("skip-link") && html.includes("data-language") && html.includes("aria-pressed"),
   "The main page must expose a skip link and accessible language controls");
