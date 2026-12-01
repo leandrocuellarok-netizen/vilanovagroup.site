@@ -973,3 +973,89 @@ nav a[aria-current="page"]:after {
   .fabric-head .micro::before { border-color: CanvasText; }
   .fabric-actions button:first-child { border: 2px solid ButtonText; }
 }
+
+
+/* RESULTS — archival instrumentation for supporting initiatives. */
+.results-grid > .result-card:not(:first-child) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(141,43,58,.12), transparent 34%),
+    linear-gradient(145deg, rgba(84,5,17,.2), rgba(10,5,4,.16)),
+    repeating-linear-gradient(90deg, transparent 0 35px, rgba(210,160,164,.018) 36px);
+}
+.results-grid > .result-card:not(:first-child)::before {
+  z-index: 2;
+  opacity: .58;
+  transition: width .24s ease, opacity .24s ease;
+}
+.results-grid > .result-card:not(:first-child)::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-top: 1px solid rgba(210,160,164,.4);
+  border-right: 1px solid rgba(210,160,164,.4);
+  background: repeating-linear-gradient(0deg, transparent 0 7px, rgba(210,160,164,.08) 8px);
+  opacity: .46;
+  pointer-events: none;
+  transition: opacity .24s ease, transform .24s ease;
+}
+.results-grid > .result-card:not(:first-child) > * {
+  position: relative;
+  z-index: 1;
+}
+.results-grid > .result-card:not(:first-child):hover,
+.results-grid > .result-card:not(:first-child):focus-within {
+  border-color: rgba(210,160,164,.76);
+  box-shadow: inset 2px 0 0 rgba(141,43,58,.9), 0 16px 38px rgba(0,0,0,.24);
+}
+.results-grid > .result-card:not(:first-child):hover::before,
+.results-grid > .result-card:not(:first-child):focus-within::before {
+  width: 92px;
+  opacity: 1;
+}
+.results-grid > .result-card:not(:first-child):hover::after,
+.results-grid > .result-card:not(:first-child):focus-within::after {
+  opacity: .92;
+  transform: translate(-3px,3px);
+}
+@media (max-width: 760px) {
+  .results-grid > .result-card:not(:first-child)::after {
+    top: 10px;
+    right: 10px;
+    width: 26px;
+    height: 26px;
+    opacity: .28;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .results-grid > .result-card:not(:first-child)::before,
+  .results-grid > .result-card:not(:first-child)::after {
+    transition: none;
+  }
+  .results-grid > .result-card:not(:first-child):hover,
+  .results-grid > .result-card:not(:first-child):focus-within {
+    transform: none;
+  }
+  .results-grid > .result-card:not(:first-child):hover::after,
+  .results-grid > .result-card:not(:first-child):focus-within::after {
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  .results-grid > .result-card:not(:first-child)::after {
+    border-color: CanvasText;
+    background: none;
+    opacity: 1;
+  }
+  .results-grid > .result-card:not(:first-child):hover,
+  .results-grid > .result-card:not(:first-child):focus-within {
+    border-color: Highlight;
+    box-shadow: none;
+  }
+}
