@@ -126,6 +126,21 @@ for (const entry of mediaMarkupPages) {
     "The media signal caption must not be duplicated on " + entry.path);
 }
 const editorialCss = readFileSync(resolve(root, "assets/editorial-instrument.css"), "utf8");
+const paletteAuditPages = [
+  { path: "index.html", page: html },
+  ...sectionRoutes.map(route => ({ path: route.path, page: readFileSync(resolve(root, route.path), "utf8") })),
+  { path: "mapa-ia/index.html", page: mapPage }
+];
+const legacyPalettePattern = /#(?:c8ff36|d4ff3f|283020|10120d|090a08|11130f|12150d|0b0c0b|6b7651|899b38|42473a|343832|92948a|77796f|11150d|758d13|8cae20)(?:[0-9a-f]{2})?/i;
+for (const entry of paletteAuditPages) {
+  assert.ok(!legacyPalettePattern.test(entry.page), "Legacy lime/olive palette must not return on " + entry.path);
+}
+for (const entry of paletteAuditPages.slice(0, 5)) {
+  assert.ok(entry.page.includes("--signal:#8d2b3a"), "Primary pages must declare the burgundy signal token on " + entry.path);
+}
+assert.ok(mapPage.includes("--acid:#b77b85"), "VILANOVA AI MAP must use an accessible burgundy accent");
+assert.ok(mapPage.includes("outline:2px solid #d2a0a4"), "VILANOVA AI MAP keyboard focus must use a visible high-contrast accent");
+assert.ok(editorialCss.includes("outline-color: #d2a0a4"), "Shared pages must retain a high-contrast keyboard focus indicator");
 assert.ok(editorialCss.includes(".intel-visual .intel-caption") &&
   editorialCss.includes("@media (prefers-reduced-motion: reduce)") &&
   editorialCss.includes(".intel .media-marquee b"),
