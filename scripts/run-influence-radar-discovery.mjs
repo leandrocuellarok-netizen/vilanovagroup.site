@@ -1,0 +1,16 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { createGdeltDocClient } from "./gdelt-doc-adapter.mjs";
+import { buildMediaReviewQueue } from "./build-media-review-queue.mjs";
+const query = '(influencer OR "creador de contenido" OR streamer OR youtuber OR "figura pública" OR "embajador de marca") sourcecountry:ARG sourcelang:Spanish';
+const client = createGdeltDocClient();
+const discovery = await client.search({ query, timespan: "24h", maxRecords: 100, sort: "DateDesc" });
+const queue = buildMediaReviewQueue(discovery);
+const outputDir = resolve(process.cwd(), "artifacts/influence-radar");
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(resolve(outputDir, "discovery-candidates.json"), JSON.stringify(discovery, null, 2) + "\n");
+writeFileSync(resolve(outputDir, "human-review-queue.json"), JSON.stringify(queue, null, 2) + "\n");
+const csvCell = value => '"' + String(value ?? "").replace(/"/g, '""') + '"';
+const rows = [["candidate_id","title","source_domain","source_url","provider_seen_at","publication_at","review_status"], ...queue.candidates.map(item => [item.candidate_id,item.title,item.source_domain,item.source_url,item.provider_seen_at ?? "", "", "unreviewed"])];
+writeFileSync(resolve(outputDir, "human-review-queue.csv"), rows.map(row => row.map(csvCell).join(",")).join("\r\n") + "\r\n");
+console.log(JSON.stringify({provider:"GDELT DOC 2.0",retrieved_at:discovery.retrieved_at,requested_window:"24h",result_count:discovery.result_count,review_queue_count:queue.candidate_count,status:"awaiting_human_review",ledger_imported:false,output_files:["discovery-candidates.json","human-review-queue.json","human-review-queue.csv"]},null,2));
