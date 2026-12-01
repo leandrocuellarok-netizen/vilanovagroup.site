@@ -8,6 +8,9 @@ const root = process.cwd();
 const htmlPath = resolve(root, "index.html");
 assert.ok(existsSync(htmlPath), "index.html must exist");
 const html = readFileSync(htmlPath, "utf8");
+const spaceGroteskFont = "family=Space+Grotesk:wght@400;500;600;700";
+const gstaticPreconnect = '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>';
+assert.ok(html.includes(spaceGroteskFont) && html.includes(gstaticPreconnect), "The homepage must load its declared Space Grotesk family with a font-file preconnect");
 const structuralHtml = html.replace(/<script\b[\s\S]*?<\/script>/gi, "");
 const auditScript = readFileSync(resolve(root, "scripts/audit-influencer-freshness.mjs"), "utf8");
 const auditTests = readFileSync(resolve(root, "scripts/test-influencer-freshness.mjs"), "utf8");
@@ -94,6 +97,7 @@ assert.equal(organizationData.subjectOf.url, "https://vilanovagroup.site/mapa-ia
 const mapPagePath = resolve(root, "mapa-ia/index.html");
 assert.ok(existsSync(mapPagePath), "The /mapa-ia/ route must resolve to a GitHub Pages index file");
 const mapPage = readFileSync(mapPagePath, "utf8");
+assert.ok(mapPage.includes(spaceGroteskFont) && mapPage.includes(gstaticPreconnect), "VILANOVA AI MAP must load Space Grotesk with a font-file preconnect");
 assert.match(mapPage, /<html lang="en"/i, "The VILANOVA AI MAP page must declare its initial language");
 assert.ok(mapPage.includes("VILANOVA AI MAP"), "The map route must preserve the exact brand name");
 assert.ok(mapPage.includes('rel="canonical" href="https://vilanovagroup.site/mapa-ia/"'), "The map route must declare its canonical URL");
@@ -112,6 +116,7 @@ for (const route of sectionRoutes) {
   const pagePath = resolve(root, route.path);
   assert.ok(existsSync(pagePath), "Every primary section must have a GitHub Pages index file: " + route.path);
   const page = readFileSync(pagePath, "utf8");
+  assert.ok(page.includes(spaceGroteskFont) && page.includes(gstaticPreconnect), "Each primary section must load Space Grotesk with a font-file preconnect: " + route.path);
   assert.ok(page.includes(`<link rel="canonical" href="${route.url}">`), "Each section must declare its own canonical URL: " + route.path);
   assert.ok(page.includes(`<meta property="og:url" content="${route.url}">`), "Each section Open Graph URL must match its canonical URL: " + route.path);
   assert.match(page, /name="description" content="[^"]*VILANOVA AI MAP/i, "Each section SEO description must preserve VILANOVA AI MAP: " + route.path);
