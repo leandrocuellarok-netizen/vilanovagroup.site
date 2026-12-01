@@ -82,13 +82,34 @@ assert.ok(mapPage.includes("does not currently display a live cadastral map") &&
   "The map route must disclose that live cadastral data is not connected");
 assert.ok(mapPage.includes("aria-pressed") && mapPage.includes("prefers-reduced-motion:reduce") && mapPage.includes("focus-visible"),
   "The map route must preserve keyboard focus, language-state and reduced-motion accessibility");
+const sectionRoutes = [
+  { path: "ecosistema/index.html", url: "https://vilanovagroup.site/ecosistema/", href: "/ecosistema/", label: "ECOSISTEMA" },
+  { path: "ventures/index.html", url: "https://vilanovagroup.site/ventures/", href: "/ventures/", label: "RESULTS" },
+  { path: "vilanova-ai-media/index.html", url: "https://vilanovagroup.site/vilanova-ai-media/", href: "/vilanova-ai-media/", label: "VILANOVA AI MEDIA" },
+  { path: "network/index.html", url: "https://vilanovagroup.site/network/", href: "/network/", label: "NETWORK" }
+];
+for (const route of sectionRoutes) {
+  const pagePath = resolve(root, route.path);
+  assert.ok(existsSync(pagePath), "Every primary section must have a GitHub Pages index file: " + route.path);
+  const page = readFileSync(pagePath, "utf8");
+  assert.ok(page.includes(`<link rel="canonical" href="${route.url}">`), "Each section must declare its own canonical URL: " + route.path);
+  assert.ok(page.includes(`<meta property="og:url" content="${route.url}">`), "Each section Open Graph URL must match its canonical URL: " + route.path);
+  assert.match(page, /name="description" content="[^"]*VILANOVA AI MAP/i, "Each section SEO description must preserve VILANOVA AI MAP: " + route.path);
+  assert.match(page, /property="og:title" content="[^"]*VILANOVA AI MAP/i, "Each section Open Graph title must preserve VILANOVA AI MAP: " + route.path);
+  assert.ok(page.includes("const pageMeta="), "Each section must retain bilingual page-specific metadata: " + route.path);
+  const pageNav = page.match(/<nav\\b[^>]*>[\\s\\S]*?<\\/nav>/i);
+  assert.ok(pageNav, "Each section must expose primary navigation: " + route.path);
+  assert.ok(pageNav[0].includes(`<a href="${route.href}" aria-current="page">`), "The current section must be identified in navigation: " + route.path);
+  assert.ok(pageNav[0].includes('href="/#ai-solutions"'), "VILANOVA AI SOLUTIONS must link to its homepage anchor: " + route.path);
+  assert.ok(!pageNav[0].includes("/vilanova-ai-solutions/"), "Navigation must not link to the removed standalone AI Solutions route: " + route.path);
+}
 const robotsPath = resolve(root, "robots.txt");
 const sitemapPath = resolve(root, "sitemap.xml");
 assert.ok(existsSync(robotsPath) && existsSync(sitemapPath), "Robots policy and XML sitemap must exist");
 assert.ok(readFileSync(robotsPath, "utf8").includes("https://vilanovagroup.site/sitemap.xml"), "Robots policy must expose the sitemap");
 const sitemap = readFileSync(sitemapPath, "utf8");
-assert.ok(sitemap.includes("https://vilanovagroup.site/") && sitemap.includes("https://vilanovagroup.site/mapa-ia/"),
-  "Sitemap must include both canonical pages");
+assert.ok(["https://vilanovagroup.site/", "https://vilanovagroup.site/mapa-ia/", ...sectionRoutes.map(route => route.url)].every(url => sitemap.includes(url)),
+  "Sitemap must include the homepage, VILANOVA AI MAP and every primary section route");
 assert.equal(readFileSync(resolve(root, "CNAME"), "utf8").trim(), "vilanovagroup.site",
   "GitHub Pages custom-domain file must remain unchanged");
 assert.ok(!/\bcontact\b/i.test(html), "Obsolete CONTACT labels and styling must not remain in the main page");
