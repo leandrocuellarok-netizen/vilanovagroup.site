@@ -11,6 +11,17 @@ const html = readFileSync(htmlPath, "utf8");
 const spaceGroteskFont = "family=Space+Grotesk:wght@400;500;600;700";
 const gstaticPreconnect = '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>';
 assert.ok(html.includes(spaceGroteskFont) && html.includes(gstaticPreconnect), "The homepage must load its declared Space Grotesk family with a font-file preconnect");
+const editorialTypographyRoot = ":root{--sans:'Space Grotesk',sans-serif;--mono:'DM Mono',monospace;--display:'VT323',monospace}";
+function assertEditorialTypography(page, label) {
+  const block = page.match(/<style id="vilanova-terminal-typography">([\s\S]*?)<\/style>/i);
+  assert.ok(block, label + " must declare its editorial typography system");
+  assert.ok(block[1].includes(editorialTypographyRoot), label + " must use Space Grotesk for prose, DM Mono for technical labels and VT323 only for display headings");
+  assert.ok(block[1].includes("body,button,input,textarea,select{font-family:var(--sans)}"), label + " body copy and form controls must use the readable sans-serif family");
+  assert.ok(block[1].includes("font-family:var(--mono)") && block[1].includes("font-family:var(--display)"), label + " must preserve distinct metadata and display type roles");
+}
+assertEditorialTypography(html, "The homepage");
+const promptIntroTypography = html.match(/\.fabric-position-intro p\{([^}]*)\}/);
+assert.ok(promptIntroTypography && promptIntroTypography[1].includes("font:clamp(15px,1.35vw,18px)/1.75 var(--sans)"), "The prompt-builder introduction must use the readable editorial text family");
 const structuralHtml = html.replace(/<script\b[\s\S]*?<\/script>/gi, "");
 const auditScript = readFileSync(resolve(root, "scripts/audit-influencer-freshness.mjs"), "utf8");
 const auditTests = readFileSync(resolve(root, "scripts/test-influencer-freshness.mjs"), "utf8");
@@ -98,6 +109,7 @@ const mapPagePath = resolve(root, "mapa-ia/index.html");
 assert.ok(existsSync(mapPagePath), "The /mapa-ia/ route must resolve to a GitHub Pages index file");
 const mapPage = readFileSync(mapPagePath, "utf8");
 assert.ok(mapPage.includes(spaceGroteskFont) && mapPage.includes(gstaticPreconnect), "VILANOVA AI MAP must load Space Grotesk with a font-file preconnect");
+assert.ok(mapPage.includes("--sans:'Space Grotesk',sans-serif") && mapPage.includes("--mono:'DM Mono',monospace") && mapPage.includes("font-family:var(--sans)"), "VILANOVA AI MAP must preserve the shared readable sans-serif and technical metadata hierarchy");
 assert.match(mapPage, /<html lang="en"/i, "The VILANOVA AI MAP page must declare its initial language");
 assert.ok(mapPage.includes("VILANOVA AI MAP"), "The map route must preserve the exact brand name");
 assert.ok(mapPage.includes('rel="canonical" href="https://vilanovagroup.site/mapa-ia/"'), "The map route must declare its canonical URL");
@@ -117,6 +129,7 @@ for (const route of sectionRoutes) {
   assert.ok(existsSync(pagePath), "Every primary section must have a GitHub Pages index file: " + route.path);
   const page = readFileSync(pagePath, "utf8");
   assert.ok(page.includes(spaceGroteskFont) && page.includes(gstaticPreconnect), "Each primary section must load Space Grotesk with a font-file preconnect: " + route.path);
+  assertEditorialTypography(page, route.path);
   assert.ok(page.includes(`<link rel="canonical" href="${route.url}">`), "Each section must declare its own canonical URL: " + route.path);
   assert.ok(page.includes(`<meta property="og:url" content="${route.url}">`), "Each section Open Graph URL must match its canonical URL: " + route.path);
   assert.match(page, /name="description" content="[^"]*VILANOVA AI MAP/i, "Each section SEO description must preserve VILANOVA AI MAP: " + route.path);
