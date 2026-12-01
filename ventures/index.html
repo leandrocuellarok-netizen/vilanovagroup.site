@@ -186,11 +186,16 @@ body.hovering #cursor{width:76px;height:56px;border:0;border-radius:0;background
 #cursor[data-mode="view"],#cursor[data-mode="move"],#cursor[data-mode="action"]{width:66px;height:48px;border:0;border-radius:0;background:transparent;transform:translate(-50%,-50%)}
 @media(prefers-reduced-motion:reduce){#cursor,body.hovering #cursor{transition:none}}
 </style>
+<style id="yellow-native-pointer">
+body{cursor:url('/assets/yellow-pointer.svg') 3 2,auto!important}
+a,button,summary,[role="button"]{cursor:url('/assets/yellow-pointer.svg') 3 2,pointer!important}
+#cursor{display:none!important}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">SKIP TO CONTENT</a>
 <div id="reading-progress" role="progressbar" aria-label="Page reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
-<div id="grain" aria-hidden="true"></div><div id="cursor" aria-hidden="true"><img src="/assets/yellow-horse-cursor.svg" alt="" width="66" height="48"><span>SCAN</span></div>
+<div id="grain" aria-hidden="true"></div><div id="cursor" aria-hidden="true"><span>SCAN</span></div>
 <header><a class="brand brand-logo" href="#top" aria-label="Vilanova Group — back to top"><img src="/assets/LOGOVILANOVAGROUP.png" alt="VILANOVA GROUP" width="220" height="72"></a><div class="midnight-countdowns" aria-label="Countdown to midnight in Buenos Aires and the United States"><div class="midnight-counter" id="buenos-aires"><span class="zone">BUENOS AIRES</span><span class="remaining">--:--:--</span><span class="label">PARA MEDIANOCHE</span></div><div class="midnight-counter" id="usa"><span class="zone">EE.UU. · ESTE</span><span class="remaining">--:--:--</span><span class="label">PARA MEDIANOCHE</span></div></div><nav aria-label="Primary navigation"><a href="/ecosistema/">ECOSISTEMA</a><a href="/ventures/" aria-current="page">VENTURES</a><a href="/vilanova-ai-media/">VILANOVA AI MEDIA</a><a href="/#ai-solutions">VILANOVA AI SOLUTIONS</a><a href="/network/">NETWORK</a></nav><div class="language-switch" role="group" aria-label="Language / Idioma"><button type="button" data-language="es" aria-pressed="true">ES</button><span class="divider">/</span><button type="button" data-language="en" aria-pressed="false">EN</button></div></header>
 <main id="main-content"><a class="route-home" href="/">← INICIO / ECOSISTEMA</a>
 <div class="hero" id="top">
