@@ -11,10 +11,12 @@ for (const path of promptPages) {
   assert.ok(page.includes("window.vilanovaSetFabricLanguage"), path + " must synchronize dynamic status messages with the language switcher");
 }
 const moduleStart = html.indexOf("const fabricModules={");
+const statusStart = html.indexOf("const fabricStatusMessages={", moduleStart);
 const handlerStart = html.indexOf("fabricGenerate?.addEventListener", moduleStart);
-assert.ok(moduleStart >= 0 && handlerStart > moduleStart, "AI Fabric prompt builder must be present in index.html");
+const builderEnd = statusStart > moduleStart ? statusStart : handlerStart;
+assert.ok(moduleStart >= 0 && builderEnd > moduleStart && handlerStart > builderEnd, "AI Fabric prompt builder and status interface must be present in index.html");
 
-const builderSource = html.slice(moduleStart, handlerStart) + "\nglobalThis.__buildPrompt = fabricBuildPrompt;";
+const builderSource = html.slice(moduleStart, builderEnd) + "\nglobalThis.__buildPrompt = fabricBuildPrompt;";
 const sandbox = {};
 vm.runInNewContext(builderSource, sandbox, { timeout: 1000 });
 assert.equal(typeof sandbox.__buildPrompt, "function", "AI Fabric builder must be executable");
