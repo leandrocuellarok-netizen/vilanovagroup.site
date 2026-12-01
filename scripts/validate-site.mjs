@@ -280,10 +280,13 @@ assert.equal(readFileSync(resolve(root, "CNAME"), "utf8").trim(), "vilanovagroup
 assert.ok(!/\bcontact\b/i.test(html), "Obsolete CONTACT labels and styling must not remain in the main page");
 assert.match(html, /@media\s*\(max-width:\s*760px\)/i, "The main page must include a mobile responsive breakpoint");
 assert.ok(!/pinterest/i.test(html), "The homepage must not retain Pinterest embeds, scripts, branding or references");
-assert.ok(html.includes('<div class="hero-ambient" aria-hidden="true"></div>'), "The homepage must use the original decorative ambient layer");
-assert.ok(html.includes('id="hero-ambient-motion"') && html.includes("@keyframes hero-ambient-drift") &&
-  html.includes("@media(prefers-reduced-motion:reduce)"), "The ambient motion must include its own animation and reduced-motion fallback");
-assert.ok(html.includes("specimen-plate.svg") && html.includes("hero-ambient:before"), "The ambient layer must use the existing original artwork with a restrained visual overlay");
+assert.ok(html.includes('<div class="hero-ambient" aria-hidden="true"><img src="/assets/yellow-horse.svg" alt="" width="1200" height="760" decoding="async"></div>'), "The homepage hero must display the original yellow horse artwork");
+assert.ok(html.includes('<img src="/assets/yellow-horse-cursor.svg" alt="" width="66" height="48">'), "The custom pointer must use the original yellow horse cursor artwork");
+assert.ok(html.includes('id="hero-ambient-motion"') && html.includes("@keyframes yellow-horse-run") &&
+  html.includes("@media(prefers-reduced-motion:reduce)"), "The yellow horse must move when allowed and remain static for reduced-motion users");
+assert.ok(html.includes("yellow-horse.svg") && html.includes("yellow-horse-cursor.svg") && html.includes("#f2cf35"), "The horse artwork must use the approved yellow SVG assets");
+assert.ok(html.includes("#cursor:before,#cursor:after{display:none}") && html.includes("#cursor img{display:block"), "The cursor must show the horse icon rather than the previous scanning reticle");
+assert.ok(html.includes("hero-ambient img{animation:none!important;transform:none!important}"), "The horse background must fall back to a static image when reduced motion is requested");
 assert.ok(!/<img\b(?![^>]*\balt=)[^>]*>/i.test(html), "Every main-page image must have alternative text");
 assert.ok(html.includes("skip-link") && html.includes("data-language") && html.includes("aria-pressed"),
   "The main page must expose a skip link and accessible language controls");
