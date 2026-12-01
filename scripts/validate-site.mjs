@@ -125,8 +125,8 @@ const translations = JSON.parse(translationSource[1]);
 assert.equal(translations["A system."], "Un sistema.", "Spanish translation must cover the split ecosystem heading");
 assert.ok(!Object.hasOwn(translations, "THE ECOSYSTEM") && !Object.hasOwn(translations, "VENTURES"),
   "Approved section architecture labels must remain in English");
-assert.ok(html.includes('data-hero-word="the"') && html.includes("heroWords") && html.includes("document.documentElement.lang=lang"),
-  "The hero title and document language must switch between English and Spanish");
+assert.ok(html.includes('data-hero-word="ecosystem"') && html.includes("ecosystem:spanish?'ECOSISTEMA':'ECOSYSTEM'") && html.includes("document.documentElement.lang=lang"),
+  "The current ECOSYSTEM hero title and document language must switch between English and Spanish");
 assert.ok(html.includes("data-alt-es") && html.includes("taskField.placeholder") &&
   html.includes('meta[property="og:locale"]') && html.includes("organizationData.textContent=JSON.stringify(schema,null,2)"),
   "Language switching must update alternative text, input placeholder, social locale and structured data");
