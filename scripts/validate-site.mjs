@@ -105,6 +105,25 @@ for (const route of sectionRoutes) {
   assert.ok(pageNav.includes('href="/#ai-solutions"'), "VILANOVA AI SOLUTIONS must link to its homepage anchor: " + route.path);
   assert.ok(!pageNav.includes("/vilanova-ai-solutions/"), "Navigation must not link to the removed standalone AI Solutions route: " + route.path);
 }
+const mediaMarkupPages = [{ path: "index.html", page: html }, ...sectionRoutes.map(route => ({
+  path: route.path,
+  page: readFileSync(resolve(root, route.path), "utf8")
+}))];
+for (const entry of mediaMarkupPages) {
+  const mediaFigure = entry.page.match(/<figure class="intel-visual reveal">([\s\S]*?)<\/figure>/i);
+  assert.ok(mediaFigure, "VILANOVA AI MEDIA must use a semantic figure on " + entry.path);
+  assert.match(mediaFigure[1], /<img\b[^>]*src="\/assets\/signal-anatomy\.svg"[^>]*alt="[^"]+"/i,
+    "The media signal plate must retain its descriptive image alternative text on " + entry.path);
+  assert.match(mediaFigure[1], /<figcaption class="intel-caption">RESEARCH \/ TECHNOLOGY \/ INNOVATION — ARGENTINA’S MEDIA LANDSCAPE<\/figcaption>/i,
+    "The media signal plate must have one semantic caption on " + entry.path);
+  assert.equal((entry.page.match(/class="intel-caption"/g) || []).length, 1,
+    "The media signal caption must not be duplicated on " + entry.path);
+}
+const editorialCss = readFileSync(resolve(root, "assets/editorial-instrument.css"), "utf8");
+assert.ok(editorialCss.includes(".intel-visual .intel-caption") &&
+  editorialCss.includes("@media (prefers-reduced-motion: reduce)") &&
+  editorialCss.includes(".intel .media-marquee b"),
+  "The shared editorial system must style the media caption, reduce image motion and use the burgundy signal palette");
 const robotsPath = resolve(root, "robots.txt");
 const sitemapPath = resolve(root, "sitemap.xml");
 assert.ok(existsSync(robotsPath) && existsSync(sitemapPath), "Robots policy and XML sitemap must exist");
