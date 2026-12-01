@@ -63,12 +63,12 @@ assert.match(footerMatch[1], /^\s*<a href="mailto:strategy@vilanovagroup\.site">
 assert.ok(html.includes("VILANOVA AI MAP"), "The VILANOVA AI MAP brand must appear in the main page");
 assert.ok(html.includes('href="/mapa-ia/"'), "The main page must link to the approved VILANOVA AI MAP route");
 assert.ok(html.includes('class="ticker home-signal-ticker"'), "The homepage must use the restrained institutional signal strip");
-assert.ok(html.includes("STRATEGY / RESEARCH / CONNECTION / OPPORTUNITY") && html.includes("ESTRATEGIA / INVESTIGACIÓN / CONEXIÓN / OPORTUNIDAD"), "The signal strip must remain bilingual");
-assert.ok(html.includes("SYSTEM IN EVOLUTION") && html.includes("SISTEMA EN EVOLUCIÓN"), "The signal status must remain bilingual");
-assert.ok(html.includes("Enfoque estratégico: estrategia, investigación, conexión y oportunidades") && html.includes("Strategic focus: strategy, research, connection and opportunity"), "The signal strip accessible label must follow the selected language");
+assert.ok(html.includes("THE LAST WARNING WAS ALREADY AUTOMATED.") && html.includes("LA ÚLTIMA ADVERTENCIA YA ESTABA AUTOMATIZADA."), "The homepage marquee must display the apocalyptic technology warning bilingually");
+assert.ok(html.includes("SIGNAL LOST / 2040") && html.includes("SEÑAL PERDIDA / 2040"), "The marquee status must display the bilingual lost-signal state");
+assert.ok(html.includes("Señal tecnológica apocalíptica") && html.includes("Apocalyptic technology signal"), "The marquee accessible label must follow the selected language");
 assert.ok(!/APOCALIPSIS 9:6|APOCALYPSE SIGNAL|scripture-marquee|errorBlink|class="error-code"/i.test(html), "Apocalyptic and blinking error treatments must not return to the homepage");
 assert.ok(html.includes("APOCALIPSIS VERSION TECH"), "The homepage must retain the requested APOCALIPSIS VERSION TECH edition line");
-assert.ok(html.includes("class=\"ticker home-signal-ticker\"") && html.includes("STRATEGY / RESEARCH / CONNECTION / OPPORTUNITY"), "The existing institutional marquee must remain intact");
+assert.ok(html.includes('class="ticker home-signal-ticker"') && html.includes("THE LAST WARNING WAS ALREADY AUTOMATED."), "The original institutional marquee must remain and carry the new apocalyptic message");
 const riskGridStart = html.indexOf('<div class="risk-news-grid">');
 const riskGridEnd = html.indexOf('<div class="risk-watch-foot">', riskGridStart);
 assert.ok(riskGridStart >= 0 && riskGridEnd > riskGridStart, "The frontier signals news grid must exist");
