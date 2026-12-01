@@ -705,3 +705,271 @@ nav a[aria-current="page"]:after {
     box-shadow: none;
   }
 }
+
+
+/* VILANOVA AI FABRIC — bilingual prompt workflow, instrument-panel hierarchy and accessible controls. */
+.fabric-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: rgba(141,43,58,.72);
+  background:
+    radial-gradient(ellipse at 92% 0%, rgba(141,43,58,.18), transparent 38%),
+    linear-gradient(145deg, #100b0c 0%, #0b0909 62%, #080707 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 24px 58px rgba(0,0,0,.24);
+}
+.fabric-shell::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 31px, rgba(210,160,164,.045) 32px),
+    repeating-linear-gradient(0deg, transparent 0 31px, rgba(210,160,164,.035) 32px);
+  mask-image: linear-gradient(120deg, transparent 8%, #000 72%);
+  pointer-events: none;
+}
+.fabric-shell::after {
+  content: "FABRIC / 02";
+  position: absolute;
+  z-index: 0;
+  top: 88px;
+  right: -8px;
+  color: rgba(210,160,164,.055);
+  font: clamp(42px,8vw,112px) "VT323", monospace;
+  letter-spacing: .04em;
+  pointer-events: none;
+  user-select: none;
+}
+.fabric-shell > * {
+  position: relative;
+  z-index: 1;
+}
+.fabric-head {
+  align-items: flex-end;
+  padding: clamp(22px,3.5vw,38px);
+  background: linear-gradient(90deg, rgba(84,5,17,.18), rgba(9,7,6,.18));
+}
+.fabric-head .micro {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d2a0a4;
+}
+.fabric-head .micro::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border: 1px solid #d2a0a4;
+  transform: rotate(45deg);
+}
+.fabric-head h3 {
+  max-width: 760px;
+  font-size: clamp(28px,4vw,48px);
+  line-height: 1.02;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.fabric-code {
+  border: 1px solid rgba(210,160,164,.35);
+  padding: 10px 12px;
+  background: rgba(8,7,7,.7);
+  color: #d2a0a4;
+  line-height: 1.6;
+}
+.fabric-intro {
+  max-width: 780px;
+  margin: clamp(20px,3vw,30px) 24px 18px;
+  color: #d0c4be;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.fabric-sequence {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  margin: 0 24px 24px;
+  border: 1px solid rgba(141,43,58,.45);
+  background: rgba(4,4,4,.42);
+}
+.fabric-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 12px 16px;
+  border-right: 1px solid rgba(141,43,58,.35);
+  color: #d8cbc5;
+  font: 10px "DM Mono",monospace;
+  letter-spacing: .1em;
+}
+.fabric-step:last-child { border-right: 0; }
+.fabric-step b {
+  color: #d2a0a4;
+  font: 18px "VT323",monospace;
+}
+.fabric-label {
+  margin: 24px 24px 12px;
+  color: #d2a0a4;
+}
+.fabric-shell textarea {
+  border-color: rgba(141,43,58,.52);
+  background: rgba(5,5,5,.82);
+  line-height: 1.75;
+  min-height: 132px;
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.fabric-shell textarea:focus-visible,
+.fabric-shell select:focus-visible {
+  outline: 2px solid #d2a0a4;
+  outline-offset: 3px;
+  border-color: #d2a0a4;
+  box-shadow: 0 0 0 4px rgba(141,43,58,.18);
+}
+.fabric-controls {
+  padding: 0 24px;
+  gap: 14px;
+}
+.fabric-controls label {
+  margin: 0;
+  padding: 14px;
+  gap: 11px;
+  border: 1px solid rgba(141,43,58,.4);
+  border-top: 2px solid rgba(141,43,58,.78);
+  background: linear-gradient(145deg, rgba(84,5,17,.13), rgba(7,7,7,.6));
+  color: #d2a0a4;
+  line-height: 1.6;
+}
+.fabric-controls select {
+  min-height: 48px;
+  border-color: rgba(141,43,58,.55);
+  background: #080707;
+  color: #faf1e4;
+  font-size: 13px;
+}
+.fabric-actions {
+  padding: 22px 24px 24px;
+}
+.fabric-actions button {
+  min-height: 48px;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+.fabric-actions button:first-child {
+  border-color: #8d2b3a;
+  background: linear-gradient(135deg, #6f1c2b, #4a0711);
+  color: #fff4ed;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 8px 22px rgba(84,5,17,.18);
+}
+.fabric-actions button:first-child:hover:not(:disabled) {
+  background: linear-gradient(135deg, #852b3b, #5a0b18);
+  transform: translateY(-2px);
+}
+.fabric-actions button:not(:first-child) {
+  border-color: rgba(210,160,164,.48);
+  color: #e1c8c9;
+}
+.fabric-actions button:not(:first-child):hover:not(:disabled) {
+  border-color: #d2a0a4;
+  background: rgba(84,5,17,.28);
+  color: #fff4ed;
+}
+.fabric-actions button:focus-visible,
+.fabric-result summary:focus-visible {
+  outline: 2px solid #f0c8cd;
+  outline-offset: 4px;
+}
+.fabric-actions span {
+  flex: 1 1 100%;
+  border-left: 2px solid #8d2b3a;
+  padding: 10px 13px;
+  background: rgba(255,255,255,.025);
+  color: #c2b7b1;
+  font-size: 10px;
+}
+.fabric-result {
+  margin: 0 24px 22px;
+  padding: 0;
+  border: 1px solid rgba(141,43,58,.44);
+  background: rgba(3,3,3,.48);
+}
+.fabric-result summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 14px 16px;
+  color: #d2a0a4;
+  line-height: 1.5;
+  list-style: none;
+}
+.fabric-result summary::-webkit-details-marker { display: none; }
+.fabric-result summary::after {
+  content: "+";
+  margin-left: 16px;
+  color: #d2a0a4;
+  font: 20px "VT323",monospace;
+}
+.fabric-result[open] summary::after { content: "−"; }
+.fabric-result pre {
+  max-height: 520px;
+  margin: 0 14px 14px;
+  padding: 18px;
+  border: 1px solid rgba(141,43,58,.28);
+  background: #050505;
+  color: #e0d8d0;
+  font-size: 12px;
+  line-height: 1.85;
+}
+.fabric-foot {
+  color: #c2b7b1;
+  background: rgba(255,255,255,.018);
+}
+@media (max-width: 760px) {
+  .fabric-head { padding: 22px 18px; }
+  .fabric-head h3 { font-size: clamp(30px,8vw,40px); }
+  .fabric-code { white-space: normal; }
+  .fabric-intro { margin: 20px 16px 16px; }
+  .fabric-sequence {
+    grid-template-columns: 1fr;
+    margin: 0 16px 20px;
+  }
+  .fabric-step {
+    min-height: 44px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(141,43,58,.3);
+  }
+  .fabric-step:last-child { border-bottom: 0; }
+  .fabric-label { margin: 20px 16px 10px; }
+  .fabric-shell textarea { width: calc(100% - 32px); margin: 0 16px; }
+  .fabric-controls { padding: 0 16px; }
+  .fabric-actions { padding: 18px 16px; }
+  .fabric-actions button { width: 100%; text-align: center; }
+  .fabric-result { margin: 0 16px 16px; }
+  .fabric-result pre { margin: 0 8px 8px; padding: 12px; font-size: 11px; }
+  .fabric-foot { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fabric-shell textarea,
+  .fabric-actions button { transition: none; }
+  .fabric-actions button:first-child:hover:not(:disabled) { transform: none; }
+}
+@media (forced-colors: active) {
+  .fabric-shell,
+  .fabric-sequence,
+  .fabric-step,
+  .fabric-controls label,
+  .fabric-result,
+  .fabric-result pre {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+  .fabric-head .micro,
+  .fabric-code,
+  .fabric-step b,
+  .fabric-controls label,
+  .fabric-result summary {
+    color: CanvasText;
+  }
+  .fabric-head .micro::before { border-color: CanvasText; }
+  .fabric-actions button:first-child { border: 2px solid ButtonText; }
+}
