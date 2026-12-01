@@ -1438,3 +1438,135 @@ html body .network-grid p {
   html body .network-grid h3,
   html body .network-grid p { color: CanvasText; }
 }
+
+
+/* OPPORTUNITY INTAKE — clearer primary action and research path. */
+#ecosystem .opportunity-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, .42fr);
+  align-items: stretch;
+  gap: clamp(24px, 4vw, 64px);
+  padding: clamp(24px, 3.2vw, 40px);
+}
+#ecosystem .opportunity-panel::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 88% 50%, rgba(141,43,58,.19), transparent 38%),
+    linear-gradient(105deg, transparent 46%, rgba(210,160,164,.035) 100%);
+  pointer-events: none;
+}
+#ecosystem .opportunity-panel::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  border-top: 1px solid rgba(210,160,164,.35);
+  border-right: 1px solid rgba(210,160,164,.35);
+  pointer-events: none;
+}
+#ecosystem .opportunity-panel > div:first-child,
+#ecosystem .opportunity-actions {
+  position: relative;
+  z-index: 1;
+}
+#ecosystem .opportunity-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: 10px;
+  min-width: 0;
+  padding-left: clamp(18px, 2.2vw, 30px);
+  border-left: 1px solid rgba(210,160,164,.22);
+}
+#ecosystem .opportunity-actions a {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: center;
+  justify-content: start;
+  gap: 12px;
+  width: 100%;
+  min-height: 58px;
+  padding: 12px 14px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+#ecosystem .opportunity-actions a::before {
+  content: "02";
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(210,160,164,.48);
+  color: #d2a0a4;
+  font: 10px var(--mono);
+  letter-spacing: .08em;
+}
+#ecosystem .opportunity-actions a:last-child::before {
+  content: "01";
+  border-color: rgba(255,244,237,.58);
+  color: #fff4ed;
+}
+#ecosystem .opportunity-actions a:hover {
+  padding-left: 14px;
+  transform: translateX(3px);
+}
+#ecosystem .opportunity-actions a:focus-visible {
+  outline: 2px solid #f0c8cd;
+  outline-offset: 3px;
+}
+@media (max-width: 900px) {
+  #ecosystem .opportunity-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  #ecosystem .opportunity-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 18px 0 0;
+    border-left: 0;
+    border-top: 1px solid rgba(210,160,164,.22);
+  }
+}
+@media (max-width: 760px) {
+  #ecosystem .opportunity-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  #ecosystem .opportunity-panel {
+    padding: 22px 18px;
+  }
+  #ecosystem .opportunity-panel::after {
+    top: 10px;
+    right: 10px;
+    width: 28px;
+    height: 28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ecosystem .opportunity-actions a {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+@media (forced-colors: active) {
+  #ecosystem .opportunity-panel::before,
+  #ecosystem .opportunity-panel::after {
+    display: none;
+  }
+  #ecosystem .opportunity-actions {
+    border-color: CanvasText;
+  }
+  #ecosystem .opportunity-actions a::before {
+    border-color: CanvasText;
+    color: CanvasText;
+  }
+}
