@@ -247,3 +247,151 @@ nav a[aria-current="page"]:after {
     color: CanvasText;
   }
 }
+
+/* RESULTS — lead initiative with a clear editorial hierarchy. */
+.results-grid > .result-card:first-child {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(104px, .26fr) minmax(0, 1fr);
+  grid-template-areas:
+    "meta title"
+    "meta copy"
+    "meta action";
+  align-content: start;
+  column-gap: clamp(22px, 4vw, 58px);
+  min-height: 270px;
+  padding: clamp(26px, 4vw, 52px);
+  overflow: hidden;
+  isolation: isolate;
+  border-color: rgba(141, 43, 58, .82);
+  background:
+    radial-gradient(ellipse at 86% 18%, rgba(141, 43, 58, .18), transparent 38%),
+    linear-gradient(118deg, rgba(84, 5, 17, .28), rgba(10, 5, 4, .94) 62%);
+  box-shadow: inset 3px 0 0 var(--signal), 0 18px 50px rgba(0, 0, 0, .18);
+}
+.results-grid > .result-card:first-child::after {
+  content: "01";
+  position: absolute;
+  z-index: -1;
+  right: clamp(12px, 3vw, 42px);
+  bottom: -.22em;
+  color: rgba(210, 160, 164, .055);
+  font: clamp(150px, 24vw, 320px)/.8 "VT323", monospace;
+  pointer-events: none;
+  user-select: none;
+}
+.results-grid > .result-card:first-child .result-card-top {
+  grid-area: meta;
+  min-height: 100%;
+  margin: 0;
+  padding: 2px clamp(18px, 2.5vw, 34px) 0 0;
+  border-right: 1px solid rgba(141, 43, 58, .48);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 18px;
+}
+.results-grid > .result-card:first-child .idx {
+  color: #d2a0a4;
+  font: clamp(52px, 8vw, 104px)/.8 "VT323", monospace;
+  letter-spacing: -.035em;
+}
+.results-grid > .result-card:first-child .kind {
+  max-width: 12ch;
+  color: #b77b85;
+  font-size: 9px;
+  line-height: 1.6;
+}
+.results-grid > .result-card:first-child h3 {
+  grid-area: title;
+  max-width: 900px;
+  margin: 0 0 14px;
+  font-size: clamp(38px, 5.4vw, 72px);
+  line-height: .94;
+  text-wrap: balance;
+}
+.results-grid > .result-card:first-child p {
+  grid-area: copy;
+  max-width: 780px;
+  margin: 0 0 22px;
+  color: #d0c2bb;
+  font-size: clamp(14px, 1.25vw, 16px);
+  line-height: 1.8;
+}
+.results-grid > .result-card:first-child .result-link {
+  grid-area: action;
+  justify-self: start;
+  align-self: end;
+  position: relative;
+  z-index: 1;
+  margin-top: 2px;
+}
+.results-grid > .result-card:not(:first-child) {
+  transition: border-color .22s ease, background-color .22s ease, transform .22s ease, box-shadow .22s ease;
+}
+.results-grid > .result-card:not(:first-child):hover {
+  transform: translateY(-3px);
+  border-color: rgba(183, 123, 133, .72);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .2);
+}
+@media (max-width: 760px) {
+  .results-grid > .result-card:first-child {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "meta" "title" "copy" "action";
+    row-gap: 0;
+    min-height: 0;
+    padding: 22px;
+  }
+  .results-grid > .result-card:first-child .result-card-top {
+    min-height: 0;
+    margin: 0 0 18px;
+    padding: 0 0 14px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(141, 43, 58, .48);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .results-grid > .result-card:first-child .idx {
+    font-size: 48px;
+  }
+  .results-grid > .result-card:first-child .kind {
+    max-width: none;
+    text-align: right;
+  }
+  .results-grid > .result-card:first-child h3 {
+    font-size: clamp(34px, 11vw, 48px);
+  }
+  .results-grid > .result-card:first-child p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .results-grid > .result-card:first-child::after {
+    right: 8px;
+    bottom: -.12em;
+    font-size: 170px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .results-grid > .result-card:not(:first-child) {
+    transition: none;
+  }
+  .results-grid > .result-card:not(:first-child):hover {
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  .results-grid > .result-card:first-child {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+  .results-grid > .result-card:first-child .result-card-top {
+    border-color: CanvasText;
+  }
+  .results-grid > .result-card:first-child::after {
+    display: none;
+  }
+}
+
