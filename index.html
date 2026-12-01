@@ -206,7 +206,18 @@ header nav a:hover,header nav a:focus-visible{color:#c98b95}
 @media (prefers-reduced-motion: reduce){.error-code{animation:none;opacity:1}}
 @media(max-width:760px){.code-lab-editors,.risk-news-grid{grid-template-columns:1fr}.code-lab-editors textarea{min-height:170px}.risk-news-card{min-height:0}.error-code{font-size:14px}}
 </style><link rel="stylesheet" href="/assets/editorial-instrument.css">
-<style id="apocalypse-hero-placement">.apocalypse-hero-ticker{display:block!important;position:relative;z-index:2;margin:0 0 clamp(30px,5vw,64px);padding:15px 0;border-top:1px solid #540511;border-bottom:1px solid #540511;background:linear-gradient(90deg,#120608,#090909 45%,#120608);overflow:hidden}.apocalypse-hero-ticker>span{display:inline-flex;align-items:center;gap:22px;white-space:nowrap;animation:apocalypseTickerScroll 38s linear infinite}.apocalypse-hero-ticker .scripture-marquee{font-family:"Share Tech Mono",monospace!important;font-style:normal!important;font-size:clamp(14px,1.7vw,20px)!important;letter-spacing:.035em;color:#c52b3b!important;text-shadow:0 0 9px #a20d1b88!important}.apocalypse-hero-ticker .scripture-marquee i{font-family:"Share Tech Mono",monospace!important;color:#e15b66!important}.apocalypse-hero-ticker .error-code{display:inline-block;color:#e13a4c;font:700 14px "Share Tech Mono",monospace;letter-spacing:.16em;animation:errorBlink 1.15s steps(2,start) infinite}@keyframes apocalypseTickerScroll{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}@media(prefers-reduced-motion:reduce){.apocalypse-hero-ticker>span{animation:none}.apocalypse-hero-ticker .error-code{animation:none}}</style></head>
+<style id="apocalypse-hero-placement">.apocalypse-hero-ticker{display:block!important;position:relative;z-index:2;margin:0 0 clamp(30px,5vw,64px);padding:15px 0;border-top:1px solid #540511;border-bottom:1px solid #540511;background:linear-gradient(90deg,#120608,#090909 45%,#120608);overflow:hidden}.apocalypse-hero-ticker>span{display:inline-flex;align-items:center;gap:22px;white-space:nowrap;animation:apocalypseTickerScroll 38s linear infinite}.apocalypse-hero-ticker .scripture-marquee{font-family:"Share Tech Mono",monospace!important;font-style:normal!important;font-size:clamp(14px,1.7vw,20px)!important;letter-spacing:.035em;color:#c52b3b!important;text-shadow:0 0 9px #a20d1b88!important}.apocalypse-hero-ticker .scripture-marquee i{font-family:"Share Tech Mono",monospace!important;color:#e15b66!important}.apocalypse-hero-ticker .error-code{display:inline-block;color:#e13a4c;font:700 14px "Share Tech Mono",monospace;letter-spacing:.16em;animation:errorBlink 1.15s steps(2,start) infinite}@keyframes apocalypseTickerScroll{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}@media(prefers-reduced-motion:reduce){.apocalypse-hero-ticker>span{animation:none}.apocalypse-hero-ticker .error-code{animation:none}}</style><style id="homepage-cover-only">
+/* Homepage is a cover, not a duplicate of the section pages. */
+body:has(main#main-content) #ecosystem,
+body:has(main#main-content) #ventures,
+body:has(main#main-content) #intelligence,
+body:has(main#main-content) #ai-solutions,
+body:has(main#main-content) #network{display:none!important}
+.apocalypse-hero-ticker{border-top-color:#d4ff3f!important;border-bottom-color:#d4ff3f!important;background:linear-gradient(90deg,#071006,#090909 45%,#071006)!important}
+.apocalypse-hero-ticker .scripture-marquee{color:#d4ff3f!important;text-shadow:0 0 10px #d4ff3f88!important}
+.apocalypse-hero-ticker .scripture-marquee i{color:#a8ff66!important}
+.apocalypse-hero-ticker .error-code{color:#d4ff3f!important;text-shadow:0 0 9px #d4ff3f99}
+</style></head>
 <body>
 <a class="skip-link" href="#main-content">SKIP TO CONTENT</a>
 <div id="reading-progress" role="progressbar" aria-label="Page reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
