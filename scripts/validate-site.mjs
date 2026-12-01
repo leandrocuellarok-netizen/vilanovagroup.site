@@ -172,6 +172,30 @@ assert.ok(editorialCss.includes(":focus-within") &&
   editorialCss.includes("prefers-reduced-motion: reduce") &&
   editorialCss.includes("forced-colors: active"),
   "Supporting VENTURES cards must preserve keyboard, reduced-motion and forced-colors states");
+const networkTreatmentStart = editorialCss.indexOf("/* NETWORK — archival topology plate and editorial connection grid */");
+assert.ok(networkTreatmentStart >= 0, "NETWORK must use the shared archival topology treatment");
+const networkTreatment = editorialCss.slice(networkTreatmentStart);
+assert.ok(networkTreatment.includes("aspect-ratio: 16 / 9") &&
+  networkTreatment.includes("html body .network-plate figcaption") &&
+  networkTreatment.includes("html body .network-grid article:before"),
+  "NETWORK must retain its framed topology plate and technical connection panels");
+assert.ok(networkTreatment.includes("aspect-ratio: 4 / 3") &&
+  networkTreatment.includes("@media (prefers-reduced-motion: reduce)") &&
+  networkTreatment.includes("@media (forced-colors: active)"),
+  "NETWORK must preserve mobile, reduced-motion and forced-colors treatments");
+const networkMarkupPages = [
+  { path: "index.html", page: html },
+  { path: "network/index.html", page: readFileSync(resolve(root, "network/index.html"), "utf8") }
+];
+for (const entry of networkMarkupPages) {
+  const networkFigure = entry.page.match(/<figure class="network-plate reveal">([\\s\\S]*?)<\\/figure>/i);
+  assert.ok(networkFigure, "NETWORK must retain a semantic topology figure on " + entry.path);
+  assert.match(networkFigure[1], /<img\\b[^>]*src="\\/assets\\/network-topology\\.svg"[^>]*alt="[^"]+"[^>]*data-alt-en="[^"]+"[^>]*data-alt-es="[^"]+"/i,
+    "NETWORK must retain the original diagram and bilingual image alternatives on " + entry.path);
+  assert.ok(entry.page.includes('<div class="network-grid">') &&
+    (entry.page.match(/<article class="reveal"><span class="micro">0[1-3] \\/ (?:EXCHANGE|CONNECTION|EXPANSION)<\\/span>/g) || []).length === 3,
+    "NETWORK must retain its three thematic cards on " + entry.path);
+}
 assert.ok(editorialCss.includes("VILANOVA AI SOLUTIONS — evidence and prompt workflow instrument panels") &&
   editorialCss.includes(".radar-shell::before") &&
   editorialCss.includes(".fabric-shell .fabric-sequence::before"),
