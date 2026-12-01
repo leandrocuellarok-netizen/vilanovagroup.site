@@ -171,6 +171,28 @@ assert.ok(editorialCss.includes(":focus-within") &&
   editorialCss.includes("prefers-reduced-motion: reduce") &&
   editorialCss.includes("forced-colors: active"),
   "Supporting VENTURES cards must preserve keyboard, reduced-motion and forced-colors states");
+assert.ok(editorialCss.includes("VILANOVA AI SOLUTIONS — evidence and prompt workflow instrument panels") &&
+  editorialCss.includes(".radar-shell::before") &&
+  editorialCss.includes(".fabric-shell .fabric-sequence::before"),
+  "VILANOVA AI SOLUTIONS must retain its radar and prompt-workflow instrument-panel treatment");
+assert.match(editorialCss, /@media\s*\(max-width:\s*760px\)[\s\S]*?\.fabric-shell \.fabric-sequence::before[\s\S]*?left:\s*31px/,
+  "The VILANOVA AI FABRIC workflow connector must become vertical on mobile");
+assert.match(editorialCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.radar-orbit\s*\{\s*animation:\s*none;/,
+  "The Influence Radar decorative orbit must stop when reduced motion is requested");
+assert.match(editorialCss, /@media\s*\(forced-colors:\s*active\)[\s\S]*?\.fabric-shell \.fabric-step b\s*\{[\s\S]*?box-shadow:\s*none;/,
+  "The AI FABRIC workflow markers must remain legible in forced-colors mode");
+const aiSolutionsPages = [
+  { path: "index.html", page: html },
+  ...sectionRoutes.map(route => ({ path: route.path, page: readFileSync(resolve(root, route.path), "utf8") }))
+];
+for (const entry of aiSolutionsPages) {
+  assert.ok(entry.page.includes('href="/assets/editorial-instrument.css"'),
+    "The shared AI Solutions design system must load on " + entry.path);
+  assert.ok(entry.page.includes('id="ai-solutions"') &&
+    entry.page.includes('class="radar-shell reveal"') &&
+    entry.page.includes('class="fabric-shell reveal"'),
+    "The AI Solutions modules must remain present on " + entry.path);
+}
 const robotsPath = resolve(root, "robots.txt");
 const sitemapPath = resolve(root, "sitemap.xml");
 assert.ok(existsSync(robotsPath) && existsSync(sitemapPath), "Robots policy and XML sitemap must exist");
