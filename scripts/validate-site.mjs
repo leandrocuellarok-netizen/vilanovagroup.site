@@ -28,15 +28,16 @@ const siteContentHasReviewExport = auditScript.includes("exportReviewQueueCsv") 
   workflow.includes("actions/upload-artifact@v4");
 
 const expectedSections = ["ecosystem", "ventures", "intelligence", "ai-solutions", "network"];
-const expectedNav = ["THE ECOSYSTEM", "VENTURES", "VILANOVA AI MEDIA", "VILANOVA AI SOLUTIONS", "NETWORK"];
+const expectedNav = ["THE ECOSYSTEM", "RESULTS", "VILANOVA AI MEDIA", "VILANOVA AI SOLUTIONS", "NETWORK"];
+const expectedNavHrefs = ["/ecosistema/", "/ventures/", "/vilanova-ai-media/", "/vilanova-ai-solutions/", "/network/"];
 
 assert.match(html, /<html\s+lang="en"/i, "The document must be English");
 const navMatch = html.match(/<nav\b[^>]*aria-label="Primary navigation"[^>]*>([\s\S]*?)<\/nav>/i);
 assert.ok(navMatch, "Primary navigation must exist");
-const navLinks = [...navMatch[1].matchAll(/<a\b[^>]*href="#([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)]
+const navLinks = [...navMatch[1].matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)]
   .map(([, href, label]) => ({ href, label: label.replace(/<[^>]*>/g, "").trim() }));
 assert.deepEqual(navLinks.map(x => x.label), expectedNav, "Primary navigation labels and order must match the approved architecture");
-assert.deepEqual(navLinks.map(x => x.href), expectedSections, "Primary navigation destinations must match the five approved sections");
+assert.deepEqual(navLinks.map(x => x.href), expectedNavHrefs, "Primary navigation must link to the five dedicated section pages");
 
 const sectionIds = [...html.matchAll(/<section\b[^>]*\bid="([^"]+)"/gi)].map(([, id]) => id);
 assert.deepEqual(sectionIds, expectedSections, "The page must contain exactly the five approved primary sections");
