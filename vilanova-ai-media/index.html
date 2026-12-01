@@ -164,11 +164,20 @@ header nav a:hover,header nav a:focus-visible{color:#c98b95}
 @media(max-width:980px){header{flex-wrap:wrap}.midnight-countdowns{order:4;width:100%;justify-content:center;border:0;border-top:1px solid rgba(84,5,17,.6);padding:8px 0}.midnight-counter{min-width:125px}}
 @media(max-width:420px){.midnight-countdowns{gap:14px}.midnight-counter{min-width:0}.midnight-counter .remaining{font-size:18px}}
 </style><style id="scripture-marquee-style">.ticker .scripture-marquee{display:inline-block;color:#a20d1b;font-family:Georgia,"Times New Roman",serif;font-size:clamp(15px,1.8vw,21px);font-weight:700;font-style:italic;letter-spacing:.025em;text-transform:none;text-shadow:0 0 1px #a20d1b,1px 1px 0 #3a090d;vertical-align:middle}.ticker .scripture-marquee i{font-size:.72em;font-style:normal;letter-spacing:.12em;color:#790712}.ticker .ticker-divider{font-style:normal;color:#790712;padding:0 18px}</style><link rel="stylesheet" href="/assets/editorial-instrument.css">
+<style id="yellow-horse-cursor">
+#cursor{width:66px;height:48px;border:0;border-radius:0;background:transparent;mix-blend-mode:normal;transform:translate(-50%,-50%);transition:transform .18s ease,width .18s ease,height .18s ease;place-items:center}
+#cursor:before,#cursor:after{display:none}
+#cursor img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.65))}
+#cursor span{display:none}
+body.hovering #cursor{width:76px;height:56px;border:0;border-radius:0;background:transparent;transform:translate(-50%,-50%) scale(1.08)}
+#cursor[data-mode="view"],#cursor[data-mode="move"],#cursor[data-mode="action"]{width:66px;height:48px;border:0;border-radius:0;background:transparent;transform:translate(-50%,-50%)}
+@media(prefers-reduced-motion:reduce){#cursor,body.hovering #cursor{transition:none}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">SKIP TO CONTENT</a>
 <div id="reading-progress" role="progressbar" aria-label="Page reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
-<div id="grain" aria-hidden="true"></div><div id="cursor" aria-hidden="true"><span>SCAN</span></div>
+<div id="grain" aria-hidden="true"></div><div id="cursor" aria-hidden="true"><img src="/assets/yellow-horse-cursor.svg" alt="" width="66" height="48"><span>SCAN</span></div>
 <header><a class="brand brand-logo" href="#top" aria-label="Vilanova Group — back to top"><img src="/assets/LOGOVILANOVAGROUP.png" alt="VILANOVA GROUP" width="220" height="72"></a><div class="midnight-countdowns" aria-label="Countdown to midnight in Buenos Aires and the United States"><div class="midnight-counter" id="buenos-aires"><span class="zone">BUENOS AIRES</span><span class="remaining">--:--:--</span><span class="label">PARA MEDIANOCHE</span></div><div class="midnight-counter" id="usa"><span class="zone">EE.UU. · ESTE</span><span class="remaining">--:--:--</span><span class="label">PARA MEDIANOCHE</span></div></div><nav aria-label="Primary navigation"><a href="/ecosistema/">ECOSISTEMA</a><a href="/ventures/">VENTURES</a><a href="/vilanova-ai-media/" aria-current="page">VILANOVA AI MEDIA</a><a href="/#ai-solutions">VILANOVA AI SOLUTIONS</a><a href="/network/">NETWORK</a></nav><div class="language-switch" role="group" aria-label="Language / Idioma"><button type="button" data-language="es" aria-pressed="true">ES</button><span class="divider">/</span><button type="button" data-language="en" aria-pressed="false">EN</button></div></header>
 <main id="main-content"><a class="route-home" href="/">← INICIO / ECOSISTEMA</a>
 <div class="hero" id="top">
