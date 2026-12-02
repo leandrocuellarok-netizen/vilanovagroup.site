@@ -206,6 +206,23 @@ const opportunityPages = [
   { path: "index.html", page: html },
   { path: "ecosistema/index.html", page: readFileSync(resolve(root, "ecosistema/index.html"), "utf8") }
 ];
+const opportunityPathTranslations = [
+  ["REAL ESTATE / BUENOS AIRES PROVINCE", "INMOBILIARIO / PROVINCIA DE BUENOS AIRES"],
+  ["From land and projects to a first conversation.", "Del terreno y el proyecto a una primera conversación."],
+  ["Erica M. Acosta coordinates the initial connection between landowners and project holders and people seeking to invest, develop or partner. VILANOVA AI MAP is an evolving research initiative for early-stage location and opportunity context.", "Erica M. Acosta coordina la originación de oportunidades inmobiliarias y conecta a propietarios de terrenos y titulares de proyectos con personas interesadas en invertir, desarrollar o asociarse. VILANOVA AI MAP es una iniciativa de investigación en evolución para analizar el contexto territorial y las oportunidades en etapas iniciales."],
+  ["Initial conversations do not replace technical, title or urban-planning due diligence.", "Las conversaciones iniciales no reemplazan la debida diligencia técnica, dominial ni urbanística."],
+  ["EXPLORE VILANOVA AI MAP ↗", "EXPLORAR VILANOVA AI MAP ↗"],
+  ["START A CONVERSATION ↗", "INICIAR UNA CONVERSACIÓN ↗"],
+  ["THREE ENTRY POINTS", "TRES FORMAS DE INICIAR"],
+  ["LAND / PROPERTY", "TERRENO / INMUEBLE"],
+  ["An existing site or property to present.", "Un terreno o inmueble existente para presentar."],
+  ["PROJECT / DEVELOPMENT", "PROYECTO / DESARROLLO"],
+  ["A project or development concept to explore.", "Un proyecto o una idea de desarrollo para evaluar."],
+  ["INVESTMENT / PARTNERSHIP", "INVERSIÓN / ASOCIACIÓN"],
+  ["An interest in investing, developing or partnering.", "Interés en invertir, desarrollar o asociarse."],
+  ["Use the closest category in your first message, with the approximate location and your intended role.", "En tu primer mensaje, indicá la categoría más cercana a tu situación, la ubicación aproximada y el rol que te interesa explorar."]
+];
+
 for (const entry of opportunityPages) {
   const actionStart = entry.page.indexOf('<div class="opportunity-actions">');
   const actionEnd = entry.page.indexOf("</div>", actionStart);
@@ -219,6 +236,21 @@ for (const entry of opportunityPages) {
     "The primary conversation action must use the approved strategy email on " + entry.path);
   assert.ok(actionMarkup.includes("EXPLORE VILANOVA AI MAP") && actionMarkup.includes("START A CONVERSATION"),
     "The opportunity actions must retain their explicit labels on " + entry.path);
+  assert.equal((entry.page.match(/class="opportunity-path"/g) || []).length, 3,
+    "The opportunity intake must present exactly three supported entry paths on " + entry.path);
+  assert.ok(entry.page.includes('class="opportunity-paths"') &&
+    entry.page.includes('aria-labelledby="opportunity-paths-heading"'),
+    "The entry paths must have a labelled semantic group on " + entry.path);
+  for (const [source, target] of opportunityPathTranslations) {
+    assert.ok(entry.page.includes(JSON.stringify(source) + ":" + JSON.stringify(target)),
+      "The opportunity intake must translate into Spanish: " + source + " on " + entry.path);
+  }
+  assert.ok(actionMarkup.includes("data-subject-en=") && actionMarkup.includes("data-subject-es=") &&
+    actionMarkup.includes("data-body-en=") && actionMarkup.includes("data-body-es="),
+    "The conversation link must provide bilingual email templates on " + entry.path);
+  assert.ok(entry.page.includes("document.querySelectorAll('.opportunity-actions a[data-subject-en]')") &&
+    entry.page.includes("encodeURIComponent(subject)") && entry.page.includes("encodeURIComponent(body)"),
+    "The language switch must update the prefilled conversation email on " + entry.path);
 }
 assert.ok(editorialCss.includes("#ecosystem .opportunity-actions a::before") &&
   editorialCss.includes('#ecosystem .opportunity-actions a:last-child::before') &&
@@ -232,6 +264,12 @@ assert.ok(editorialCss.includes("#ecosystem .opportunity-actions a:focus-visible
   editorialCss.includes("@media (prefers-reduced-motion: reduce)") &&
   editorialCss.includes("@media (forced-colors: active)"),
   "The opportunity action rail must preserve keyboard focus, reduced-motion and forced-colors accessibility");
+assert.ok(editorialCss.includes("#ecosystem .opportunity-path-grid") &&
+  editorialCss.includes("grid-template-columns: repeat(3, minmax(0, 1fr))") &&
+  editorialCss.includes("#ecosystem .opportunity-path-note") &&
+  editorialCss.includes("@media (max-width: 560px)") &&
+  editorialCss.includes("@media (forced-colors: active)"),
+  "The real-estate entry paths must retain their responsive and high-contrast presentation");
 
 const paletteAuditPages = [
   { path: "index.html", page: html },

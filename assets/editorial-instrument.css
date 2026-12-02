@@ -2086,3 +2086,86 @@ html body .network-grid p {
     outline-color: Highlight;
   }
 }
+
+
+/* THE ECOSYSTEM — qualify real-estate conversations without adding friction. */
+#ecosystem .opportunity-paths {
+  margin: 24px 0 18px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(141,43,58,.34);
+}
+#ecosystem .opportunity-paths > .micro {
+  display: block;
+  margin: 0 0 12px;
+  color: #d2a0a4;
+  font: 9px/1.5 var(--mono, "DM Mono", monospace);
+  letter-spacing: .16em;
+}
+#ecosystem .opportunity-path-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+#ecosystem .opportunity-path {
+  min-width: 0;
+  min-height: 118px;
+  padding: 14px 12px;
+  border: 1px solid rgba(141,43,58,.42);
+  background:
+    linear-gradient(145deg, rgba(84,5,17,.18), rgba(8,7,7,.72)),
+    repeating-linear-gradient(90deg, transparent 0 18px, rgba(210,160,164,.025) 19px, transparent 20px);
+}
+#ecosystem .opportunity-path h4 {
+  margin: 0;
+  color: #d2a0a4;
+  font: 9px/1.5 var(--mono, "DM Mono", monospace);
+  letter-spacing: .1em;
+  overflow-wrap: anywhere;
+}
+#ecosystem .opportunity-path p {
+  margin: 12px 0 0;
+  color: #d0c5c0;
+  font: 12px/1.55 var(--sans, "Space Grotesk", sans-serif);
+}
+#ecosystem .opportunity-path-note {
+  margin: 12px 0 0 !important;
+  color: #aa9b94 !important;
+  font: 10px/1.6 var(--mono, "DM Mono", monospace) !important;
+  letter-spacing: .02em;
+}
+@media (max-width: 760px) {
+  #ecosystem .opportunity-path {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 12px;
+    min-height: 0;
+    padding: 12px 14px;
+  }
+  #ecosystem .opportunity-path p {
+    margin: 0;
+  }
+}
+@media (max-width: 560px) {
+  #ecosystem .opportunity-path {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  #ecosystem .opportunity-path p {
+    margin-top: 4px;
+  }
+}
+@media (forced-colors: active) {
+  #ecosystem .opportunity-paths,
+  #ecosystem .opportunity-path {
+    border-color: CanvasText;
+  }
+  #ecosystem .opportunity-path {
+    background: Canvas;
+  }
+  #ecosystem .opportunity-path h4,
+  #ecosystem .opportunity-path p,
+  #ecosystem .opportunity-path-note {
+    color: CanvasText !important;
+  }
+}
