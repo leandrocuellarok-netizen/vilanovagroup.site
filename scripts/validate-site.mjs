@@ -297,6 +297,21 @@ assert.match(editorialCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*
   "The Influence Radar decorative orbit must stop when reduced motion is requested");
 assert.match(editorialCss, /@media\s*\(forced-colors:\s*active\)[\s\S]*?\.fabric-shell \.fabric-step b\s*\{[\s\S]*?box-shadow:\s*none;/,
   "The AI FABRIC workflow markers must remain legible in forced-colors mode");
+const fabricInstrumentPath = resolve(root, "assets/ai-fabric-instrument.svg");
+assert.ok(existsSync(fabricInstrumentPath), "The original AI FABRIC instrument plate must exist");
+const fabricInstrument = readFileSync(fabricInstrumentPath, "utf8");
+assert.match(fabricInstrument, /<svg\\b[\\s\\S]*<title\\b[\\s\\S]*<desc\\b/i,
+  "The AI FABRIC instrument plate must be a self-contained, described SVG");
+assert.ok(!/<script\\b|<foreignObject\\b|<image\\b/i.test(fabricInstrument),
+  "The AI FABRIC instrument plate must not embed scripts, foreign content or remote imagery");
+assert.ok(editorialCss.includes("VILANOVA AI FABRIC — original instruction-architecture plate") &&
+  editorialCss.includes(".fabric-head::after") &&
+  editorialCss.includes("url('/assets/ai-fabric-instrument.svg')"),
+  "The AI FABRIC header must display its original technical instrument plate");
+assert.match(editorialCss, /@media\\s*\\(max-width:\\s*760px\\)[\\s\\S]*?\\.fabric-head::after[\\s\\S]*?height:\\s*112px/,
+  "The AI FABRIC instrument plate must fit the mobile header");
+assert.match(editorialCss, /@media\\s*\\(forced-colors:\\s*active\\)[\\s\\S]*?\\.fabric-head::after[\\s\\S]*?background:\\s*none/,
+  "The decorative AI FABRIC plate must not interfere with forced-colors accessibility");
 const aiSolutionsPages = [
   { path: "index.html", page: html },
   ...sectionRoutes.map(route => ({ path: route.path, page: readFileSync(resolve(root, route.path), "utf8") }))
