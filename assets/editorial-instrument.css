@@ -3038,3 +3038,23 @@ html body .network-grid p {
     letter-spacing: .04em;
   }
 }
+
+
+/* VENTURES — readable editorial card titles. */
+.results-grid .result-card h3 {
+  font-family: var(--sans, "Space Grotesk", sans-serif);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+@media (prefers-reduced-motion: reduce) {
+  .results-grid .result-card h3 {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .results-grid .result-card h3 {
+    color: CanvasText;
+  }
+}
