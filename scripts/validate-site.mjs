@@ -125,6 +125,30 @@ assert.ok(mapPage.includes("does not currently display a live cadastral map") &&
 assert.ok(mapPage.includes("aria-pressed") && mapPage.includes("prefers-reduced-motion:reduce") && mapPage.includes("focus-visible"),
   "The map route must preserve keyboard focus, language-state and reduced-motion accessibility");
 assert.ok(mapPage.includes('id="yellow-native-pointer"') && mapPage.includes("body{cursor:url('/assets/yellow-pointer.svg') 3 2,auto!important}"), "The VILANOVA AI MAP route must use the standard yellow arrow cursor");
+
+const pathwaySection = mapPage.match(/<section class="research-pathway" aria-labelledby="pathway-heading">([\\s\\S]*?)<\\/section>/i)?.[0] || "";
+assert.ok(pathwaySection.includes('<ol class="research-pathway-grid">') && pathwaySection.includes('aria-labelledby="pathway-heading"'),
+  "VILANOVA AI MAP must present its research pathway as a labelled semantic section and ordered list");
+assert.equal((pathwaySection.match(/class="research-step"/g) || []).length, 3,
+  "The research pathway must contain exactly three clearly separated stages");
+const pathwayCopyKeys = ["pathway-label","pathway-heading","pathway-intro","pathway-step1-label","pathway-step1-title","pathway-step1-copy","pathway-step2-label","pathway-step2-title","pathway-step2-copy","pathway-step3-label","pathway-step3-title","pathway-step3-copy","pathway-note"];
+for (const key of pathwayCopyKeys) {
+  assert.ok(pathwaySection.includes('data-copy="' + key + '"'), "The bilingual research pathway must expose the " + key + " translation key");
+}
+for (const phrase of [
+  "From first signal to professional review.",
+  "De la primera señal a la revisión profesional.",
+  "These stages describe questions to address; they are not automated outputs from the current page.",
+  "Estas etapas describen preguntas a resolver; no son resultados automatizados de la página actual.",
+  "VILANOVA AI MAP DOES NOT CURRENTLY AUTOMATE THESE CHECKS",
+  "VILANOVA AI MAP NO AUTOMATIZA ACTUALMENTE ESTAS VERIFICACIONES"
+]) {
+  assert.ok(mapPage.includes(phrase), "The research pathway must retain accurate bilingual scope language: " + phrase);
+}
+assert.ok(mapPage.includes(".research-pathway-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))") &&
+  mapPage.includes("@media(max-width:900px){.research-pathway-grid{grid-template-columns:1fr}") &&
+  mapPage.includes("@media(forced-colors:active){.research-pathway-grid"),
+  "The research pathway must preserve its desktop, mobile and forced-colors layouts");
 const sectionRoutes = [
   { path: "ecosistema/index.html", url: "https://vilanovagroup.site/ecosistema/", href: "/ecosistema/", label: "THE ECOSYSTEM", heroTitle: "THE ECOSYSTEM", heroTitleEs: "EL ECOSISTEMA", heroEyebrow: "SYSTEM ARCHITECTURE / EST. BY LEANDRO A. CUELLAR", heroEyebrowEs: "ARQUITECTURA DEL SISTEMA / FUNDADO POR LEANDRO A. CUELLAR", heroIntro: "We connect ideas, ventures, intelligence and people to shape what comes next. A system in constant evolution.", heroIntroEs: "Conectamos ideas, iniciativas, inteligencia y personas para dar forma a lo que viene. Un sistema en constante evolución.", heroVisual: "specimen-plate.svg" },
   { path: "ventures/index.html", url: "https://vilanovagroup.site/ventures/", href: "/ventures/", label: "VENTURES", heroTitle: "VENTURES", heroTitleEs: "INICIATIVAS", heroEyebrow: "SELECTED INITIATIVES / CULTURE · MEDIA · EDUCATION", heroEyebrowEs: "INICIATIVAS SELECCIONADAS / CULTURA · MEDIOS · EDUCACIÓN", heroIntro: "A portfolio of initiatives and institutional projects across culture, media, civic work, education and brand identity.", heroIntroEs: "Un portafolio de iniciativas y proyectos institucionales en cultura, medios, acción ciudadana, educación e identidad de marca.", heroVisual: "ventures-assembly.svg" },
