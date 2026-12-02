@@ -126,7 +126,11 @@ assert.ok(mapPage.includes("aria-pressed") && mapPage.includes("prefers-reduced-
   "The map route must preserve keyboard focus, language-state and reduced-motion accessibility");
 assert.ok(mapPage.includes('id="yellow-native-pointer"') && mapPage.includes("body{cursor:url('/assets/yellow-pointer.svg') 3 2,auto!important}"), "The VILANOVA AI MAP route must use the standard yellow arrow cursor");
 
-const pathwaySection = mapPage.match(/<section class="research-pathway" aria-labelledby="pathway-heading">([\\s\\S]*?)<\\/section>/i)?.[0] || "";
+const pathwayStart = mapPage.indexOf('<section class="research-pathway" aria-labelledby="pathway-heading">');
+const pathwayEnd = mapPage.indexOf("</section>", pathwayStart);
+const pathwaySection = pathwayStart >= 0 && pathwayEnd > pathwayStart
+  ? mapPage.slice(pathwayStart, pathwayEnd + "</section>".length)
+  : "";
 assert.ok(pathwaySection.includes('<ol class="research-pathway-grid">') && pathwaySection.includes('aria-labelledby="pathway-heading"'),
   "VILANOVA AI MAP must present its research pathway as a labelled semantic section and ordered list");
 assert.equal((pathwaySection.match(/class="research-step"/g) || []).length, 3,
