@@ -1063,9 +1063,13 @@ nav a[aria-current="page"]:after {
 
 /* VILANOVA AI SOLUTIONS — evidence and prompt workflow instrument panels. */
 .solutions-deck {
-  max-width: 860px;
-  color: #c9bdb7;
+  max-width: 920px;
+  padding: 10px 0 10px 22px;
+  border-left: 2px solid rgba(141,43,58,.78);
+  color: #d7cbc5;
+  font-size: clamp(16px,1.55vw,20px);
   line-height: 1.72;
+  letter-spacing: -.015em;
 }
 .radar-shell {
   position: relative;
@@ -1943,5 +1947,12 @@ html body .network-grid p {
   .fabric-shell .fabric-actions #fabric-status::before {
     background: CanvasText;
     box-shadow: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .solutions-deck {
+    padding: 8px 0 8px 16px;
+    font-size: clamp(15px, 4vw, 17px);
   }
 }
