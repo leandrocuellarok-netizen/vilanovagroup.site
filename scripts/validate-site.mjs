@@ -124,6 +124,8 @@ assert.ok(mapPage.includes("does not currently display a live cadastral map") &&
   "The map route must disclose that live cadastral data is not connected");
 assert.ok(mapPage.includes("aria-pressed") && mapPage.includes("prefers-reduced-motion:reduce") && mapPage.includes("focus-visible"),
   "The map route must preserve keyboard focus, language-state and reduced-motion accessibility");
+assert.ok(mapPage.includes("@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*:before,*:after{animation:none!important;transition:none!important}}"),
+  "VILANOVA AI MAP must disable continuous animation for reduced-motion users");
 assert.ok(mapPage.includes('id="yellow-native-pointer"') && mapPage.includes("body{cursor:url('/assets/yellow-pointer.svg') 3 2,auto!important}"), "The VILANOVA AI MAP route must use the standard yellow arrow cursor");
 
 const pathwayStart = mapPage.indexOf('<section class="research-pathway" aria-labelledby="pathway-heading">');
@@ -778,6 +780,16 @@ assert.ok(html.includes('href="https://github.com/leandrocuellarok-netizen/vilan
 
 const ecosystemProfilePage = readFileSync(resolve(root, "ecosistema/index.html"), "utf8");
 const editorialStyles = readFileSync(resolve(root, "assets/editorial-instrument.css"), "utf8");
+const globalReducedMotionStart = editorialStyles.lastIndexOf("/* Global reduced-motion baseline for all VILANOVA sections. */");
+assert.ok(globalReducedMotionStart >= 0, "The shared design system must define a global reduced-motion baseline");
+const globalReducedMotion = editorialStyles.slice(globalReducedMotionStart);
+assert.ok(globalReducedMotion.includes("@media (prefers-reduced-motion: reduce)") &&
+  globalReducedMotion.includes("animation: none !important;") &&
+  globalReducedMotion.includes("transition: none !important;") &&
+  globalReducedMotion.includes(".js-ready .reveal") &&
+  globalReducedMotion.includes("opacity: 1 !important;") &&
+  globalReducedMotion.includes("transform: none !important;"),
+  "Reduced-motion users must receive static decorative layers and immediately visible page content");
 assert.ok(!/<style id="ecosystem-people-style">/i.test(ecosystemProfilePage),
   "THE ECOSYSTEM role profiles must use the shared editorial stylesheet");
 assert.ok(ecosystemProfilePage.includes('class="ecosystem-people"') &&
