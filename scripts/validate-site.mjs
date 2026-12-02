@@ -783,7 +783,7 @@ assert.ok(!/<style id="ecosystem-people-style">/i.test(ecosystemProfilePage),
 assert.ok(ecosystemProfilePage.includes('class="ecosystem-people"') &&
   ecosystemProfilePage.includes('class="ecosystem-closing"'),
   "THE ECOSYSTEM page must retain its paired institutional role profiles and closing statement");
-assert.equal((ecosystemProfilePage.match(/class="ecosystem-person(?:\\s+[^"]*)?"/g) || []).length, 2,
+assert.equal((ecosystemProfilePage.match(/class="ecosystem-person(?:\s+[^"]*)?"/g) || []).length, 2,
   "THE ECOSYSTEM must present exactly the founder and general coordinator profiles");
 assert.ok(ecosystemProfilePage.includes("Leandro A. Cuellar") &&
   ecosystemProfilePage.includes("Erica M. Acosta") &&
