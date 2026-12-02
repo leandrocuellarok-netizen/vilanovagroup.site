@@ -682,4 +682,43 @@ assert.ok(mediaOwnershipRegistry.entities.find(entity => entity.entity_id === "g
 assert.ok(html.includes('href="https://github.com/leandrocuellarok-netizen/vilanovagroup.site/blob/main/docs/ARGENTINA-MEDIA-OWNERSHIP-REGISTER-2026-11-28.md"'), "VILANOVA AI MEDIA must link to the dated ownership claim register");
 assert.ok(workflow.includes("node scripts/validate-media-ownership-registry.mjs") && workflow.includes("node scripts/test-media-ownership-registry.mjs"), "Media ownership validation and tests must run in CI");
 
+
+const solutionsIndex = html.match(/<nav class="solutions-index reveal" aria-label="VILANOVA AI SOLUTIONS modules">([\\s\\S]*?)<\\/nav>/i);
+assert.ok(solutionsIndex, "VILANOVA AI SOLUTIONS must provide a direct module index");
+const solutionCards = [...solutionsIndex[1].matchAll(/<a class="solutions-index-card" href="([^"]+)">([\\s\\S]*?)<\\/a>/gi)]
+  .map(([, href, card]) => ({ href, title: card.match(/<h3>([\\s\\S]*?)<\\/h3>/i)?.[1]?.trim() }));
+assert.deepEqual(solutionCards, [
+  { href: "#ai-influence-radar", title: "INFLUENCE RADAR AI" },
+  { href: "#ai-fabric", title: "VILANOVA AI FABRIC" },
+  { href: "#ai-code-lab", title: "CODE LAB" }
+], "The module index must link to the three existing workspaces in the approved order");
+assert.ok(html.includes('id="ai-influence-radar"') && html.includes('id="ai-fabric"') && html.includes('id="ai-code-lab"'),
+  "Every AI Solutions index destination must have a stable unique anchor");
+const aiSolutionsStart = html.indexOf('<section id="ai-solutions"');
+const solutionsIndexPosition = html.indexOf('<nav class="solutions-index reveal"');
+const radarPosition = html.indexOf('id="ai-influence-radar"');
+assert.ok(aiSolutionsStart >= 0 && aiSolutionsStart < solutionsIndexPosition && solutionsIndexPosition < radarPosition,
+  "The module index must appear inside VILANOVA AI SOLUTIONS before the first module");
+for (const [source, target] of [
+  ["PUBLIC EVIDENCE", "EVIDENCIA PÚBLICA"],
+  ["Review public signals with source attribution and explicit uncertainty.", "Revisá señales públicas con atribución de fuentes e incertidumbre explícita."],
+  ["PROMPT ARCHITECTURE", "ARQUITECTURA DE PROMPTS"],
+  ["Turn a Spanish brief into a structured English prompt blueprint in the local prototype.", "Convertí una idea en español en un esquema estructurado de instrucciones en inglés dentro del prototipo local."],
+  ["FRONT-END WORKBENCH", "ENTORNO DE TRABAJO FRONT-END"],
+  ["Draft HTML, CSS and JavaScript and inspect a sandboxed browser preview.", "Prepará HTML, CSS y JavaScript y revisá una vista previa aislada en el navegador."],
+  ["OPEN MODULE ↗", "ABRIR MÓDULO ↗"]
+]) {
+  assert.ok(html.includes(JSON.stringify(source) + ":" + JSON.stringify(target)),
+    "AI Solutions module index must include its Spanish translation: " + source);
+}
+assert.ok(html.includes("document.querySelector('.solutions-index')?.setAttribute('aria-label',spanish?'Módulos de VILANOVA AI SOLUTIONS':'VILANOVA AI SOLUTIONS modules')"),
+  "AI Solutions module navigation must update its accessible label with the selected language");
+assert.ok(editorialStyles.includes(".solutions-index-card") &&
+  editorialStyles.includes("@media (max-width: 900px)") &&
+  editorialStyles.includes("@media (max-width: 760px)") &&
+  editorialStyles.includes("@media (prefers-reduced-motion: reduce)") &&
+  editorialStyles.includes("@media (forced-colors: active)") &&
+  editorialStyles.includes(".solutions-index-card:focus-visible"),
+  "AI Solutions module navigation must preserve responsive, reduced-motion, high-contrast and keyboard-focus states");
+
 console.log("VILANOVA SITE VALIDATION PASSED — " + expectedSections.length + " sections, " + assetPaths.length + " local assets, unique IDs, internal links, footer/contact policy, AI module honesty, commercial intelligence pipeline, provider permissions and eligibility, reduced motion, keyboard focus and inline JavaScript syntax.");
