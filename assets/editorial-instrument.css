@@ -2601,12 +2601,6 @@ html body .network-grid p {
   overflow-wrap: anywhere;
   transition: border-color .2s ease, background-color .2s ease, transform .2s ease;
 }
-.network-entry-action::after {
-  content: "↗";
-  flex: 0 0 auto;
-  color: #d2a0a4;
-  font-size: 18px;
-}
 .network-entry-action:hover {
   border-color: #d2a0a4;
   background: linear-gradient(135deg, rgba(111, 28, 43, .72), rgba(12, 9, 10, .96));

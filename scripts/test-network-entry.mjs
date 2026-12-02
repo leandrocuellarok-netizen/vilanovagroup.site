@@ -74,6 +74,7 @@ for (const required of [
   "animation: none !important"
 ]) assert.ok(css.includes(required), "NETWORK styling must include " + required);
 
+assert.ok(!css.includes(".network-entry-action::after"), "The CTA must not duplicate its directional arrow with a pseudo-element");
 assert.ok(!/id="contact"|href="#contact"/i.test(page), "The NETWORK page must not add a CONTACT section");
 const footer = page.match(/<footer>([\s\S]*?)<\/footer>/i);
 assert.ok(footer && /^\s*<a href="mailto:strategy@vilanovagroup\.site">STRATEGY@VILANOVAGROUP\.SITE<\/a>\s*$/i.test(footer[1]),
