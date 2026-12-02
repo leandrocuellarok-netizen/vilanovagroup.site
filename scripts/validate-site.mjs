@@ -937,7 +937,7 @@ for (const [source, target] of [
   assert.ok(html.includes(JSON.stringify(source) + ":" + JSON.stringify(target)),
     "Action Studio must include its Spanish translation: " + source);
 }
-const actionStudioStyle = html.match(/<style id="action-studio-style">([\\s\\S]*?)<\\/style>/i);
+const actionStudioStyle = html.match(/<style id="action-studio-style">([\s\S]*?)<\/style>/i);
 assert.ok(actionStudioStyle &&
   actionStudioStyle[1].includes(".action-card h4{font:500") &&
   actionStudioStyle[1].includes(".action-card-controls button:focus-visible") &&
