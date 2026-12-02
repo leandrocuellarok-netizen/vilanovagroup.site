@@ -8,10 +8,13 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const html = readFileSync(resolve(root, "ecosistema/index.html"), "utf8");
 const css = readFileSync(resolve(root, "assets/editorial-instrument.css"), "utf8");
 
-const frameworkMatch = html.match(/<section class="origination-framework reveal" aria-labelledby="origination-framework-heading">([\\s\\S]*?)<\\/section>/i);
-assert.ok(frameworkMatch, "THE ECOSYSTEM must contain the five-stage opportunity-origination framework.");
-const framework = frameworkMatch[0];
-const steps = [...framework.matchAll(/<li class="origination-framework-step">([\\s\\S]*?)<\\/li>/gi)];
+const sectionStart = html.indexOf('<section class="origination-framework reveal" aria-labelledby="origination-framework-heading">');
+assert.notEqual(sectionStart, -1, "THE ECOSYSTEM must contain the five-stage opportunity-origination framework.");
+const sectionEnd = html.indexOf("</section>", sectionStart);
+assert.notEqual(sectionEnd, -1, "The opportunity-origination framework must close correctly.");
+const framework = html.slice(sectionStart, sectionEnd + "</section>".length);
+const stepMarker = '<li class="origination-framework-step">';
+const steps = framework.split(stepMarker).slice(1).map(block => block.slice(0, block.indexOf("</li>")));
 assert.equal(steps.length, 5, "The opportunity-origination framework must contain exactly five stages.");
 
 const expectedStages = [
@@ -23,14 +26,19 @@ const expectedStages = [
 ];
 for (let index = 0; index < expectedStages.length; index++) {
   const [number, title, description] = expectedStages[index];
-  assert.ok(steps[index][0].includes('class="origination-framework-index">' + number + "</span>"), "Stage " + number + " must retain its sequence number.");
-  assert.ok(steps[index][0].includes("<h4>" + title + "</h4>"), "Stage " + number + " must retain its approved title.");
-  assert.ok(steps[index][0].includes("<p>" + description + "</p>"), "Stage " + number + " must retain its explanatory copy.");
+  assert.ok(steps[index].includes('class="origination-framework-index">' + number + "</span>"), "Stage " + number + " must retain its sequence number.");
+  assert.ok(steps[index].includes("<h4>" + title + "</h4>"), "Stage " + number + " must retain its approved title.");
+  assert.ok(steps[index].includes("<p>" + description + "</p>"), "Stage " + number + " must retain its explanatory copy.");
 }
 
-const bilingualScript = html.match(/<script id="bilingual-interface">([\\s\\S]*?)<\\/script>/i)?.[1];
-assert.ok(bilingualScript, "THE ECOSYSTEM bilingual interface must remain present.");
+const bilingualStart = html.indexOf('<script id="bilingual-interface">');
+assert.notEqual(bilingualStart, -1, "THE ECOSYSTEM bilingual interface must remain present.");
+const bilingualContentStart = html.indexOf(">", bilingualStart) + 1;
+const bilingualEnd = html.indexOf("</script>", bilingualContentStart);
+assert.notEqual(bilingualEnd, -1, "The bilingual interface script must close correctly.");
+const bilingualScript = html.slice(bilingualContentStart, bilingualEnd);
 new Script(bilingualScript);
+
 const translations = [
   ["REAL ESTATE / ORIGINATION FRAMEWORK", "INMOBILIARIO / MARCO DE ORIGINACIÓN"],
   ["From an initial signal to a structured next step.", "De una señal inicial a un próximo paso estructurado."],
@@ -53,9 +61,14 @@ for (const [en, es] of translations) {
 assert.ok(framework.includes("does not imply feasibility, approval, financing or a completed transaction"), "The framework must not imply guaranteed outcomes.");
 assert.ok(framework.includes("Independent due diligence remains essential"), "The framework must preserve independent due-diligence disclosure.");
 assert.ok(html.includes('href="/mapa-ia/"') && html.includes("VILANOVA AI MAP"), "VILANOVA AI MAP and its technical route must remain available.");
-assert.ok(!/id="contact"|href="#contact"/i.test(html), "THE ECOSYSTEM must not reintroduce CONTACT.");
-const footer = html.match(/<footer>([\\s\\S]*?)<\\/footer>/i)?.[1];
-assert.ok(footer && /^\\s*<a href="mailto:strategy@vilanovagroup\\.site">STRATEGY@VILANOVAGROUP\\.SITE<\\/a>\\s*$/i.test(footer), "THE ECOSYSTEM footer must contain only the strategy email.");
+assert.ok(!html.includes('id="contact"') && !html.includes('href="#contact"'), "THE ECOSYSTEM must not reintroduce CONTACT.");
+
+const footerStart = html.indexOf("<footer>");
+const footerEnd = html.indexOf("</footer>", footerStart);
+assert.notEqual(footerStart, -1, "THE ECOSYSTEM footer must remain present.");
+assert.notEqual(footerEnd, -1, "THE ECOSYSTEM footer must close correctly.");
+const footer = html.slice(footerStart + "<footer>".length, footerEnd).trim();
+assert.equal(footer, '<a href="mailto:strategy@vilanovagroup.site">STRATEGY@VILANOVAGROUP.SITE</a>', "THE ECOSYSTEM footer must contain only the strategy email.");
 
 for (const selector of [".origination-framework", ".origination-framework-head", ".origination-framework-list", ".origination-framework-step", ".origination-framework-note"]) {
   assert.ok(css.includes(selector), "Shared editorial CSS must style " + selector + ".");
