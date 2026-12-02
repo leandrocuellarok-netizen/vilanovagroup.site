@@ -329,6 +329,22 @@ assert.match(editorialCss, /@media\s*\(max-width:\s*760px\)[\s\S]*?\.fabric-head
   "The AI FABRIC instrument plate must fit the mobile header");
 assert.match(editorialCss, /@media\s*\(forced-colors:\s*active\)[\s\S]*?\.fabric-head::after[\s\S]*?background:\s*none/,
   "The decorative AI FABRIC plate must not interfere with forced-colors accessibility");
+const fabricCompactMobileStart = editorialCss.indexOf("/* VILANOVA AI FABRIC — narrow-screen input and output ergonomics. */");
+const fabricCompactMobileStyles = fabricCompactMobileStart >= 0
+  ? editorialCss.slice(fabricCompactMobileStart)
+  : "";
+assert.ok(fabricCompactMobileStyles.includes("@media (max-width: 560px)") &&
+  fabricCompactMobileStyles.includes("grid-template-columns: minmax(0, 1fr)") &&
+  fabricCompactMobileStyles.includes("min-height: 52px"),
+  "AI FABRIC controls must use a spacious single-column layout and touch-sized controls on narrow screens");
+assert.ok(fabricCompactMobileStyles.includes("font-size: 16px") &&
+  fabricCompactMobileStyles.includes("min-height: 148px"),
+  "AI FABRIC text inputs must remain readable and comfortable on narrow touch screens");
+assert.ok(fabricCompactMobileStyles.includes("white-space: pre-wrap") &&
+  fabricCompactMobileStyles.includes("overflow-wrap: anywhere") &&
+  fabricCompactMobileStyles.includes(".fabric-shell .fabric-result pre:focus-visible"),
+  "AI FABRIC generated prompts must wrap without horizontal overflow and retain visible keyboard focus");
+
 const aiSolutionsPages = [
   { path: "index.html", page: html },
   ...sectionRoutes.map(route => ({ path: route.path, page: readFileSync(resolve(root, route.path), "utf8") }))
