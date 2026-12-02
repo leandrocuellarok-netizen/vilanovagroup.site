@@ -239,7 +239,7 @@ for (const entry of opportunityPages) {
     "The opportunity actions must retain their explicit labels on " + entry.path);
   assert.equal((entry.page.match(/class="opportunity-path"/g) || []).length, 3,
     "The opportunity intake must present exactly three supported entry paths on " + entry.path);
-  const pathLinks = [...entry.page.matchAll(/<a\\b(?=[^>]*class="opportunity-path")[^>]*>[\\s\\S]*?<\\/a>/gi)];
+  const pathLinks = [...entry.page.matchAll(/<a\b(?=[^>]*class="opportunity-path")[^>]*>[\s\S]*?<\/a>/gi)];
   assert.equal(pathLinks.length, 3, "Each opportunity entry path must be an actionable email link on " + entry.path);
   const expectedPathSubjects = [
     ["Land or property — Vilanova Group", "Terreno o inmueble — Vilanova Group"],
@@ -248,7 +248,7 @@ for (const entry of opportunityPages) {
   ];
   for (let index = 0; index < pathLinks.length; index++) {
     const markup = pathLinks[index][0];
-    const openingTag = markup.match(/^<a\\b[^>]*>/i)?.[0] || "";
+    const openingTag = markup.match(/^<a\b[^>]*>/i)?.[0] || "";
     const [subjectEn, subjectEs] = expectedPathSubjects[index];
     assert.ok(openingTag.includes('href="mailto:strategy@vilanovagroup.site?subject=') &&
       openingTag.includes('data-subject-en="' + subjectEn + '"') &&
