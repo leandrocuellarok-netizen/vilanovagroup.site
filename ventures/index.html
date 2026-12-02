@@ -138,6 +138,30 @@ body,button,input,textarea,select{font-family:var(--sans)}
 @media(max-width:760px){.hero h1{font-size:clamp(68px,18vw,128px)}.section-head h2{font-size:clamp(54px,15vw,88px)}}
 @media(prefers-reduced-motion:reduce){.hero h1,.section-head h2{text-shadow:none}}
 </style>
+<style id="ventures-editorial-heading-refinement">
+/* VENTURES: readable editorial hierarchy; reserve terminal type for technical labels. */
+.hero h1,
+.section-head h2,
+.row h3,
+.opportunity-panel h3,
+.media-card h3,
+.media-report h3,
+.network-grid h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: .98;
+  text-shadow: none;
+}
+.hero h1 { letter-spacing: -.075em; }
+.section-head h2 { letter-spacing: -.065em; }
+.row h3, .opportunity-panel h3, .media-card h3, .media-report h3, .network-grid h3 {
+  text-transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero h1, .section-head h2, .row h3 { text-shadow: none; }
+}
+</style>
 <style id="vilanova-color-logo">.brand-logo{display:flex;align-items:center;flex:0 0 auto;width:clamp(118px,13vw,190px);height:42px;letter-spacing:0}.brand-logo img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center;filter:none;mix-blend-mode:normal}@media(max-width:760px){.brand-logo{width:clamp(112px,30vw,150px);height:34px}}</style>
 <style id="vilanova-burgundy-system">
 :root{--bg:#090706;--paper:#faf1e4;--muted:#b6a69f;--line:#4a2027;--acid:#6f1c2b;--signal:#8d2b3a}
