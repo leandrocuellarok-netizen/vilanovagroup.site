@@ -683,10 +683,10 @@ assert.ok(html.includes('href="https://github.com/leandrocuellarok-netizen/vilan
 assert.ok(workflow.includes("node scripts/validate-media-ownership-registry.mjs") && workflow.includes("node scripts/test-media-ownership-registry.mjs"), "Media ownership validation and tests must run in CI");
 
 
-const solutionsIndex = html.match(/<nav class="solutions-index reveal" aria-label="VILANOVA AI SOLUTIONS modules">([\\s\\S]*?)<\\/nav>/i);
+const solutionsIndex = html.match(/<nav class="solutions-index reveal" aria-label="VILANOVA AI SOLUTIONS modules">([\s\S]*?)<\/nav>/i);
 assert.ok(solutionsIndex, "VILANOVA AI SOLUTIONS must provide a direct module index");
-const solutionCards = [...solutionsIndex[1].matchAll(/<a class="solutions-index-card" href="([^"]+)">([\\s\\S]*?)<\\/a>/gi)]
-  .map(([, href, card]) => ({ href, title: card.match(/<h3>([\\s\\S]*?)<\\/h3>/i)?.[1]?.trim() }));
+const solutionCards = [...solutionsIndex[1].matchAll(/<a class="solutions-index-card" href="([^"]+)">([\s\S]*?)<\/a>/gi)]
+  .map(([, href, card]) => ({ href, title: card.match(/<h3>([\s\S]*?)<\/h3>/i)?.[1]?.trim() }));
 assert.deepEqual(solutionCards, [
   { href: "#ai-influence-radar", title: "INFLUENCE RADAR AI" },
   { href: "#ai-fabric", title: "VILANOVA AI FABRIC" },
