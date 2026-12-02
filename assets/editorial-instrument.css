@@ -2169,3 +2169,53 @@ html body .network-grid p {
     color: CanvasText !important;
   }
 }
+
+
+/* VENTURES — restrained field-note strip; static by design. */
+.ticker.ventures-signal-strip {
+  position: relative;
+  display: block;
+  margin: 0;
+  padding: 14px 4vw;
+  overflow: hidden;
+  border-top: 1px solid rgba(141, 43, 58, .42);
+  border-bottom: 1px solid rgba(141, 43, 58, .42);
+  background: linear-gradient(90deg, rgba(84, 5, 17, .16), rgba(9, 9, 9, .12) 58%, transparent);
+  color: #c7b7b4;
+  font: 9px/1.6 var(--mono);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.ticker.ventures-signal-strip::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: #8d2b3a;
+}
+.ticker.ventures-signal-strip span {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  animation: none;
+}
+@media (max-width: 760px) {
+  .ticker.ventures-signal-strip {
+    padding: 12px 6vw;
+    font-size: 8px;
+    line-height: 1.7;
+    letter-spacing: .14em;
+  }
+}
+@media (forced-colors: active) {
+  .ticker.ventures-signal-strip {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+  .ticker.ventures-signal-strip::before {
+    background: CanvasText;
+  }
+}
