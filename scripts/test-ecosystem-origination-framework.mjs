@@ -61,7 +61,7 @@ for (const [en, es] of translations) {
 assert.ok(framework.includes("does not imply feasibility, approval, financing or a completed transaction"), "The framework must not imply guaranteed outcomes.");
 assert.ok(framework.includes("Independent due diligence remains essential"), "The framework must preserve independent due-diligence disclosure.");
 
-const coordinationProfile = html.match(/<article class="ecosystem-person ecosystem-person-coordination">([\\s\\S]*?)<\\/article>/);
+const coordinationProfile = html.match(/<article class="ecosystem-person ecosystem-person-coordination">([\s\S]*?)<\/article>/);
 assert.ok(coordinationProfile, "Erica M. Acosta's coordination profile must have a distinct editorial focal treatment.");
 assert.ok(coordinationProfile[1].includes("GENERAL COORDINATION / OPPORTUNITY ORIGINATION") &&
   coordinationProfile[1].includes("<h3>Erica M. Acosta</h3>") &&
@@ -73,8 +73,8 @@ assert.ok(css.includes("#ecosystem .ecosystem-person-coordination {") &&
   css.includes("#ecosystem .ecosystem-person-coordination::before") &&
   css.includes("#ecosystem .ecosystem-person-coordination p {"),
   "The coordination profile must receive a distinct but restrained visual hierarchy.");
-assert.ok(css.includes("#ecosystem .ecosystem-person-coordination {\\n    border-color: CanvasText;") &&
-  css.includes("#ecosystem .ecosystem-person-coordination::before {\\n    background: CanvasText;"),
+assert.ok(css.includes("#ecosystem .ecosystem-person-coordination {\n    border-color: CanvasText;") &&
+  css.includes("#ecosystem .ecosystem-person-coordination::before {\n    background: CanvasText;"),
   "The highlighted coordination profile must preserve forced-colors accessibility.");
 assert.ok(html.includes('href="/mapa-ia/"') && html.includes("VILANOVA AI MAP"), "VILANOVA AI MAP and its technical route must remain available.");
 assert.ok(!html.includes('id="contact"') && !html.includes('href="#contact"'), "THE ECOSYSTEM must not reintroduce CONTACT.");
