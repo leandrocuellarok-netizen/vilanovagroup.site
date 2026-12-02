@@ -93,6 +93,18 @@ p{max-width:680px;color:#aaa;font-size:15px;line-height:1.75}
 .research-step h3{margin:13px 0 12px;font-size:clamp(22px,2.2vw,29px);font-weight:400;line-height:1.05;letter-spacing:-.045em}
 .research-step p{margin:0;color:#b6b1a8;font-size:13px;line-height:1.75}
 .research-pathway-note{margin:18px 0 0;padding:10px 0 10px 16px;border-left:2px solid var(--acid);color:#b6a69f;font:9px/1.8 var(--mono);letter-spacing:.09em}
+.evidence-status{margin:0}
+.evidence-status-intro{max-width:820px;margin:12px 0 26px;color:#c5c2b8;font-size:clamp(15px,1.7vw,19px);line-height:1.65}
+.evidence-status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:28px 0 18px;padding:0;list-style:none;border:1px solid var(--line);background:var(--line)}
+.evidence-status-card{position:relative;min-width:0;min-height:330px;padding:clamp(22px,3vw,36px);background:linear-gradient(155deg,#180e10 0%,#0b0908 72%);overflow-wrap:anywhere}
+.evidence-status-card:before{content:"";position:absolute;top:0;left:0;width:42px;height:2px;background:var(--acid)}
+.evidence-status-index{display:block;margin:0 0 28px;color:#d2a0a4;font:clamp(34px,4.5vw,58px)/.9 var(--mono);letter-spacing:-.08em}
+.evidence-status-card .micro{color:var(--acid)}
+.evidence-status-card h3{margin:13px 0 12px;font-size:clamp(22px,2.2vw,29px);font-weight:400;line-height:1.05;letter-spacing:-.045em}
+.evidence-status-card p{margin:0;color:#b6b1a8;font-size:13px;line-height:1.75}
+.evidence-status-note{margin:18px 0 0;padding:10px 0 10px 16px;border-left:2px solid var(--acid);color:#b6a69f;font:9px/1.8 var(--mono);letter-spacing:.09em}
+@media(max-width:900px){.evidence-status-grid{grid-template-columns:1fr}.evidence-status-card{min-height:0}.evidence-status-index{margin-bottom:20px}}
+@media(forced-colors:active){.evidence-status-grid,.evidence-status-card{border:1px solid CanvasText;background:Canvas;color:CanvasText}.evidence-status-card:before{background:CanvasText}.evidence-status-index,.evidence-status-card .micro,.evidence-status-card p,.evidence-status-note{color:CanvasText}.evidence-status-note{border-left-color:CanvasText}}
 @media(max-width:900px){.research-pathway-grid{grid-template-columns:1fr}.research-step{min-height:0}.research-step-index{margin-bottom:20px}}
 @media(forced-colors:active){.research-pathway-grid,.research-step{border:1px solid CanvasText;background:Canvas;color:CanvasText}.research-step:before{background:CanvasText}.research-step-index,.research-step .micro,.research-step p,.research-pathway-note{color:CanvasText}.research-pathway-note{border-left-color:CanvasText}}
 
@@ -161,6 +173,33 @@ a,button,summary,[role="button"]{cursor:url('/assets/yellow-pointer.svg') 3 2,po
   <p class="research-pathway-note" data-copy="pathway-note">FRAMEWORK ONLY / VILANOVA AI MAP DOES NOT CURRENTLY AUTOMATE THESE CHECKS OR PROVIDE A LIVE PROPERTY INVENTORY.</p>
 </section>
 <div class="rule"></div>
+<section class="evidence-status" aria-labelledby="evidence-status-heading">
+  <div class="micro" data-copy="evidence-label">EVIDENCE STATUS / RESEARCH GOVERNANCE</div>
+  <h2 id="evidence-status-heading" data-copy="evidence-heading">Three states. One rule: show what supports the claim.</h2>
+  <p class="evidence-status-intro" data-copy="evidence-intro">A proposed labeling standard for future opportunity records. It describes how information should be represented; it does not indicate that records are currently available in the map.</p>
+  <ol class="evidence-status-grid">
+    <li class="evidence-status-card">
+      <span class="evidence-status-index" aria-hidden="true">01</span>
+      <div class="micro" data-copy="evidence-identified-label">01 / SOURCE LOCATED</div>
+      <h3 id="evidence-identified-heading" data-copy="evidence-identified-title">Identified</h3>
+      <p data-copy="evidence-identified-copy">A property, project or claim has been located in a traceable source. Keep the source, publication or consultation date and exact scope visible. Identification does not confirm title, ownership or feasibility.</p>
+    </li>
+    <li class="evidence-status-card">
+      <span class="evidence-status-index" aria-hidden="true">02</span>
+      <div class="micro" data-copy="evidence-research-label">02 / OPEN QUESTIONS</div>
+      <h3 id="evidence-research-heading" data-copy="evidence-research-title">Under research</h3>
+      <p data-copy="evidence-research-copy">Relevant details are incomplete, conflicting or awaiting corroboration. Keep open questions and missing evidence explicit; do not present the record as verified.</p>
+    </li>
+    <li class="evidence-status-card">
+      <span class="evidence-status-index" aria-hidden="true">03</span>
+      <div class="micro" data-copy="evidence-reviewed-label">03 / DOCUMENTED PROFESSIONAL REVIEW</div>
+      <h3 id="evidence-reviewed-heading" data-copy="evidence-reviewed-title">Independently reviewed</h3>
+      <p data-copy="evidence-reviewed-copy">Use this state only when a qualified independent professional has documented the review scope, date, identity and supporting materials. It is not an approval, permit or guarantee of a project's outcome.</p>
+    </li>
+  </ol>
+  <p class="evidence-status-note" data-copy="evidence-note">STATUS MODEL ONLY / NO LIVE PROPERTY RECORDS OR PROFESSIONAL REVIEW DATA ARE CURRENTLY CONNECTED TO THIS PAGE.</p>
+</section>
+<div class="rule"></div>
 <section class="notice" aria-labelledby="scope-heading">
 <div class="micro" data-copy="scope-label">SCOPE & LIMITATIONS</div>
 <h2 id="scope-heading" data-copy="scope-heading">A research starting point — not a due-diligence certificate.</h2>
@@ -194,6 +233,19 @@ status:"EARLY-STAGE RESEARCH INITIATIVE / NO LIVE PARCEL FEED",
 "pathway-step3-title":"Technical, title and planning review",
 "pathway-step3-copy":"Before any investment or development decision, obtain independent professional review of title, applicable planning rules, technical feasibility and supporting documents.",
 "pathway-note":"FRAMEWORK ONLY / VILANOVA AI MAP DOES NOT CURRENTLY AUTOMATE THESE CHECKS OR PROVIDE A LIVE PROPERTY INVENTORY.",
+"evidence-label":"EVIDENCE STATUS / RESEARCH GOVERNANCE",
+"evidence-heading":"Three states. One rule: show what supports the claim.",
+"evidence-intro":"A proposed labeling standard for future opportunity records. It describes how information should be represented; it does not indicate that records are currently available in the map.",
+"evidence-identified-label":"01 / SOURCE LOCATED",
+"evidence-identified-title":"Identified",
+"evidence-identified-copy":"A property, project or claim has been located in a traceable source. Keep the source, publication or consultation date and exact scope visible. Identification does not confirm title, ownership or feasibility.",
+"evidence-research-label":"02 / OPEN QUESTIONS",
+"evidence-research-title":"Under research",
+"evidence-research-copy":"Relevant details are incomplete, conflicting or awaiting corroboration. Keep open questions and missing evidence explicit; do not present the record as verified.",
+"evidence-reviewed-label":"03 / DOCUMENTED PROFESSIONAL REVIEW",
+"evidence-reviewed-title":"Independently reviewed",
+"evidence-reviewed-copy":"Use this state only when a qualified independent professional has documented the review scope, date, identity and supporting materials. It is not an approval, permit or guarantee of a project's outcome.",
+"evidence-note":"STATUS MODEL ONLY / NO LIVE PROPERTY RECORDS OR PROFESSIONAL REVIEW DATA ARE CURRENTLY CONNECTED TO THIS PAGE.",
 "land-label":"01 / LANDOWNERS & PROJECT HOLDERS",
 "land-heading":"Bring the location and the project into focus.",
 "land-copy":"If you own land or are developing a project, share its approximate location, type and current stage. A first conversation can help establish whether there is a basis for further analysis.",
@@ -227,6 +279,19 @@ status:"INICIATIVA DE INVESTIGACIÓN EN ETAPA INICIAL / SIN DATOS CATASTRALES EN
 "pathway-step3-title":"Revisión técnica, dominial y urbanística",
 "pathway-step3-copy":"Antes de decidir una inversión o desarrollo, solicitá una revisión profesional independiente del título, la normativa aplicable, la factibilidad técnica y la documentación respaldatoria.",
 "pathway-note":"SOLO MARCO DE TRABAJO / VILANOVA AI MAP NO AUTOMATIZA ACTUALMENTE ESTAS VERIFICACIONES NI OFRECE UN INVENTARIO INMOBILIARIO EN VIVO.",
+"evidence-label":"ESTADOS DE EVIDENCIA / CRITERIOS DE INVESTIGACIÓN",
+"evidence-heading":"Tres estados. Una regla: mostrar qué respalda cada afirmación.",
+"evidence-intro":"Un estándar de etiquetado propuesto para futuros registros de oportunidades. Describe cómo debería presentarse la información; no significa que actualmente existan registros disponibles en el mapa.",
+"evidence-identified-label":"01 / FUENTE LOCALIZADA",
+"evidence-identified-title":"Identificada",
+"evidence-identified-copy":"Un inmueble, proyecto o afirmación fue localizado en una fuente trazable. Deben quedar visibles la fuente, la fecha de publicación o consulta y el alcance exacto. La identificación no confirma titularidad, dominio ni factibilidad.",
+"evidence-research-label":"02 / PREGUNTAS ABIERTAS",
+"evidence-research-title":"En investigación",
+"evidence-research-copy":"Hay datos incompletos, contradictorios o pendientes de corroboración. Las preguntas abiertas y la evidencia faltante deben permanecer explícitas; el registro no debe presentarse como verificado.",
+"evidence-reviewed-label":"03 / REVISIÓN PROFESIONAL DOCUMENTADA",
+"evidence-reviewed-title":"Revisada independientemente",
+"evidence-reviewed-copy":"Este estado solo corresponde cuando un profesional independiente y calificado documentó el alcance, la fecha, su identidad y los materiales de respaldo. No equivale a una aprobación, permiso ni garantía sobre el resultado del proyecto.",
+"evidence-note":"SOLO MODELO DE ESTADOS / ESTA PÁGINA NO TIENE CONECTADOS REGISTROS INMOBILIARIOS EN VIVO NI DATOS DE REVISIONES PROFESIONALES.",
 "land-label":"01 / PROPIETARIOS Y TITULARES DE PROYECTOS",
 "land-heading":"Pongamos en foco la ubicación y el proyecto.",
 "land-copy":"Si tenés un terreno o estás desarrollando un proyecto, compartí su ubicación aproximada, tipo y estado actual. Una primera conversación permite establecer si existe una base para un análisis posterior.",
