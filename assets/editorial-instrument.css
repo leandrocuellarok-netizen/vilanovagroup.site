@@ -2950,3 +2950,23 @@ html body .network-grid p {
     background: CanvasText;
   }
 }
+
+/* Global reduced-motion baseline for all VILANOVA sections. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .js-ready .reveal,
+  .js-ready .reveal.visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
