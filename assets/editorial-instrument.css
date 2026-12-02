@@ -2719,3 +2719,200 @@ html body .network-grid p {
     background: CanvasText;
   }
 }
+
+
+/* THE ECOSYSTEM — five-stage real-estate opportunity origination framework. */
+.origination-framework {
+  position: relative;
+  isolation: isolate;
+  margin: clamp(48px, 6vw, 84px) 0 0;
+  padding: clamp(22px, 3.2vw, 42px);
+  overflow: hidden;
+  border: 1px solid rgba(141,43,58,.56);
+  background:
+    linear-gradient(135deg, rgba(48,17,24,.52), rgba(9,7,6,.96) 66%),
+    repeating-linear-gradient(90deg, transparent 0 31px, rgba(210,160,164,.035) 32px, transparent 33px);
+  box-shadow: inset 2px 0 0 #8d2b3a, 0 20px 50px rgba(0,0,0,.18);
+}
+.origination-framework-head {
+  display: grid;
+  grid-template-columns: minmax(0,1.15fr) minmax(230px,.85fr);
+  gap: clamp(22px,4vw,54px);
+  align-items: end;
+  padding-bottom: clamp(22px,3vw,34px);
+  border-bottom: 1px solid rgba(141,43,58,.42);
+}
+.origination-framework-head .micro {
+  color: #d2a0a4;
+}
+.origination-framework-head h3 {
+  max-width: 15ch;
+  margin: 16px 0 0;
+  color: #faf1e4;
+  font: 400 clamp(30px,4.4vw,58px)/.92 var(--display, "VT323", monospace);
+  letter-spacing: .005em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.origination-framework-head > p {
+  max-width: 48ch;
+  margin: 0;
+  color: #c5b8b3;
+  font: 13px/1.75 var(--sans, "Space Grotesk", sans-serif);
+}
+.origination-framework-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 28px 0 0;
+  list-style: none;
+}
+.origination-framework-list::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 47px;
+  left: 5%;
+  right: 5%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(183,123,133,.72) 12%, rgba(183,123,133,.38) 88%, transparent);
+}
+.origination-framework-step {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  min-height: 236px;
+  padding: 0 14px 18px;
+  border: 1px solid rgba(141,43,58,.32);
+  background: linear-gradient(180deg, rgba(14,10,10,.98), rgba(9,7,6,.98));
+  transition: border-color .22s ease, background .22s ease, transform .22s ease;
+}
+.origination-framework-step:hover {
+  border-color: rgba(210,160,164,.78);
+  background: linear-gradient(180deg, rgba(37,15,20,.98), rgba(9,7,6,.98));
+  transform: translateY(-3px);
+}
+.origination-framework-index {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin: -1px 0 22px;
+  border: 1px solid rgba(210,160,164,.62);
+  background: #0a0708;
+  color: #e0b4b8;
+  font: 12px var(--mono, "DM Mono", monospace);
+  font-variant-numeric: tabular-nums;
+}
+.origination-framework-step h4 {
+  margin: 0 0 12px;
+  color: #f1e6dc;
+  font: 500 10px/1.5 var(--mono, "DM Mono", monospace);
+  letter-spacing: .075em;
+  overflow-wrap: anywhere;
+}
+.origination-framework-step p {
+  margin: 0;
+  color: #b9aaa5;
+  font: 12px/1.7 var(--sans, "Space Grotesk", sans-serif);
+  text-wrap: pretty;
+}
+.origination-framework-note {
+  margin: 22px 0 0;
+  padding-top: 17px;
+  border-top: 1px solid rgba(141,43,58,.35);
+  color: #d2a0a4;
+  font: 9px/1.8 var(--mono, "DM Mono", monospace);
+  letter-spacing: .035em;
+}
+@media (max-width: 1100px) {
+  .origination-framework-list {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+  .origination-framework-list::before {
+    display: none;
+  }
+  .origination-framework-step {
+    min-height: 210px;
+  }
+}
+@media (max-width: 760px) {
+  .origination-framework {
+    padding: 22px 18px;
+  }
+  .origination-framework-head {
+    grid-template-columns: minmax(0,1fr);
+    gap: 15px;
+  }
+  .origination-framework-head h3 {
+    max-width: 18ch;
+    font-size: clamp(34px,9vw,48px);
+  }
+  .origination-framework-list {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+    padding-top: 18px;
+  }
+  .origination-framework-step {
+    min-height: 0;
+    padding: 0 12px 16px;
+  }
+  .origination-framework-index {
+    margin-bottom: 18px;
+  }
+}
+@media (max-width: 520px) {
+  .origination-framework-list {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .origination-framework-step {
+    display: grid;
+    grid-template-columns: 38px minmax(0,1fr);
+    column-gap: 14px;
+    align-items: start;
+    padding: 14px;
+  }
+  .origination-framework-index {
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+  .origination-framework-step h4 {
+    align-self: center;
+    margin: 2px 0 8px;
+  }
+  .origination-framework-step p {
+    grid-column: 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .origination-framework-step {
+    transition: none;
+  }
+  .origination-framework-step:hover {
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  .origination-framework,
+  .origination-framework-step,
+  .origination-framework-index {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    box-shadow: none;
+    color: CanvasText;
+  }
+  .origination-framework-head h3,
+  .origination-framework-head > p,
+  .origination-framework-step h4,
+  .origination-framework-step p,
+  .origination-framework-note,
+  .origination-framework-index {
+    color: CanvasText;
+  }
+  .origination-framework-head,
+  .origination-framework-note {
+    border-color: CanvasText;
+  }
+}
