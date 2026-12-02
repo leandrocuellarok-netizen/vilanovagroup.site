@@ -336,6 +336,41 @@ assert.ok(venturesStripCss.includes(".ticker.ventures-signal-strip span") &&
   venturesStripCss.includes("overflow-wrap: anywhere;"),
   "The VENTURES field-note strip must remain static, responsive, and legible in forced-colors mode");
 
+const ventureDomainLabels = [
+  ["MEDIA / JOURNALISM", "MEDIOS / PERIODISMO"],
+  ["CINEMA / EDUCATION", "CINE / EDUCACIÓN"],
+  ["CULTURAL SPONSORSHIP", "PATROCINIO CULTURAL"],
+  ["EDUCATION / RECOGNITION", "EDUCACIÓN / RECONOCIMIENTO"],
+  ["INSTITUTIONAL RECOGNITION", "RECONOCIMIENTO INSTITUCIONAL"],
+  ["CULTURAL ARCHIVE", "ARCHIVO CULTURAL"],
+  ["INSTITUTIONAL COMMUNICATION", "COMUNICACIÓN INSTITUCIONAL"],
+  ["TECHNOLOGY / EDUCATION", "TECNOLOGÍA / EDUCACIÓN"],
+  ["CIVIC PARTICIPATION", "PARTICIPACIÓN CIUDADANA"],
+  ["AI GOVERNANCE", "GOBERNANZA DE IA"],
+  ["ENTREPRENEURSHIP", "EMPRENDEDURISMO"],
+  ["BRAND IDENTITY", "IDENTIDAD DE MARCA"]
+];
+const ventureCards = [...venturesRoutePage.matchAll(/<article class="result-card reveal">([\\s\\S]*?)<\\/article>/g)]
+  .map(([, card]) => card);
+assert.equal(ventureCards.length, 12, "VENTURES must retain its twelve documented initiative cards");
+ventureCards.forEach((card, index) => {
+  const domain = card.match(/<div class="result-domain">([^<]+)<\\/div>/);
+  assert.ok(domain, "VENTURES card " + (index + 1) + " must show an editorial discipline label");
+  assert.equal(domain[1], ventureDomainLabels[index][0], "VENTURES category order must remain tied to the documented initiatives");
+});
+for (const [source, target] of ventureDomainLabels) {
+  assert.ok(venturesRoutePage.includes(JSON.stringify(source) + ":" + JSON.stringify(target)),
+    "VENTURES category label must have a Spanish translation: " + source);
+}
+assert.ok(editorialCss.includes("/* VENTURES — category labels for the field-note index. */") &&
+  editorialCss.includes(".results-grid .result-domain") &&
+  editorialCss.includes("grid-template-areas:") &&
+  editorialCss.includes('"meta domain"') &&
+  editorialCss.includes('"title" "domain" "copy" "action"') &&
+  editorialCss.includes("@media (max-width: 760px)") &&
+  editorialCss.includes("@media (forced-colors: active)"),
+  "VENTURES category labels must retain shared styling, first-card layout, mobile reflow and forced-colors support");
+
 const networkTreatmentStart = editorialCss.indexOf("/* NETWORK — archival topology plate and editorial connection grid */");
 assert.ok(networkTreatmentStart >= 0, "NETWORK must use the shared archival topology treatment");
 const networkTreatment = editorialCss.slice(networkTreatmentStart);
