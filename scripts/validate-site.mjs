@@ -213,6 +213,7 @@ const opportunityPathTranslations = [
   ["Initial conversations do not replace technical, title or urban-planning due diligence.", "Las conversaciones iniciales no reemplazan la debida diligencia técnica, dominial ni urbanística."],
   ["EXPLORE VILANOVA AI MAP ↗", "EXPLORAR VILANOVA AI MAP ↗"],
   ["START A CONVERSATION ↗", "INICIAR UNA CONVERSACIÓN ↗"],
+  ["DISCUSS THIS PATH ↗", "CONSULTAR ESTA OPCIÓN ↗"],
   ["THREE ENTRY POINTS", "TRES FORMAS DE INICIAR"],
   ["LAND / PROPERTY", "TERRENO / INMUEBLE"],
   ["An existing site or property to present.", "Un terreno o inmueble existente para presentar."],
@@ -238,6 +239,25 @@ for (const entry of opportunityPages) {
     "The opportunity actions must retain their explicit labels on " + entry.path);
   assert.equal((entry.page.match(/class="opportunity-path"/g) || []).length, 3,
     "The opportunity intake must present exactly three supported entry paths on " + entry.path);
+  const pathLinks = [...entry.page.matchAll(/<a\\b(?=[^>]*class="opportunity-path")[^>]*>[\\s\\S]*?<\\/a>/gi)];
+  assert.equal(pathLinks.length, 3, "Each opportunity entry path must be an actionable email link on " + entry.path);
+  const expectedPathSubjects = [
+    ["Land or property — Vilanova Group", "Terreno o inmueble — Vilanova Group"],
+    ["Project or development concept — Vilanova Group", "Proyecto o idea de desarrollo — Vilanova Group"],
+    ["Investment or partnership interest — Vilanova Group", "Interés en inversión o asociación — Vilanova Group"]
+  ];
+  for (let index = 0; index < pathLinks.length; index++) {
+    const markup = pathLinks[index][0];
+    const openingTag = markup.match(/^<a\\b[^>]*>/i)?.[0] || "";
+    const [subjectEn, subjectEs] = expectedPathSubjects[index];
+    assert.ok(openingTag.includes('href="mailto:strategy@vilanovagroup.site?subject=') &&
+      openingTag.includes('data-subject-en="' + subjectEn + '"') &&
+      openingTag.includes('data-subject-es="' + subjectEs + '"') &&
+      openingTag.includes('data-body-en="') && openingTag.includes('data-body-es="'),
+      "Each opportunity path must carry its own bilingual email subject and body on " + entry.path);
+    assert.ok(markup.includes('class="opportunity-path-action" aria-hidden="true">DISCUSS THIS PATH ↗</span>'),
+      "Each opportunity path must expose a visible, non-duplicative action label on " + entry.path);
+  }
   assert.ok(entry.page.includes('class="opportunity-paths"') &&
     entry.page.includes('aria-labelledby="opportunity-paths-heading"'),
     "The entry paths must have a labelled semantic group on " + entry.path);
@@ -248,7 +268,7 @@ for (const entry of opportunityPages) {
   assert.ok(actionMarkup.includes("data-subject-en=") && actionMarkup.includes("data-subject-es=") &&
     actionMarkup.includes("data-body-en=") && actionMarkup.includes("data-body-es="),
     "The conversation link must provide bilingual email templates on " + entry.path);
-  assert.ok(entry.page.includes("document.querySelectorAll('.opportunity-actions a[data-subject-en]')") &&
+  assert.ok(entry.page.includes("document.querySelectorAll('a[data-subject-en]')") &&
     entry.page.includes("encodeURIComponent(subject)") && entry.page.includes("encodeURIComponent(body)"),
     "The language switch must update the prefilled conversation email on " + entry.path);
 }
@@ -270,6 +290,11 @@ assert.ok(editorialCss.includes("#ecosystem .opportunity-path-grid") &&
   editorialCss.includes("@media (max-width: 560px)") &&
   editorialCss.includes("@media (forced-colors: active)"),
   "The real-estate entry paths must retain their responsive and high-contrast presentation");
+assert.ok(editorialCss.includes("#ecosystem a.opportunity-path:focus-visible") &&
+  editorialCss.includes("#ecosystem .opportunity-path-action") &&
+  editorialCss.includes("@media (prefers-reduced-motion: reduce)") &&
+  editorialCss.includes("@media (forced-colors: active)"),
+  "The category-specific opportunity links must preserve keyboard focus, reduced-motion and forced-colors accessibility");
 
 const paletteAuditPages = [
   { path: "index.html", page: html },

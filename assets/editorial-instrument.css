@@ -2267,3 +2267,70 @@ html body .network-grid p {
     color: CanvasText;
   }
 }
+
+
+/* THE ECOSYSTEM — category-specific, bilingual opportunity entry links. */
+#ecosystem a.opportunity-path {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color .18s ease, background-color .18s ease;
+}
+#ecosystem a.opportunity-path:hover,
+#ecosystem a.opportunity-path:focus-visible {
+  border-color: rgba(210,160,164,.88);
+  background:
+    linear-gradient(145deg, rgba(84,5,17,.3), rgba(8,7,7,.78)),
+    repeating-linear-gradient(90deg, transparent 0 18px, rgba(210,160,164,.04) 19px, transparent 20px);
+}
+#ecosystem a.opportunity-path:focus-visible {
+  outline: 2px solid #f0c8cd;
+  outline-offset: 3px;
+}
+#ecosystem .opportunity-path-action {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: auto;
+  padding-top: 12px;
+  color: #e0b7bc;
+  font: 9px/1.5 var(--mono, "DM Mono", monospace);
+  letter-spacing: .1em;
+  overflow-wrap: anywhere;
+}
+#ecosystem a.opportunity-path:hover .opportunity-path-action,
+#ecosystem a.opportunity-path:focus-visible .opportunity-path-action {
+  color: #fff;
+}
+@media (max-width: 760px) {
+  #ecosystem .opportunity-path-action {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ecosystem a.opportunity-path {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  #ecosystem a.opportunity-path {
+    border-color: LinkText;
+    background: Canvas;
+    color: LinkText;
+  }
+  #ecosystem a.opportunity-path h4,
+  #ecosystem a.opportunity-path p,
+  #ecosystem .opportunity-path-action {
+    color: LinkText !important;
+  }
+  #ecosystem a.opportunity-path:focus-visible {
+    outline-color: Highlight;
+  }
+}
