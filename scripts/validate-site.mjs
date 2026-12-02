@@ -54,6 +54,8 @@ const expectedNav = ["THE ECOSYSTEM", "VENTURES", "VILANOVA AI MEDIA", "VILANOVA
 const expectedNavHrefs = ["/ecosistema/", "/ventures/", "/vilanova-ai-media/", "#ai-solutions", "/network/"];
 
 assert.match(html, /<html\s+lang="en"/i, "The document must be English");
+assert.ok(html.includes('class="hero-opportunity-link" href="#ecosystem"') && html.includes('"EXPLORE OPPORTUNITIES ↗":"EXPLORAR OPORTUNIDADES ↗"'), "The homepage hero must expose a bilingual route into the opportunity section");
+assert.ok(html.includes('class="hero-bottom-copy"') && html.includes('id="hero-opportunity-hierarchy"'), "The hero opportunity action must retain its responsive editorial hierarchy");
 const navMatch = html.match(/<nav\b[^>]*aria-label="Primary navigation"[^>]*>([\s\S]*?)<\/nav>/i);
 assert.ok(navMatch, "Primary navigation must exist");
 const navLinks = [...navMatch[1].matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)]
