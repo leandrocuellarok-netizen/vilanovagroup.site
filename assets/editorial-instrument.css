@@ -1856,3 +1856,92 @@ html body .network-grid p {
     overflow-wrap: anywhere;
   }
 }
+
+
+/* VILANOVA AI FABRIC — explicit generation, review and stale-result states. */
+.fabric-shell .fabric-actions #fabric-status {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  min-height: 46px;
+  padding: 11px 14px;
+  border: 1px solid rgba(141,43,58,.32);
+  border-left: 2px solid #77716d;
+  background: linear-gradient(90deg, rgba(141,43,58,.09), rgba(255,255,255,.018));
+  color: #c9beb7;
+  font: 10px/1.65 var(--mono, "DM Mono", monospace);
+  letter-spacing: .08em;
+  overflow-wrap: anywhere;
+}
+.fabric-shell .fabric-actions #fabric-status::before {
+  content: "";
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #77716d;
+}
+.fabric-shell .fabric-actions #fabric-status[data-state="empty"],
+.fabric-shell .fabric-actions #fabric-status[data-state="changed"],
+.fabric-shell .fabric-actions #fabric-status[data-state="manual"] {
+  border-left-color: #bd9a79;
+  color: #e0c8b4;
+}
+.fabric-shell .fabric-actions #fabric-status[data-state="empty"]::before,
+.fabric-shell .fabric-actions #fabric-status[data-state="changed"]::before,
+.fabric-shell .fabric-actions #fabric-status[data-state="manual"]::before {
+  background: #bd9a79;
+}
+.fabric-shell .fabric-actions #fabric-status[data-state="generated"],
+.fabric-shell .fabric-actions #fabric-status[data-state="copied"],
+.fabric-shell .fabric-actions #fabric-status[data-state="exported"] {
+  border-left-color: #a34a58;
+  color: #eadcda;
+}
+.fabric-shell .fabric-actions #fabric-status[data-state="generated"]::before,
+.fabric-shell .fabric-actions #fabric-status[data-state="copied"]::before,
+.fabric-shell .fabric-actions #fabric-status[data-state="exported"]::before {
+  background: #c77a86;
+  box-shadow: 0 0 10px rgba(199,122,134,.38);
+}
+.fabric-shell .fabric-result {
+  transition: border-color .18s ease;
+}
+.fabric-shell .fabric-result[data-state="generated"] {
+  border-top-color: rgba(199,122,134,.7);
+}
+.fabric-shell .fabric-result[data-state="stale"] {
+  border-top-color: #bd9a79;
+}
+.fabric-shell .fabric-result summary:focus-visible {
+  outline: 2px solid #f0c8cd;
+  outline-offset: 5px;
+}
+@media (max-width: 560px) {
+  .fabric-shell .fabric-actions #fabric-status {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px;
+    line-height: 1.7;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fabric-shell .fabric-result {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .fabric-shell .fabric-actions #fabric-status,
+  .fabric-shell .fabric-result {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+  .fabric-shell .fabric-actions #fabric-status::before {
+    background: CanvasText;
+    box-shadow: none;
+  }
+}
