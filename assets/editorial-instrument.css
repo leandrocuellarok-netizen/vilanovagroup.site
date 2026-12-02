@@ -1798,3 +1798,61 @@ html body .network-grid p {
     opacity: 1;
   }
 }
+
+
+/* VILANOVA AI FABRIC — narrow-screen input and output ergonomics. */
+@media (max-width: 560px) {
+  .fabric-shell .fabric-controls {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .fabric-shell .fabric-controls > label {
+    min-width: 0;
+    padding: 12px;
+  }
+  .fabric-shell .fabric-controls select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 52px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .fabric-shell textarea {
+    box-sizing: border-box;
+    width: calc(100% - 32px);
+    max-width: calc(100% - 32px);
+    min-height: 148px;
+    margin: 0 16px;
+    padding: 14px;
+    font-size: 16px;
+  }
+  .fabric-shell .fabric-result {
+    min-width: 0;
+  }
+  .fabric-shell .fabric-result summary {
+    min-height: 56px;
+    padding: 14px;
+  }
+  .fabric-shell .fabric-result pre {
+    max-height: min(58vh, 460px);
+    margin: 0 8px 8px;
+    padding: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  .fabric-shell .fabric-result pre:focus-visible {
+    outline: 2px solid #f0c8cd;
+    outline-offset: 2px;
+  }
+  .fabric-shell .fabric-actions button {
+    min-height: 52px;
+    padding: 14px 16px;
+  }
+  .fabric-shell .fabric-actions span {
+    overflow-wrap: anywhere;
+  }
+}
