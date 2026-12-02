@@ -2662,8 +2662,7 @@ html body .network-grid p {
   .network-entry-copy .micro,
   .network-entry-copy h3,
   .network-entry-copy p,
-  .network-entry-copy small,
-  .network-entry-action::after {
+  .network-entry-copy small {
     color: CanvasText;
   }
   .network-entry-action:focus-visible {
