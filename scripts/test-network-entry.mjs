@@ -10,8 +10,10 @@ assert.ok(networkStart >= 0 && networkEnd > networkStart, "The dedicated NETWORK
 const network = page.slice(networkStart, networkEnd);
 
 assert.ok(network.includes('<div class="network-grid">'), "The three thematic connection cards must remain present");
-assert.equal((network.match(/class="reveal"/g) || []).length >= 4, true,
-  "The network diagram and connection cards must retain their reveal structure");
+assert.ok(network.includes('<figure class="network-plate reveal">') &&
+  network.includes('<div class="network-entry-panel reveal"') &&
+  (network.match(/<article class="reveal">/g) || []).length === 3,
+  "The network diagram, three connection cards and entry panel must retain their reveal structure");
 assert.equal((network.match(/<article class="reveal">/g) || []).length, 3,
   "The NETWORK model must retain exactly three thematic cards");
 
