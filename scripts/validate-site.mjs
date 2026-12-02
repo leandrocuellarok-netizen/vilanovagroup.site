@@ -902,6 +902,50 @@ for (const [source, target] of [
 }
 assert.ok(html.includes("document.querySelector('.solutions-index')?.setAttribute('aria-label',spanish?'Módulos de VILANOVA AI SOLUTIONS':'VILANOVA AI SOLUTIONS modules')"),
   "AI Solutions module navigation must update its accessible label with the selected language");
+
+const actionStudioStart = html.indexOf('<div class="action-studio"');
+const actionStudioEnd = html.indexOf('<div class="code-lab-preview-head">', actionStudioStart);
+assert.ok(actionStudioStart >= 0 && actionStudioEnd > actionStudioStart,
+  "The Code Lab action studio must have a bounded, inspectable module region");
+const actionStudioHtml = html.slice(actionStudioStart, actionStudioEnd);
+assert.equal((actionStudioHtml.match(/class="action-card"/g) || []).length, 3,
+  "The action studio must retain exactly three controlled demonstrations");
+assert.ok(actionStudioHtml.includes("SYSTEM DIAGNOSTIC / 404") &&
+  actionStudioHtml.includes('data-action-run="diagnostic"') &&
+  actionStudioHtml.includes('data-action-copy="diagnostic"'),
+  "The third action must use the restrained system-diagnostic demonstration");
+assert.ok(!actionStudioHtml.includes("APOCALYPSE") &&
+  !actionStudioHtml.includes("500 sequential original lines inspired by Revelation"),
+  "The visible action studio must avoid sensationalist error-demo language");
+assert.ok(html.includes("diagnostic:{") &&
+  html.includes("ROUTE STATUS / NOT FOUND") &&
+  html.includes("CHECK COMPLETE / ROUTE STILL UNAVAILABLE") &&
+  html.includes('id="diagnostic-feedback" role="status" aria-live="polite"'),
+  "The diagnostic demonstration must show route status and announce its result accessibly");
+assert.ok(!html.includes("apocalypse:{") &&
+  !html.includes("THE SKY WITHDRAWS ITS LIGHT") &&
+  !html.includes("clearInterval(timer);document.body.innerHTML"),
+  "The retired apocalyptic demo and destructive preview replacement must not return");
+for (const [source, target] of [
+  ["THREE CONTROLLED INTERVENTIONS", "TRES INTERVENCIONES CONTROLADAS"],
+  ["SYSTEM DIAGNOSTIC / 404", "DIAGNÓSTICO DEL SISTEMA / 404"],
+  ["A restrained error-state specimen with route status, a clear recovery cue and no intrusive animation.", "Una muestra sobria de estado de error, con estado de ruta, una indicación clara de recuperación y sin animaciones invasivas."],
+  ["RUN ACTION ↗", "EJECUTAR ACCIÓN ↗"],
+  ["COPY CODE", "COPIAR CÓDIGO"],
+  ["PREVIEW ONLY / NOTHING IS PUBLISHED TO THE LIVE SITE FROM THIS PANEL.", "SOLO VISTA PREVIA / NADA DE ESTE PANEL SE PUBLICA EN EL SITIO."]
+]) {
+  assert.ok(html.includes(JSON.stringify(source) + ":" + JSON.stringify(target)),
+    "Action Studio must include its Spanish translation: " + source);
+}
+const actionStudioStyle = html.match(/<style id="action-studio-style">([\\s\\S]*?)<\\/style>/i);
+assert.ok(actionStudioStyle &&
+  actionStudioStyle[1].includes(".action-card h4{font:500") &&
+  actionStudioStyle[1].includes(".action-card-controls button:focus-visible") &&
+  actionStudioStyle[1].includes("@media(max-width:900px)") &&
+  actionStudioStyle[1].includes("@media(max-width:760px)") &&
+  actionStudioStyle[1].includes("@media(prefers-reduced-motion:reduce)") &&
+  actionStudioStyle[1].includes("@media(forced-colors:active)"),
+  "Action Studio must preserve its editorial typography, responsive layouts, keyboard focus, reduced motion and forced-colors support");
 assert.ok(editorialStyles.includes(".solutions-index-card") &&
   editorialStyles.includes("@media (max-width: 900px)") &&
   editorialStyles.includes("@media (max-width: 760px)") &&
