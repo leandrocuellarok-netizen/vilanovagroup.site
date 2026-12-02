@@ -293,6 +293,23 @@ assert.ok(editorialCss.includes("VILANOVA AI SOLUTIONS — evidence and prompt w
   "VILANOVA AI SOLUTIONS must retain its radar and prompt-workflow instrument-panel treatment");
 assert.match(editorialCss, /@media\s*\(max-width:\s*760px\)[\s\S]*?\.fabric-shell \.fabric-sequence::before[\s\S]*?left:\s*31px/,
   "The VILANOVA AI FABRIC workflow connector must become vertical on mobile");
+const radarMobileStart = editorialCss.indexOf("@media (max-width: 760px) {\\n  .radar-shell::before");
+const radarMobileEnd = editorialCss.indexOf("@media (prefers-reduced-motion: reduce)", radarMobileStart);
+const radarMobileStyles = radarMobileStart >= 0 && radarMobileEnd >= 0
+  ? editorialCss.slice(radarMobileStart, radarMobileEnd)
+  : "";
+assert.ok(radarMobileStyles.includes("grid-template-columns: repeat(2, minmax(0, 1fr))") &&
+  radarMobileStyles.includes(".radar-metrics div:nth-child(2n)") &&
+  radarMobileStyles.includes("grid-column: 1 / -1"),
+  "Influence Radar metrics must reflow into a balanced two-column mobile grid");
+assert.ok(radarMobileStyles.includes(".radar-head") &&
+  radarMobileStyles.includes("flex-direction: column") &&
+  radarMobileStyles.includes("white-space: normal"),
+  "Influence Radar heading and evidence status must wrap without horizontal overflow on mobile");
+assert.ok(radarMobileStyles.includes(".radar-empty") &&
+  radarMobileStyles.includes(".radar-orbit") &&
+  radarMobileStyles.includes("flex-basis: 88px"),
+  "Influence Radar empty state must stack its instrument graphic and explanation on mobile");
 assert.match(editorialCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.radar-orbit\s*\{\s*animation:\s*none;/,
   "The Influence Radar decorative orbit must stop when reduced motion is requested");
 assert.match(editorialCss, /@media\s*\(forced-colors:\s*active\)[\s\S]*?\.fabric-shell \.fabric-step b\s*\{[\s\S]*?box-shadow:\s*none;/,
