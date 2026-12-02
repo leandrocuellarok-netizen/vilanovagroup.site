@@ -318,6 +318,24 @@ assert.ok(editorialCss.includes(":focus-within") &&
   editorialCss.includes("prefers-reduced-motion: reduce") &&
   editorialCss.includes("forced-colors: active"),
   "Supporting VENTURES cards must preserve keyboard, reduced-motion and forced-colors states");
+const venturesRoutePage = readFileSync(resolve(root, "ventures/index.html"), "utf8");
+const venturesSignalMarkup = venturesRoutePage.match(/<div class="ticker ventures-signal-strip" aria-hidden="true">([\s\S]*?)<\/div>/i);
+assert.ok(venturesSignalMarkup && venturesSignalMarkup[1].includes("OBSERVE / QUESTION / CONNECT / BUILD / EVOLVE"),
+  "VENTURES must use a restrained, non-sensational field-note strip");
+assert.ok(!/scripture-marquee|APOCALIPSIS 9:6|Y en aquellos días/i.test(venturesRoutePage),
+  "The dedicated VENTURES route must not use death imagery or sensationalist scripture in its visual ticker");
+assert.ok(venturesRoutePage.includes('"OBSERVE / QUESTION / CONNECT / BUILD / EVOLVE":"OBSERVAR / PREGUNTAR / CONECTAR / CONSTRUIR / EVOLUCIONAR"'),
+  "The VENTURES field-note strip must translate with the selected language");
+const venturesStripCssStart = editorialCss.indexOf("/* VENTURES — restrained field-note strip; static by design. */");
+assert.ok(venturesStripCssStart >= 0, "VENTURES must use the shared editorial field-note treatment");
+const venturesStripCss = editorialCss.slice(venturesStripCssStart);
+assert.ok(venturesStripCss.includes(".ticker.ventures-signal-strip span") &&
+  venturesStripCss.includes("animation: none;") &&
+  venturesStripCss.includes("@media (max-width: 760px)") &&
+  venturesStripCss.includes("@media (forced-colors: active)") &&
+  venturesStripCss.includes("overflow-wrap: anywhere;"),
+  "The VENTURES field-note strip must remain static, responsive, and legible in forced-colors mode");
+
 const networkTreatmentStart = editorialCss.indexOf("/* NETWORK — archival topology plate and editorial connection grid */");
 assert.ok(networkTreatmentStart >= 0, "NETWORK must use the shared archival topology treatment");
 const networkTreatment = editorialCss.slice(networkTreatmentStart);
