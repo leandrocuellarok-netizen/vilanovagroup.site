@@ -1956,3 +1956,133 @@ html body .network-grid p {
     font-size: clamp(15px, 4vw, 17px);
   }
 }
+
+
+/* VILANOVA AI SOLUTIONS — direct access to the three working modules. */
+.solutions-index {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin: clamp(24px, 3vw, 42px) 0 48px;
+  overflow: hidden;
+  border: 1px solid rgba(141, 43, 58, .64);
+  background: rgba(141, 43, 58, .5);
+}
+.solutions-index-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 232px;
+  flex-direction: column;
+  padding: clamp(20px, 2.4vw, 32px);
+  background:
+    linear-gradient(145deg, rgba(54, 23, 30, .58), rgba(10, 8, 8, .98) 72%),
+    repeating-linear-gradient(90deg, transparent 0 27px, rgba(210, 160, 164, .028) 28px, transparent 29px);
+  color: #faf1e4;
+  text-decoration: none;
+  transition: background-color .22s ease, border-color .22s ease, transform .22s ease;
+}
+.solutions-index-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #d2a0a4;
+  font: 9px/1.5 var(--mono, "DM Mono", monospace);
+  letter-spacing: .13em;
+}
+.solutions-index-meta > span:last-child {
+  font-size: 18px;
+  line-height: 1;
+}
+.solutions-index-card h3 {
+  max-width: 16ch;
+  margin: 40px 0 12px;
+  color: #faf1e4;
+  font: 500 clamp(24px, 2.5vw, 36px)/.98 var(--sans, "Space Grotesk", system-ui, sans-serif);
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.solutions-index-card p {
+  max-width: 36ch;
+  margin: 0 0 24px;
+  color: #bdb1ab;
+  font: 13px/1.7 var(--sans, "Space Grotesk", system-ui, sans-serif);
+  text-wrap: pretty;
+}
+.solutions-index-action {
+  display: block;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(141, 43, 58, .5);
+  color: #e0b7bc;
+  font: 9px/1.5 var(--mono, "DM Mono", monospace);
+  letter-spacing: .13em;
+}
+.solutions-index-card:focus-visible {
+  z-index: 1;
+  outline: 2px solid #f0c8cd;
+  outline-offset: -5px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .solutions-index-card:hover {
+    z-index: 1;
+    background-color: rgba(84, 5, 17, .24);
+    transform: translateY(-3px);
+  }
+}
+@media (max-width: 900px) {
+  .solutions-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .solutions-index-card:last-child {
+    grid-column: 1 / -1;
+    min-height: 190px;
+  }
+}
+@media (max-width: 760px) {
+  .solutions-index {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .solutions-index-card,
+  .solutions-index-card:last-child {
+    min-height: 0;
+    padding: 22px 20px;
+  }
+  .solutions-index-card h3 {
+    margin-top: 26px;
+    font-size: clamp(26px, 7vw, 34px);
+  }
+  .solutions-index-card p {
+    max-width: 42ch;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .solutions-index-card {
+    transition: none;
+  }
+  .solutions-index-card:hover {
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  .solutions-index,
+  .solutions-index-card,
+  .solutions-index-action {
+    border-color: CanvasText;
+  }
+  .solutions-index-card {
+    background: Canvas;
+    color: CanvasText;
+  }
+  .solutions-index-card h3,
+  .solutions-index-card p,
+  .solutions-index-meta,
+  .solutions-index-action {
+    color: CanvasText;
+  }
+  .solutions-index-card:focus-visible {
+    outline-color: Highlight;
+  }
+}
