@@ -1709,3 +1709,62 @@ html body .network-grid p {
     color: CanvasText;
   }
 }
+
+ 
+/* VILANOVA AI FABRIC — original instruction-architecture plate. */
+.fabric-head {
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 28px);
+}
+.fabric-head > div:first-child {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.fabric-head::after {
+  content: "";
+  order: 1;
+  display: block;
+  flex: 0 1 clamp(150px, 20vw, 260px);
+  min-width: 140px;
+  height: clamp(100px, 12vw, 146px);
+  margin: 0 auto 0 0;
+  border-left: 1px solid rgba(141,43,58,.42);
+  background:
+    radial-gradient(ellipse at center, rgba(141,43,58,.14), transparent 72%),
+    url('/assets/ai-fabric-instrument.svg') center / contain no-repeat;
+  opacity: .94;
+  pointer-events: none;
+}
+.fabric-head .fabric-code {
+  order: 2;
+  flex: 0 0 auto;
+  max-width: 205px;
+}
+@media (max-width: 760px) {
+  .fabric-head::after {
+    width: min(100%, 320px);
+    min-width: 0;
+    height: 112px;
+    flex: 0 0 112px;
+    align-self: center;
+    margin: 0 auto;
+    border-left: 0;
+    border-top: 1px solid rgba(141,43,58,.34);
+    border-bottom: 1px solid rgba(141,43,58,.34);
+  }
+  .fabric-head .fabric-code {
+    align-self: flex-start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fabric-head::after {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .fabric-head::after {
+    background: none;
+    border: 1px solid CanvasText;
+    opacity: 1;
+  }
+}
