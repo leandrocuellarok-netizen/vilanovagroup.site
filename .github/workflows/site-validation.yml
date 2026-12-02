@@ -44,6 +44,8 @@ jobs:
         run: node scripts/test-media-source-trace.mjs
       - name: Test bilingual NETWORK strategic entry panel
         run: node scripts/test-network-entry.mjs
+      - name: Test THE ECOSYSTEM opportunity-origination framework
+        run: node scripts/test-ecosystem-origination-framework.mjs
       - name: Run AI Fabric prompt quality regression tests
         run: node scripts/test-fabric-prompt.mjs
       - name: Run AI Fabric API contract regression tests
