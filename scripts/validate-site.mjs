@@ -293,7 +293,7 @@ assert.ok(editorialCss.includes("VILANOVA AI SOLUTIONS — evidence and prompt w
   "VILANOVA AI SOLUTIONS must retain its radar and prompt-workflow instrument-panel treatment");
 assert.match(editorialCss, /@media\s*\(max-width:\s*760px\)[\s\S]*?\.fabric-shell \.fabric-sequence::before[\s\S]*?left:\s*31px/,
   "The VILANOVA AI FABRIC workflow connector must become vertical on mobile");
-const radarMobileStart = editorialCss.indexOf("@media (max-width: 760px) {\\n  .radar-shell::before");
+const radarMobileStart = editorialCss.indexOf("@media (max-width: 760px) {\n  .radar-shell::before");
 const radarMobileEnd = editorialCss.indexOf("@media (prefers-reduced-motion: reduce)", radarMobileStart);
 const radarMobileStyles = radarMobileStart >= 0 && radarMobileEnd >= 0
   ? editorialCss.slice(radarMobileStart, radarMobileEnd)
