@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" role="img" aria-labelledby="title desc">
+<title id="title">VILANOVA AI MEDIA — Signal anatomy</title>
+<desc id="desc">A monochrome synthetic human mask in profile, framed by broadcast waveforms, frequency rings and measurement marks.</desc>
+<defs>
+  <radialGradient id="field"><stop stop-color="#343431"/><stop offset=".65" stop-color="#171715"/><stop offset="1" stop-color="#080808"/></radialGradient>
+  <linearGradient id="mask" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0ddd3"/><stop offset=".46" stop-color="#77766f"/><stop offset="1" stop-color="#252522"/></linearGradient>
+  <linearGradient id="shadow" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#050505" stop-opacity=".8"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#050505" stop-opacity=".65"/></linearGradient>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#d9d6cc" stroke-opacity=".1"/></pattern>
+</defs>
+<rect width="1600" height="1200" fill="url(#field)"/><rect width="1600" height="1200" fill="url(#grid)"/>
+<g fill="none" stroke="#d9d6cc" opacity=".24"><circle cx="900" cy="570" r="390"/><circle cx="900" cy="570" r="445" stroke-dasharray="2 13"/><circle cx="900" cy="570" r="500" stroke-dasharray="62 5 3 5"/><path d="M900 42V1135M330 570H1460"/></g>
+<g fill="none" stroke="#d2a0a4" stroke-width="3" opacity=".65">
+  <path d="M150 490h170l24-42 24 84 24-84 24 84 24-42h120"/>
+  <path d="M150 550h130l20-25 20 50 20-50 20 50 20-25h190" opacity=".5"/>
+  <path d="M1160 430h90l22-35 22 70 22-70 22 70 22-35h100"/>
+  <path d="M1180 500h80l18-22 18 44 18-44 18 44 18-22h108" opacity=".5"/>
+</g>
+<g transform="translate(880 575)">
+  <path d="M-170-360C35-450 245-300 250-95L300 10L220 55L240 170C220 300 120 385-25 385C-195 380-300 250-300 70V-100C-300-235-250-315-170-360Z" fill="url(#mask)" stroke="#e0ddd3" stroke-opacity=".62" stroke-width="3"/>
+  <path d="M-300-105C-210-250-65-280 72-230L205-150L130-70L15-105L-95-30L-250 25Z" fill="#151514" opacity=".9"/>
+  <path d="M-248-5C-160-78-72-88 5-45L-8 22C-94-3-160 18-225 68Z" fill="#0d0d0c"/>
+  <ellipse cx="-95" cy="-18" rx="30" ry="15" fill="#d2a0a4" opacity=".8"/>
+  <circle cx="-95" cy="-18" r="52" fill="none" stroke="#d9d6cc" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M30-60L-10 105L35 135L92 95" fill="none" stroke="#d9d6cc" stroke-opacity=".55" stroke-width="8"/>
+  <path d="M80 170Q145 130 205 165Q150 220 90 210" fill="#111" stroke="#d9d6cc" stroke-opacity=".45" stroke-width="3"/>
+  <path d="M-235 85L-170 155L-145 270M-90 285L5 335L100 280M180 235L225 170" fill="none" stroke="#d9d6cc" stroke-opacity=".25" stroke-width="5"/>
+  <path d="M-190-300L-105-360L20-350L110-285M-260 10L-320 70M220-95L285-145" fill="none" stroke="#d2a0a4" stroke-width="4" opacity=".65"/>
+  <g transform="translate(245 70)" fill="none" stroke="#d9d6cc" stroke-width="4" opacity=".7"><circle r="76"/><circle r="54"/><circle r="28"/><path d="M-92 0H92M0-92V92"/></g>
+</g>
+<g fill="none" stroke="#d9d6cc" opacity=".42"><path d="M480 260h90m-45-45v90M1260 850h90m-45-45v90M450 870h110M505 815v110"/></g>
+<rect width="1600" height="1200" fill="url(#shadow)" opacity=".55"/>
+<g fill="#d9d6cc" font-family="monospace" letter-spacing="4">
+  <text x="90" y="90" font-size="18">VG / SIGNAL LAB</text><text x="90" y="122" font-size="11" opacity=".55">MEDIA / FREQUENCY / ATTENTION</text>
+  <text x="90" y="1090" font-size="13">FIG. 03 — SYNTHETIC LISTENING INTERFACE</text><text x="90" y="1120" font-size="10" opacity=".55">ORIGINAL TECHNICAL PLATE / 2026</text>
+  <text x="1450" y="90" font-size="12" text-anchor="end">VG—03 / 04</text><text x="1450" y="1120" font-size="10" text-anchor="end" opacity=".55">SIGNAL IS NOT THE SOURCE</text>
+</g>
+</svg>
