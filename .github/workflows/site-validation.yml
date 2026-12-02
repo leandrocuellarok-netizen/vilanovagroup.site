@@ -40,6 +40,8 @@ jobs:
         run: node scripts/validate-media-ownership-registry.mjs
       - name: Run media ownership registry regression tests
         run: node scripts/test-media-ownership-registry.mjs
+      - name: Test VILANOVA AI MEDIA source traceability panel
+        run: node scripts/test-media-source-trace.mjs
       - name: Run AI Fabric prompt quality regression tests
         run: node scripts/test-fabric-prompt.mjs
       - name: Run AI Fabric API contract regression tests
