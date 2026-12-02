@@ -371,6 +371,22 @@ assert.ok(editorialCss.includes("/* VENTURES — category labels for the field-n
   editorialCss.includes("@media (forced-colors: active)"),
   "VENTURES category labels must retain shared styling, first-card layout, mobile reflow and forced-colors support");
 
+const homepageVenturesMatch = html.match(/<section id="ventures"[^>]*>([^]*?)<section id="intelligence"/);
+assert.ok(homepageVenturesMatch, "The homepage must retain its dedicated VENTURES section");
+const homepageVentureCards = [...homepageVenturesMatch[1].matchAll(/<article class="result-card reveal">([^]*?)<[/]article>/g)]
+  .map(([, card]) => card);
+assert.equal(homepageVentureCards.length, 12, "The homepage must retain the twelve VENTURES initiative cards");
+homepageVentureCards.forEach((card, index) => {
+  const domain = card.match(/<div class="result-domain">([^<]+)<[/]div>/);
+  assert.ok(domain, "Homepage VENTURES card " + (index + 1) + " must show its editorial discipline label");
+  assert.equal(domain[1], ventureDomainLabels[index][0], "Homepage and dedicated VENTURES category order must match");
+});
+for (const [source, target] of ventureDomainLabels) {
+  assert.ok(homepageVenturesMatch[1].includes('<div class="result-domain">' + source + '</div>') &&
+    html.includes(JSON.stringify(source) + ":" + JSON.stringify(target)),
+    "Homepage VENTURES category label must be present and translated: " + source);
+}
+
 const networkTreatmentStart = editorialCss.indexOf("/* NETWORK — archival topology plate and editorial connection grid */");
 assert.ok(networkTreatmentStart >= 0, "NETWORK must use the shared archival topology treatment");
 const networkTreatment = editorialCss.slice(networkTreatmentStart);
