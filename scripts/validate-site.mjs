@@ -22,6 +22,13 @@ function assertEditorialTypography(page, label) {
 assertEditorialTypography(html, "The homepage");
 const promptIntroTypography = html.match(/\.fabric-position-intro p\{([^}]*)\}/);
 assert.ok(promptIntroTypography && promptIntroTypography[1].includes("font:clamp(15px,1.35vw,18px)/1.75 var(--sans)"), "The prompt-builder introduction must use the readable editorial text family");
+assert.ok(html.includes('<details class="fabric-result" id="fabric-result" data-state="empty">') &&
+  html.includes('<span id="fabric-status" aria-live="polite" aria-atomic="true" data-state="idle">'),
+  "AI FABRIC must expose an explicit, accessible initial result and status state");
+assert.ok(html.includes("fabricHasGenerated=true") && html.includes("fabricResult.open=true") &&
+  html.includes("fabricStatus.dataset.state=key") && html.includes("fabricResult.dataset.state=resultState"),
+  "AI FABRIC must open completed output and distinguish generated results from stale input");
+
 const structuralHtml = html.replace(/<script\b[\s\S]*?<\/script>/gi, "");
 const auditScript = readFileSync(resolve(root, "scripts/audit-influencer-freshness.mjs"), "utf8");
 const auditTests = readFileSync(resolve(root, "scripts/test-influencer-freshness.mjs"), "utf8");
@@ -287,6 +294,11 @@ for (const entry of networkMarkupPages) {
     ["01 / EXCHANGE", "02 / CONNECTION", "03 / EXPANSION"].every(label => entry.page.includes(label)),
     "NETWORK must retain its three thematic cards on " + entry.path);
 }
+assert.ok(editorialCss.includes('.fabric-shell .fabric-actions #fabric-status[data-state="generated"]') &&
+  editorialCss.includes('.fabric-shell .fabric-actions #fabric-status[data-state="changed"]') &&
+  editorialCss.includes('.fabric-shell .fabric-result[data-state="stale"]') &&
+  editorialCss.includes("@media (forced-colors: active)"),
+  "AI FABRIC must visually distinguish generated and stale output while preserving forced-colors accessibility");
 assert.ok(editorialCss.includes("VILANOVA AI SOLUTIONS — evidence and prompt workflow instrument panels") &&
   editorialCss.includes(".radar-shell::before") &&
   editorialCss.includes(".fabric-shell .fabric-sequence::before"),
