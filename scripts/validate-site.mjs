@@ -350,11 +350,11 @@ const ventureDomainLabels = [
   ["ENTREPRENEURSHIP", "EMPRENDEDURISMO"],
   ["BRAND IDENTITY", "IDENTIDAD DE MARCA"]
 ];
-const ventureCards = [...venturesRoutePage.matchAll(/<article class="result-card reveal">([\\s\\S]*?)<\\/article>/g)]
+const ventureCards = [...venturesRoutePage.matchAll(/<article class="result-card reveal">([^]*?)<[/]article>/g)]
   .map(([, card]) => card);
 assert.equal(ventureCards.length, 12, "VENTURES must retain its twelve documented initiative cards");
 ventureCards.forEach((card, index) => {
-  const domain = card.match(/<div class="result-domain">([^<]+)<\\/div>/);
+  const domain = card.match(/<div class="result-domain">([^<]+)<[/]div>/);
   assert.ok(domain, "VENTURES card " + (index + 1) + " must show an editorial discipline label");
   assert.equal(domain[1], ventureDomainLabels[index][0], "VENTURES category order must remain tied to the documented initiatives");
 });
