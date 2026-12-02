@@ -153,6 +153,35 @@ assert.ok(mapPage.includes(".research-pathway-grid{display:grid;grid-template-co
   mapPage.includes("@media(max-width:900px){.research-pathway-grid{grid-template-columns:1fr}") &&
   mapPage.includes("@media(forced-colors:active){.research-pathway-grid"),
   "The research pathway must preserve its desktop, mobile and forced-colors layouts");
+const evidenceStart = mapPage.indexOf('<section class="evidence-status" aria-labelledby="evidence-status-heading">');
+const evidenceEnd = mapPage.indexOf("</section>", evidenceStart);
+const evidenceSection = evidenceStart >= 0 && evidenceEnd > evidenceStart
+  ? mapPage.slice(evidenceStart, evidenceEnd + "</section>".length)
+  : "";
+assert.ok(evidenceSection.includes('<ol class="evidence-status-grid">') && evidenceSection.includes('aria-labelledby="evidence-status-heading"'),
+  "VILANOVA AI MAP must present evidence states as a labelled semantic section and ordered list");
+assert.equal((evidenceSection.match(/class="evidence-status-card"/g) || []).length, 3,
+  "The evidence model must contain exactly three states");
+const evidenceCopyKeys = ["evidence-label","evidence-heading","evidence-intro","evidence-identified-label","evidence-identified-title","evidence-identified-copy","evidence-research-label","evidence-research-title","evidence-research-copy","evidence-reviewed-label","evidence-reviewed-title","evidence-reviewed-copy","evidence-note"];
+for (const key of evidenceCopyKeys) {
+  assert.ok(evidenceSection.includes('data-copy="' + key + '"'), "The bilingual evidence model must expose the " + key + " translation key");
+}
+for (const phrase of [
+  "A proposed labeling standard for future opportunity records.",
+  "Un estándar de etiquetado propuesto para futuros registros de oportunidades.",
+  "Identification does not confirm title, ownership or feasibility.",
+  "La identificación no confirma titularidad, dominio ni factibilidad.",
+  "Use this state only when a qualified independent professional has documented the review scope",
+  "Este estado solo corresponde cuando un profesional independiente y calificado documentó el alcance",
+  "NO LIVE PROPERTY RECORDS OR PROFESSIONAL REVIEW DATA ARE CURRENTLY CONNECTED",
+  "NO TIENE CONECTADOS REGISTROS INMOBILIARIOS EN VIVO NI DATOS DE REVISIONES PROFESIONALES"
+]) {
+  assert.ok(mapPage.includes(phrase), "The evidence model must retain accurate bilingual scope language: " + phrase);
+}
+assert.ok(mapPage.includes(".evidence-status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))") &&
+  mapPage.includes("@media(max-width:900px){.evidence-status-grid{grid-template-columns:1fr}") &&
+  mapPage.includes("@media(forced-colors:active){.evidence-status-grid"),
+  "The evidence model must preserve its desktop, mobile and forced-colors layouts");
 const sectionRoutes = [
   { path: "ecosistema/index.html", url: "https://vilanovagroup.site/ecosistema/", href: "/ecosistema/", label: "THE ECOSYSTEM", heroTitle: "THE ECOSYSTEM", heroTitleEs: "EL ECOSISTEMA", heroEyebrow: "SYSTEM ARCHITECTURE / EST. BY LEANDRO A. CUELLAR", heroEyebrowEs: "ARQUITECTURA DEL SISTEMA / FUNDADO POR LEANDRO A. CUELLAR", heroIntro: "We connect ideas, ventures, intelligence and people to shape what comes next. A system in constant evolution.", heroIntroEs: "Conectamos ideas, iniciativas, inteligencia y personas para dar forma a lo que viene. Un sistema en constante evolución.", heroVisual: "specimen-plate.svg" },
   { path: "ventures/index.html", url: "https://vilanovagroup.site/ventures/", href: "/ventures/", label: "VENTURES", heroTitle: "VENTURES", heroTitleEs: "INICIATIVAS", heroEyebrow: "SELECTED INITIATIVES / CULTURE · MEDIA · EDUCATION", heroEyebrowEs: "INICIATIVAS SELECCIONADAS / CULTURA · MEDIOS · EDUCACIÓN", heroIntro: "A portfolio of initiatives and institutional projects across culture, media, civic work, education and brand identity.", heroIntroEs: "Un portafolio de iniciativas y proyectos institucionales en cultura, medios, acción ciudadana, educación e identidad de marca.", heroVisual: "ventures-assembly.svg" },
