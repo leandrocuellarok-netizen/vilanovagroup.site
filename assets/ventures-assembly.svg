@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" role="img" aria-labelledby="title desc">
+<title id="title">Ventures — Industrial assembly study</title>
+<desc id="desc">An original monochrome technical plate showing modular architectural frames, stacked project structures and a precision robotic assembly arm.</desc>
+<defs>
+  <radialGradient id="field"><stop stop-color="#343431"/><stop offset=".62" stop-color="#171715"/><stop offset="1" stop-color="#080808"/></radialGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e1ded4" stop-opacity=".72"/><stop offset=".48" stop-color="#77766f" stop-opacity=".34"/><stop offset="1" stop-color="#d2a0a4" stop-opacity=".12"/></linearGradient>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#d9d6cc" stroke-opacity=".12" stroke-width="1"/></pattern>
+  <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1600" height="1200" fill="url(#field)"/>
+<rect width="1600" height="1200" fill="url(#grid)" opacity=".8"/>
+<ellipse cx="900" cy="620" rx="490" ry="370" fill="#d9d6cc" opacity=".045" filter="url(#soft)"/>
+<g fill="none" stroke="#d9d6cc" opacity=".24">
+  <circle cx="900" cy="590" r="430"/><circle cx="900" cy="590" r="470" stroke-dasharray="2 14"/>
+  <path d="M900 70V1110M360 590H1450M420 970L1380 220" stroke-dasharray="4 12"/>
+  <path d="M900 110l-12 24h24zM900 1070l-12-24h24z"/>
+</g>
+<g transform="translate(920 610)" fill="none" stroke="url(#metal)" stroke-width="5" stroke-linejoin="round">
+  <path d="M-320-220L-40-380L270-205L-15-42Z" fill="#bcb9af" fill-opacity=".07"/>
+  <path d="M-320-220V170L-15 352V-42M-15-42L270-205V180L-15 352M-320 170L-15-2L270-205"/>
+  <path d="M-320-90L-15 92L270-70M-320 38L-15 220L270 58" opacity=".7"/>
+  <path d="M-230-272L48-432L355-255L72-92Z" opacity=".35"/>
+  <path d="M-230-272V118M48-432V-42M355-255V132" opacity=".55"/>
+  <path d="M-170-185L-170 82M-80-238L-80 135M10-291L10 188M100-344L100 242" stroke-width="2" opacity=".55"/>
+  <path d="M-320-220L-230-272M-15-42L72-92M270-205L355-255" stroke="#d2a0a4" stroke-width="7" opacity=".5"/>
+</g>
+<g transform="translate(1260 420)" fill="none" stroke="#d9d6cc" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".62">
+  <path d="M0 0L-112 86L-170 210L-260 260"/>
+  <path d="M-112 86L-40 175L-74 305"/>
+  <circle cx="0" cy="0" r="48" fill="#171715"/><circle cx="-112" cy="86" r="32" fill="#171715"/>
+  <circle cx="-170" cy="210" r="24" fill="#171715"/><circle cx="-260" cy="260" r="18" fill="#171715"/>
+  <path d="M-260 260l-54 18m54-18l-25-42m25 42l30 32" stroke-width="5"/>
+</g>
+<g fill="none" stroke="#d2a0a4" stroke-width="2" opacity=".72">
+  <path d="M140 170h100M190 120v100M1360 170h100M1410 120v100M140 1010h100M190 960v100M1360 1010h100M1410 960v100"/>
+  <path d="M520 850h190M615 755v190" stroke-dasharray="4 8"/>
+</g>
+<g fill="#d9d6cc" font-family="monospace" letter-spacing="4">
+  <text x="90" y="90" font-size="18">VG / VENTURES</text><text x="90" y="122" font-size="11" opacity=".55">MODULAR INITIATIVE STUDY</text>
+  <text x="90" y="1090" font-size="13">FIG. 02 — ASSEMBLY / STRUCTURE / SCALE</text><text x="90" y="1120" font-size="10" opacity=".55">ORIGINAL TECHNICAL PLATE / 2026</text>
+  <text x="1450" y="90" font-size="12" text-anchor="end">VG—02 / 04</text><text x="1450" y="1120" font-size="10" text-anchor="end" opacity=".55">FORM FOLLOWS PURPOSE</text>
+</g>
+</svg>
