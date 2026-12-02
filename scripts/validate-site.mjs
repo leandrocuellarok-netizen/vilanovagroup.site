@@ -187,6 +187,20 @@ for (const entry of mediaMarkupPages) {
     "The media signal caption must not be duplicated on " + entry.path);
 }
 const editorialCss = readFileSync(resolve(root, "assets/editorial-instrument.css"), "utf8");
+assert.ok(html.includes('<h2 id="solutions-heading">Signals.<br>Structure. Experiments.</h2>'),
+  "VILANOVA AI SOLUTIONS must describe its modules without promising unlimited execution");
+assert.ok(html.includes('<p class="solutions-deck reveal">Three experimental modules for structuring prompts, defining public-evidence standards and testing front-end code. Each module states its current scope; live feeds and external AI models are not implied when they are not connected.</p>'),
+  "The AI Solutions introduction must state the three module types and disclose disconnected live feeds and external models");
+assert.ok(html.includes('"Signals.":"Señales."') &&
+  html.includes('"Structure. Experiments.":"Estructura. Experimentos."') &&
+  html.includes('"Three experimental modules for structuring prompts, defining public-evidence standards and testing front-end code. Each module states its current scope; live feeds and external AI models are not implied when they are not connected.":"Tres módulos experimentales para estructurar prompts, definir criterios de evidencia pública y probar código front-end. Cada módulo informa su alcance actual; no se presume que haya flujos de datos en vivo ni modelos de IA externos conectados."'),
+  "The AI Solutions heading and scope statement must remain bilingual");
+assert.ok(!html.includes("Infinite execution.") && !html.includes("One sentence."),
+  "The AI Solutions section must not reintroduce its previous overpromising headline");
+assert.ok(editorialCss.includes("border-left: 2px solid rgba(141,43,58,.78);") &&
+  editorialCss.includes("padding: 8px 0 8px 16px;") &&
+  editorialCss.includes("font-size: clamp(15px, 4vw, 17px);"),
+  "The AI Solutions introduction must retain its responsive editorial accent and mobile typography");
 
 const opportunityPages = [
   { path: "index.html", page: html },
