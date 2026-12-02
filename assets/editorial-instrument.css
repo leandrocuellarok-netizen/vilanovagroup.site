@@ -1207,15 +1207,45 @@ nav a[aria-current="page"]:after {
     right: 8px;
     font-size: 52px;
   }
+  .radar-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .radar-live {
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.6;
+  }
+  .radar-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .radar-metrics div {
     min-height: 118px;
     padding: 16px 12px;
+    border-right: 1px solid rgba(141,43,58,.32);
+    border-bottom: 1px solid rgba(141,43,58,.32);
+  }
+  .radar-metrics div:nth-child(2n) {
+    border-right: 0;
+  }
+  .radar-metrics div:last-child {
+    grid-column: 1 / -1;
+    border-right: 0;
+    border-bottom: 0;
   }
   .radar-metrics small {
     font-size: 8px;
   }
   .radar-empty {
+    flex-direction: column;
+    align-items: flex-start;
     gap: 18px;
+  }
+  .radar-orbit {
+    width: 88px;
+    height: 88px;
+    flex-basis: 88px;
   }
   .fabric-shell .fabric-sequence::before {
     left: 31px;
