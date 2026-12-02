@@ -448,6 +448,13 @@ for (const [source, target] of ventureDomainLabels) {
   assert.ok(venturesRoutePage.includes(JSON.stringify(source) + ":" + JSON.stringify(target)),
     "VENTURES category label must have a Spanish translation: " + source);
 }
+assert.ok(editorialCss.includes("/* VENTURES — readable editorial card titles. */") &&
+  editorialCss.includes(".results-grid .result-card h3") &&
+  editorialCss.includes("font-family: var(--sans, \"Space Grotesk\", sans-serif)") &&
+  editorialCss.includes("text-wrap: balance") &&
+  editorialCss.includes("@media (forced-colors: active)"),
+  "VENTURES initiative titles must use readable editorial typography with balanced wrapping and forced-colors support");
+
 assert.ok(editorialCss.includes("/* VENTURES — category labels for the field-note index. */") &&
   editorialCss.includes(".results-grid .result-domain") &&
   editorialCss.includes("grid-template-areas:") &&
