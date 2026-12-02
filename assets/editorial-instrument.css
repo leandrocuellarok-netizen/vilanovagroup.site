@@ -2219,3 +2219,51 @@ html body .network-grid p {
     background: CanvasText;
   }
 }
+
+
+/* VENTURES — category labels for the field-note index. */
+.results-grid .result-domain {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 13px;
+  padding: 5px 9px 4px;
+  border: 1px solid rgba(183, 123, 133, .42);
+  border-left: 2px solid var(--signal, #8d2b3a);
+  background: rgba(84, 5, 17, .16);
+  color: #d2a0a4;
+  font: 10px/1.45 var(--mono, "DM Mono", monospace);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.results-grid > .result-card:first-child .result-domain {
+  grid-area: domain;
+  margin: 0 0 15px;
+  justify-self: start;
+}
+.results-grid > .result-card:first-child {
+  grid-template-areas:
+    "meta title"
+    "meta domain"
+    "meta copy"
+    "meta action";
+}
+@media (max-width: 760px) {
+  .results-grid .result-domain {
+    margin-bottom: 11px;
+    font-size: 9px;
+    letter-spacing: .08em;
+  }
+  .results-grid > .result-card:first-child {
+    grid-template-areas: "meta" "title" "domain" "copy" "action";
+  }
+}
+@media (forced-colors: active) {
+  .results-grid .result-domain {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+}
