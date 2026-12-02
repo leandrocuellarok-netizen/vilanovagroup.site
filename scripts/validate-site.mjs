@@ -165,7 +165,7 @@ for (const route of sectionRoutes) {
   const heroPlatePath = resolve(root, "assets", route.heroVisual);
   assert.ok(existsSync(heroPlatePath), "The assigned hero plate must exist: " + route.heroVisual);
   const heroPlate = readFileSync(heroPlatePath, "utf8");
-  assert.match(heroPlate, /<svg\\b[\\s\\S]*<title\\b[\\s\\S]*<desc\\b/i,
+  assert.match(heroPlate, /<svg\b[\s\S]*<title\b[\s\S]*<desc\b/i,
     "Each original hero plate must be a self-contained, described SVG: " + route.heroVisual);
   assert.ok(page.includes('<a class="route-home" href="/">← HOME / THE ECOSYSTEM</a>'), "Each section must use the bilingual home breadcrumb: " + route.path);
   assert.ok(pageNav.includes('href="/#ai-solutions"'), "VILANOVA AI SOLUTIONS must link to its homepage anchor: " + route.path);
