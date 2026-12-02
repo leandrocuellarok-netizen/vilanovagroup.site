@@ -2916,3 +2916,37 @@ html body .network-grid p {
     border-color: CanvasText;
   }
 }
+
+
+/* THE ECOSYSTEM — give opportunity origination a clear institutional focal point. */
+#ecosystem .ecosystem-person-coordination {
+  border-color: rgba(210,160,164,.82);
+  background:
+    radial-gradient(ellipse at 92% 8%, rgba(141,43,58,.24), transparent 54%),
+    linear-gradient(145deg, rgba(54,23,30,.72), rgba(10,8,8,.96) 72%),
+    repeating-linear-gradient(90deg, transparent 0 25px, rgba(210,160,164,.035) 26px, transparent 27px);
+  box-shadow: inset 3px 0 0 rgba(210,160,164,.78), 0 18px 42px rgba(0,0,0,.2);
+}
+#ecosystem .ecosystem-person-coordination::before {
+  width: 3px;
+  background: linear-gradient(180deg, #e8c4c7, rgba(141,43,58,.28) 72%, transparent);
+}
+#ecosystem .ecosystem-person-coordination .micro {
+  color: #e8c4c7;
+}
+#ecosystem .ecosystem-person-coordination h3 {
+  color: #fff6ee;
+}
+#ecosystem .ecosystem-person-coordination p {
+  color: #d4c8c2;
+}
+@media (forced-colors: active) {
+  #ecosystem .ecosystem-person-coordination {
+    border-color: CanvasText;
+    background: Canvas;
+    box-shadow: inset 3px 0 0 CanvasText;
+  }
+  #ecosystem .ecosystem-person-coordination::before {
+    background: CanvasText;
+  }
+}
