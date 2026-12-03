@@ -178,6 +178,38 @@ body{cursor:url('/assets/yellow-pointer.svg') 3 2,auto!important}
 a,button,summary,[role="button"]{cursor:url('/assets/yellow-pointer.svg') 3 2,pointer!important}
 #cursor{display:none!important}
 </style>
+
+<style id="network-reduced-motion-complete">
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  #grain, #cursor { display: none !important; }
+  .js-ready .reveal,
+  .js-ready .reveal.visible,
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .hero:before, .hero:after,
+  .ticker span, .media-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+  .network-grid article:hover,
+  .row:hover,
+  .eco-image:hover img,
+  .archive-plate:hover img,
+  .intel-visual:hover img,
+  .network-plate:hover img {
+    transform: none !important;
+  }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">SKIP TO CONTENT</a>
