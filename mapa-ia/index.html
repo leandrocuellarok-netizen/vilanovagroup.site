@@ -60,7 +60,7 @@ header{min-height:76px;padding:18px 4vw;display:flex;align-items:center;justify-
 .brand{font:500 13px var(--mono);letter-spacing:.2em}
 .brand b{color:var(--acid);font-weight:500}
 .language-switch{display:flex;align-items:center;gap:10px;font:10px var(--mono);letter-spacing:.12em}
-.language-switch button{border:0;background:transparent;color:#888;padding:8px 4px;font:inherit;cursor:pointer}
+.language-switch button{min-width:44px;min-height:44px;padding:10px 8px;border:0;background:transparent;color:#888;font:inherit;cursor:pointer}
 .language-switch button[aria-pressed="true"]{color:var(--acid)}
 .language-switch .divider{color:#555}
 main{max-width:1180px;margin:0 auto;padding:clamp(76px,11vw,150px) 4vw 100px}
@@ -124,7 +124,7 @@ a,button,summary,[role="button"]{cursor:url('/assets/yellow-pointer.svg') 3 2,po
 <header>
 <a class="brand" href="/" aria-label="Vilanova Group — home">VILANOVA <b>/</b> GROUP</a>
 <div class="language-switch" role="group" aria-label="Language / Idioma">
-<button type="button" data-language="es" aria-pressed="true">ES</button><span class="divider">/</span><button type="button" data-language="en" aria-pressed="false">EN</button>
+<button type="button" data-language="es" aria-label="Español" aria-pressed="true">ES</button><span class="divider" aria-hidden="true">/</span><button type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
 </div>
 </header>
 <main id="main-content">
