@@ -274,6 +274,22 @@ a,button,summary,[role="button"]{cursor:url('/assets/yellow-pointer.svg') 3 2,po
 <style id="hero-opportunity-hierarchy">
 .hero-bottom{gap:32px}.hero-bottom-copy{max-width:460px}.hero-bottom-copy p{margin:0 0 18px;max-width:420px}.hero-opportunity-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(141,43,58,.78);color:#d2a0a4;font:10px var(--mono);letter-spacing:.12em;transition:background .22s,color .22s,border-color .22s}.hero-opportunity-link:hover{background:#6f1c2b;color:#faf1e4;border-color:#b77b85}.hero-opportunity-link:focus-visible{outline:2px solid #d2a0a4;outline-offset:5px}.hero-bottom .scroll{display:inline-flex;align-items:center;min-height:44px;padding:8px 0}@media(max-width:760px){.hero-bottom-copy{width:100%;max-width:520px}.hero-opportunity-link{width:100%;justify-content:center}.hero-bottom .scroll{margin-top:2px}}
 </style>
+<style id="reduced-motion-final-override">
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .js-ready .reveal,
+  .js-ready .reveal.visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  #cursor { display: none !important; }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">SKIP TO CONTENT</a>
