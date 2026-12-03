@@ -47,7 +47,7 @@ assert.ok(page.includes("document.querySelector('.media-source-trace')?.setAttri
 
 for (const required of [
   ".media-source-trace", ".media-source-grid", ".media-source-card",
-  ".media-source-links a:focus-visible", "@media (max-width: 1080px)",
+  ".media-source-links a:focus-visible", ".media-source-trace-head h3", ".media-source-card h4", "@media (max-width: 760px)",
   "@media (max-width: 760px)", "@media (forced-colors: active)"
 ]) assert.ok(css.includes(required), "Source trace styling must include " + required);
 assert.ok(trace.includes('target="_blank" rel="noopener noreferrer"'),
