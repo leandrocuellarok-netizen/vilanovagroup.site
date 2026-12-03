@@ -3058,3 +3058,70 @@ html body .network-grid p {
     color: CanvasText;
   }
 }
+
+
+/* VILANOVA AI MEDIA — make the evidence desk read like an editorial research instrument. */
+.media-source-trace-head h3 {
+  font-family: var(--sans, "Space Grotesk", sans-serif);
+  font-size: clamp(30px, 3.8vw, 48px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+.media-source-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.media-source-card {
+  position: relative;
+  min-height: 320px;
+  padding: clamp(20px, 2.1vw, 28px);
+  background:
+    linear-gradient(145deg, rgba(141,43,58,.105), transparent 58%),
+    #151211;
+  border-left: 2px solid rgba(141,43,58,.58);
+  transition: background-color .22s ease, border-color .22s ease;
+}
+.media-source-card h4 {
+  max-width: 22ch;
+  font-family: var(--sans, "Space Grotesk", sans-serif);
+  font-size: clamp(20px, 1.8vw, 25px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+.media-source-links {
+  gap: 0;
+}
+.media-source-links li + li {
+  border-top: 1px solid rgba(183,123,133,.14);
+}
+.media-source-links a {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 6px 0;
+  line-height: 1.5;
+}
+.media-source-links a:hover {
+  color: #fff6ee;
+}
+@media (max-width: 760px) {
+  .media-source-card {
+    min-height: 0;
+    padding: 20px 17px;
+  }
+  .media-source-trace-head h3 {
+    font-size: clamp(30px, 8vw, 42px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .media-source-card {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .media-source-card {
+    border-left: 2px solid CanvasText;
+    background: Canvas;
+  }
+}
