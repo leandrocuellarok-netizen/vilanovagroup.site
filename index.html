@@ -293,6 +293,24 @@ a,button,summary,[role="button"]{cursor:url('/assets/yellow-pointer.svg') 3 2,po
   #cursor { display: none !important; }
 }
 </style>
+<style id="homepage-editorial-title">
+/* Editorial title treatment: replace arcade display lettering on the homepage cover. */
+#main-content .hero .home-title{
+  font-family:'Space Grotesk',sans-serif!important;
+  font-size:clamp(68px,12.4vw,190px)!important;
+  font-weight:500!important;
+  line-height:.82!important;
+  letter-spacing:-.095em!important;
+  text-shadow:none!important;
+  text-transform:uppercase;
+}
+#main-content .hero .home-title span{-webkit-text-stroke:1px #d9d6cc}
+#main-content .hero .home-title .hero-word-solid{color:var(--paper);-webkit-text-stroke:0}
+@media(max-width:760px){
+  #main-content .hero .home-title{font-size:clamp(64px,16.5vw,126px)!important;letter-spacing:-.085em!important}
+}
+@media(prefers-reduced-motion:reduce){#main-content .hero .home-title{text-shadow:none!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">SKIP TO CONTENT</a>
