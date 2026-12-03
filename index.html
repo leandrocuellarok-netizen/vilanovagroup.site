@@ -311,6 +311,25 @@ a,button,summary,[role="button"]{cursor:url('/assets/yellow-pointer.svg') 3 2,po
 }
 @media(prefers-reduced-motion:reduce){#main-content .hero .home-title{text-shadow:none!important}}
 </style>
+
+<style id="fabric-keyboard-accessibility">
+/* VILANOVA AI FABRIC — explicit keyboard focus treatment */
+.fabric-shell textarea:focus-visible,
+.fabric-shell select:focus-visible,
+.fabric-actions button:focus-visible,
+.fabric-result summary:focus-visible{
+  outline:2px solid var(--signal);
+  outline-offset:4px;
+  border-color:var(--signal);
+}
+.fabric-actions button:focus-visible{background:#160b0e;color:var(--paper)}
+@media(forced-colors:active){
+  .fabric-shell textarea:focus-visible,
+  .fabric-shell select:focus-visible,
+  .fabric-actions button:focus-visible,
+  .fabric-result summary:focus-visible{outline:2px solid Highlight;outline-offset:4px}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">SKIP TO CONTENT</a>
