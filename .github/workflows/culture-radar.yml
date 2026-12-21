@@ -1,0 +1,31 @@
+name: RADAR AI FOR CULTURE BUSINESS
+on:
+  schedule:
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: culture-radar-48h
+  cancel-in-progress: false
+jobs:
+  discover:
+    name: Discover catalog records and AI philosophy papers
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run 48-hour cadence gate and cultural discovery
+        run: node scripts/run-culture-radar.mjs
+      - name: Upload culture discovery report when scheduled
+        uses: actions/upload-artifact@v4
+        with:
+          name: culture-radar-${{ github.run_number }}
+          path: artifacts/culture-radar/
+          if-no-files-found: ignore
+          retention-days: 30
