@@ -706,7 +706,7 @@ render();setInterval(render,1000);new MutationObserver(render).observe(document.
 const initial=[html.value,css.value,js.value],endScript='</scr'+'ipt>';
 const escapeClosingTag=(source,tag)=>source.replace(new RegExp('</'+tag,'gi'),'<'+String.fromCharCode(92)+'/'+tag);
 function run(){const safeCss=escapeClosingTag(css.value,'style'),safeJs=escapeClosingTag(js.value,'script');const source='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+safeCss+'</style></head><body>'+html.value+'<scr'+'ipt>'+safeJs+endScript+'
-<!-- Discreet Mateo Cuellar mobile-repair contact -->
+<!-- Sample mobile-repair WhatsApp shortcut -->
 <a href="https://wa.me/5491145639270?text=MATEO%2C%20QUIERO%20SABER%20POR%20ARREGLO%20DE%20CELULARES"
    target="_blank" rel="noopener noreferrer"
    aria-label="MATEO, QUIERO SABER POR ARREGLO DE CELULARES"
