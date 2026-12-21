@@ -21,9 +21,9 @@ for (const [path, expectedHrefs] of Object.entries(pages)) {
   const html = readFileSync(path, "utf8");
   assert.ok(html.includes('href="/assets/editorial-instrument.css"'),
     path + " must load the shared editorial stylesheet");
-  const nav = html.match(/<nav\\b[^>]*aria-label="Primary navigation"[^>]*>([\\s\\S]*?)<\\/nav>/i);
+  const nav = html.match(/<nav\b[^>]*aria-label="Primary navigation"[^>]*>([\s\S]*?)<\/nav>/i);
   assert.ok(nav, path + " must expose the approved primary navigation");
-  const links = [...nav[1].matchAll(/<a\\b[^>]*href="([^"]+)"[^>]*>([\\s\\S]*?)<\\/a>/gi)]
+  const links = [...nav[1].matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)]
     .map(([, href, label]) => ({
       href,
       label: label.replace(/<[^>]*>/g, "").trim()
