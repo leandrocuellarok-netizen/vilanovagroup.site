@@ -933,9 +933,9 @@ const solutionCards = [...solutionsIndex[1].matchAll(/<a class="solutions-index-
 assert.deepEqual(solutionCards, [
   { href: "#ai-influence-radar", title: "INFLUENCE RADAR AI" },
   { href: "#ai-fabric", title: "VILANOVA AI FABRIC" },
-  { href: "#ai-code-lab", title: "CODE LAB" }
-], "The module index must link to the three existing workspaces in the approved order");
-assert.ok(html.includes('id="ai-influence-radar"') && html.includes('id="ai-fabric"') && html.includes('id="ai-code-lab"'),
+  { href: "#vilanova-province-lab", title: "VILANOVA PROVINCE LAB" }
+], "The module index must link to the three current AI Solutions modules in the approved order");
+assert.ok(html.includes('id="ai-influence-radar"') && html.includes('id="ai-fabric"') && html.includes('id="vilanova-province-lab"'),
   "Every AI Solutions index destination must have a stable unique anchor");
 const aiSolutionsStart = html.indexOf('<section id="ai-solutions"');
 const solutionsIndexPosition = html.indexOf('<nav class="solutions-index reveal"');
