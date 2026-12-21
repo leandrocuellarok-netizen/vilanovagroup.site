@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 
 const css = readFileSync("assets/editorial-instrument.css", "utf8");
 const pages = {
-  "index.html": ["/ecosistema/", "/ventures/", "/vilanova-ai-media/", "#ai-solutions", "/network/"],
+  "index.html": ["/ecosistema/", "/ventures/", "/vilanova-ai-media/", "#ai-solutions", "/network/", "/id/", "/formacion/"],
   "ecosistema/index.html": ["/ecosistema/", "/ventures/", "/vilanova-ai-media/", "/#ai-solutions", "/network/"],
   "ventures/index.html": ["/ecosistema/", "/ventures/", "/vilanova-ai-media/", "/#ai-solutions", "/network/"],
   "vilanova-ai-media/index.html": ["/ecosistema/", "/ventures/", "/vilanova-ai-media/", "/#ai-solutions", "/network/"],
@@ -28,8 +28,9 @@ for (const [path, expectedHrefs] of Object.entries(pages)) {
       href,
       label: label.replace(/<[^>]*>/g, "").trim()
     }));
-  assert.deepEqual(links.map(link => link.label), labels,
-    path + " must preserve the five approved navigation labels and order");
+  const expectedLabels = path === "index.html" ? [...labels, "VILANOVA ID®", "FORMACIÓN 2027"] : labels;
+  assert.deepEqual(links.map(link => link.label), expectedLabels,
+    path + " must preserve the approved navigation labels and order");
   assert.deepEqual(links.map(link => link.href), expectedHrefs,
     path + " must preserve the approved destinations");
   assert.ok(!/href="#contact"|id="contact"/i.test(html),
@@ -71,4 +72,4 @@ assert.ok(narrowRules.includes("font-size: 8px") &&
   narrowRules.includes("letter-spacing: .04em"),
   "Very narrow phones must receive a compact but readable navigation scale");
 
-console.log("GLOBAL NAVIGATION TESTS PASSED — five approved destinations across all primary pages, shared stylesheet, tablet hierarchy, two-column mobile layout, 42px touch targets and narrow-phone adjustments.");
+console.log("GLOBAL NAVIGATION TESTS PASSED — five shared destinations plus homepage registration and training links, shared stylesheet, tablet hierarchy, two-column mobile layout, 42px touch targets and narrow-phone adjustments.");
