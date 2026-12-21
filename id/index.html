@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b0b">
+<meta name="description" content="VILANOVA ID: crea tu identidad digital y conecta con el ecosistema Vilanova Group.">
+<title>VILANOVA ID® — Tu identidad en el ecosistema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#090b0b;--panel:#111716;--line:#29312e;--paper:#f5f1e8;--muted:#9ba59e;--green:#9ee6b0;--green-bg:#123321;--red:#d88b91;--mono:'DM Mono',monospace;--sans:'Space Grotesk',sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#15332355,transparent 32%),var(--bg);color:var(--paper);font-family:var(--sans);min-height:100vh}
+a{color:inherit;text-decoration:none}.top{height:74px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff19;background:#090b0bdd;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.brand{font:500 13px var(--mono);letter-spacing:.18em}.brand b{color:var(--green);font-weight:500}.top small,.eyebrow,.micro{font:10px var(--mono);letter-spacing:.14em;color:var(--muted)}
+.wrap{width:min(1120px,92vw);margin:0 auto;padding:54px 0 80px}.intro{max-width:780px;margin-bottom:34px}.eyebrow{color:var(--green)}h1{font-size:clamp(48px,8vw,94px);line-height:.88;letter-spacing:-.085em;font-weight:500;margin:22px 0}.intro p{max-width:650px;color:#b8c0ba;line-height:1.7;font-size:15px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,.78fr);gap:22px;align-items:start}
+.card{border:1px solid var(--line);background:linear-gradient(145deg,#151c19,#0c100f);padding:clamp(20px,3vw,32px);border-radius:3px}
+.tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin:-2px 0 24px;padding-bottom:14px}
+.tab{border:1px solid transparent;background:transparent;color:var(--muted);padding:10px 13px;font:10px var(--mono);letter-spacing:.12em;cursor:pointer}
+.tab[aria-selected=true]{border-color:#386b49;background:#10271a;color:var(--green)}
+label{display:block;margin:15px 0 7px;color:#c6cec8;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+input,select,textarea{width:100%;border:1px solid #36413b;background:#090e0c;color:var(--paper);padding:13px 14px;border-radius:2px;font:14px var(--sans);outline:none}
+input:focus,select:focus,textarea:focus{border-color:#80c894;box-shadow:0 0 0 2px #80c89422}
+textarea{min-height:105px;resize:vertical;line-height:1.5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checkline{display:flex;align-items:flex-start;gap:10px;margin:17px 0;color:var(--muted);font-size:12px;line-height:1.5}
+.checkline input{width:auto;margin-top:3px;accent-color:#6bb982}
+.primary,.secondary,.danger{width:100%;min-height:48px;border:1px solid #4c9563;background:#153b25;color:#c8f5d3;padding:13px 16px;font:11px var(--mono);letter-spacing:.12em;cursor:pointer;margin-top:14px}
+.primary:hover{background:#1c5131}.secondary{background:transparent;border-color:#4b5b51;color:#d2dbd4}.danger{background:#351519;border-color:#7b363e;color:#f0b9bd}
+.notice{display:none;padding:13px 14px;margin:14px 0;border:1px solid #386b49;background:#10271a;color:#c8f5d3;font:12px/1.6 var(--mono);white-space:pre-wrap}
+.notice.error{border-color:#85404a;background:#291216;color:#f2c0c4}.notice.show{display:block}
+.hidden{display:none!important}
+.profile-head{display:flex;gap:15px;align-items:center;margin-bottom:24px}.avatar{width:58px;height:58px;border:1px solid #477453;border-radius:50%;display:grid;place-items:center;color:var(--green);font-size:24px;background:#12291b}
+.profile-head h2{font-size:24px;margin:0 0 5px;letter-spacing:-.04em}.profile-head p{margin:0;color:var(--muted);font:10px var(--mono)}
+.profile-state{display:inline-block;border:1px solid #386b49;color:var(--green);padding:5px 8px;font:9px var(--mono);letter-spacing:.1em}
+.directory{margin-top:22px}.directory h2{font-size:22px;letter-spacing:-.04em;margin:0 0 6px}.directory>p{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 18px}
+.member{border-top:1px solid var(--line);padding:15px 0}.member strong{display:block;font-size:14px}.member small{display:block;color:var(--muted);font:10px/1.6 var(--mono);margin-top:4px}.member p{font-size:12px;color:#b7c0b9;margin:7px 0 0}
+.foot{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;color:#77817a;font:9px/1.7 var(--mono);letter-spacing:.06em}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.wrap{padding-top:38px}.top small{display:none}}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}.top{height:62px}.intro p{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">VILANOVA <b>GROUP®</b></a><small>IDENTITY LAYER / ECOSYSTEM ACCESS</small><a class="micro" href="/">VOLVER AL SITIO ↗</a></header>
+<main class="wrap">
+<section class="intro"><p class="eyebrow">VILANOVA GROUP® / MEMBER IDENTITY</p><h1>VILANOVA<br><span style="color:var(--green)">ID.</span></h1><p>Una identidad digital para participar del ecosistema Vilanova. Creá tu cuenta, completá tu perfil y elegí qué información querés compartir con la comunidad.</p></section>
+<div class="layout">
+<section class="card" aria-label="Acceso a Vilanova ID">
+<div id="auth-panel">
+<div class="tabs" role="tablist"><button class="tab" id="tab-register" role="tab" aria-selected="true" type="button">CREAR CUENTA</button><button class="tab" id="tab-login" role="tab" aria-selected="false" type="button">INICIAR SESIÓN</button></div>
+<form id="register-form">
+<label for="reg-name">Nombre y apellido</label><input id="reg-name" name="name" autocomplete="name" maxlength="100" required placeholder="Cómo querés aparecer">
+<label for="reg-email">Correo electrónico</label><input id="reg-email" type="email" name="email" autocomplete="email" required placeholder="nombre@correo.com">
+<label for="reg-password">Contraseña</label><input id="reg-password" type="password" name="password" autocomplete="new-password" minlength="8" required placeholder="Mínimo 8 caracteres">
+<label for="reg-type">Tipo de miembro</label><select id="reg-type"><option value="person">Persona</option><option value="professional">Profesional</option><option value="company">Empresa</option><option value="institution">Institución</option><option value="student">Estudiante</option><option value="other">Otro</option></select>
+<label class="checkline"><input id="reg-terms" type="checkbox" required><span>Acepto los términos de uso y la política de privacidad de Vilanova Group.</span></label>
+<button class="primary" type="submit">CREAR MI VILANOVA ID →</button>
+</form>
+<form id="login-form" class="hidden">
+<label for="login-email">Correo electrónico</label><input id="login-email" type="email" autocomplete="email" required>
+<label for="login-password">Contraseña</label><input id="login-password" type="password" autocomplete="current-password" required>
+<button class="primary" type="submit">INGRESAR →</button>
+<button class="secondary" id="reset-password" type="button">RECUPERAR CONTRASEÑA</button>
+</form>
+<div id="auth-notice" class="notice" role="status" aria-live="polite"></div>
+</div>
+<div id="account-panel" class="hidden">
+<div class="profile-head"><div class="avatar" id="avatar-initials">V</div><div><h2 id="account-title">Mi perfil</h2><p id="account-email"></p><span class="profile-state">VILANOVA ID / MEMBER</span></div></div>
+<form id="profile-form">
+<label for="p-name">Nombre visible</label><input id="p-name" maxlength="100" required>
+<div class="grid2"><div><label for="p-slug">Identificador público</label><input id="p-slug" maxlength="40" placeholder="tu-nombre"></div><div><label for="p-type">Tipo de miembro</label><select id="p-type"><option value="person">Persona</option><option value="professional">Profesional</option><option value="company">Empresa</option><option value="institution">Institución</option><option value="student">Estudiante</option><option value="other">Otro</option></select></div></div>
+<label for="p-headline">Titular profesional</label><input id="p-headline" maxlength="160" placeholder="Ej. Consultor en innovación">
+<label for="p-bio">Biografía</label><textarea id="p-bio" maxlength="1200" placeholder="Contá brevemente quién sos y qué hacés."></textarea>
+<label for="p-org">Empresa u organización</label><input id="p-org" maxlength="140">
+<div class="grid2"><div><label for="p-city">Ciudad</label><input id="p-city" maxlength="100"></div><div><label for="p-country">País</label><input id="p-country" maxlength="100"></div></div>
+<label for="p-website">Sitio web</label><input id="p-website" type="url" placeholder="https://">
+<label for="p-linkedin">LinkedIn</label><input id="p-linkedin" type="url" placeholder="https://linkedin.com/in/">
+<label class="checkline"><input id="p-public" type="checkbox"><span>Quiero que mi perfil aparezca en el directorio público de Vilanova ID. Si lo desactivo, solo yo podré verlo.</span></label>
+<button class="primary" type="submit">GUARDAR PERFIL →</button>
+</form>
+<div id="profile-notice" class="notice" role="status" aria-live="polite"></div>
+<button class="secondary" id="signout" type="button">CERRAR SESIÓN</button>
+</div>
+</section>
+<aside>
+<section class="card directory"><p class="eyebrow">NETWORK / PUBLIC DIRECTORY</p><h2>Miembros del ecosistema</h2><p>Perfiles que eligieron mostrarse públicamente. Los perfiles privados no aparecen en este directorio.</p><div id="directory-list"><p class="micro">CARGANDO DIRECTORIO…</p></div></section>
+<section class="card" style="margin-top:18px"><p class="eyebrow">PRIVACY BY DESIGN</p><h2 style="font-size:22px;letter-spacing:-.04em">Vos decidís qué compartir.</h2><p style="color:var(--muted);font-size:12px;line-height:1.7">Tu perfil comienza siendo privado. El correo electrónico nunca se publica en el directorio. Podés modificar la visibilidad cuando quieras.</p></section>
+</aside>
+</div>
+<footer class="foot">VILANOVA ID® / A VILANOVA GROUP ECOSYSTEM SERVICE<br>AUTHENTICATION & MEMBER DATA / SECURED BY SUPABASE</footer>
+</main>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL='https://qtalgtzvzprwacmsvmkt.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_INmpJw3BCUGILqYNSJerXg_Nfq_4Zh6';
+const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+const authPanel=$('auth-panel'),accountPanel=$('account-panel');
+function notice(id,message,error=false){const el=$(id);el.textContent=message;el.classList.toggle('error',error);el.classList.add('show')}
+function clearNotice(id){const el=$(id);el.textContent='';el.classList.remove('show','error')}
+function slugify(value){return value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)}
+function safeUrl(value){if(!value)return '';try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:''}catch{return ''}}
+function setTab(which){const reg=which==='register';$('tab-register').setAttribute('aria-selected',String(reg));$('tab-login').setAttribute('aria-selected',String(!reg));$('register-form').classList.toggle('hidden',!reg);$('login-form').classList.toggle('hidden',reg);clearNotice('auth-notice')}
+$('tab-register').addEventListener('click',()=>setTab('register'));$('tab-login').addEventListener('click',()=>setTab('login'));
+$('reg-name').addEventListener('input',()=>{if(!$('p-slug').value)$('p-slug').value=slugify($('reg-name').value)});
+$('register-form').addEventListener('submit',async e=>{e.preventDefault();clearNotice('auth-notice');const name=$('reg-name').value.trim(),email=$('reg-email').value.trim(),password=$('reg-password').value,type=$('reg-type').value;if(password.length<8)return notice('auth-notice','La contraseña debe tener al menos 8 caracteres.',true);const button=e.submitter;button.disabled=true;button.textContent='CREANDO CUENTA…';try{const {data,error}=await supabase.auth.signUp({email,password,options:{data:{display_name:name,member_type:type}}});if(error)throw error;if(data.session){notice('auth-notice','Cuenta creada. Tu sesión está activa. Completá tu perfil.');await showAccount(data.session.user)}else{notice('auth-notice','Te enviamos un correo para confirmar tu dirección. Revisá tu bandeja de entrada y spam. Después de confirmar, ingresá desde esta página.')}}catch(err){notice('auth-notice',err.message||'No se pudo crear la cuenta.',true)}finally{button.disabled=false;button.textContent='CREAR MI VILANOVA ID →'}});
+$('login-form').addEventListener('submit',async e=>{e.preventDefault();clearNotice('auth-notice');const button=e.submitter;button.disabled=true;button.textContent='VERIFICANDO…';try{const {data,error}=await supabase.auth.signInWithPassword({email:$('login-email').value.trim(),password:$('login-password').value});if(error)throw error;await showAccount(data.user)}catch(err){notice('auth-notice',err.message||'No se pudo iniciar sesión.',true)}finally{button.disabled=false;button.textContent='INGRESAR →'}});
+$('reset-password').addEventListener('click',async()=>{const email=$('login-email').value.trim();if(!email)return notice('auth-notice','Ingresá tu correo para enviarte el enlace de recuperación.',true);const {error}=await supabase.auth.resetPasswordForEmail(email);if(error)notice('auth-notice',error.message,true);else notice('auth-notice','Si existe una cuenta con ese correo, recibirás instrucciones para recuperar el acceso.')});
+$('signout').addEventListener('click',async()=>{await supabase.auth.signOut();accountPanel.classList.add('hidden');authPanel.classList.remove('hidden');setTab('login')});
+async function showAccount(user){authPanel.classList.add('hidden');accountPanel.classList.remove('hidden');$('account-email').textContent=user.email||'';const {data,error}=await supabase.from('vilanova_id_profiles').select('*').eq('user_id',user.id).single();if(error){notice('profile-notice','No se pudo cargar el perfil: '+error.message,true);return}const p=data;$('account-title').textContent=p.display_name||'Mi perfil';$('avatar-initials').textContent=(p.display_name||'V').trim().slice(0,1).toUpperCase();$('p-name').value=p.display_name||'';$('p-slug').value=p.public_slug||'';$('p-type').value=p.member_type||'person';$('p-headline').value=p.headline||'';$('p-bio').value=p.bio||'';$('p-org').value=p.organization||'';$('p-city').value=p.city||'';$('p-country').value=p.country||'';$('p-website').value=p.website_url||'';$('p-linkedin').value=p.linkedin_url||'';$('p-public').checked=!!p.is_public;if(location.search.includes('confirmed=1'))notice('profile-notice','Correo confirmado. Ya podés completar tu perfil.');}
+$('p-name').addEventListener('input',()=>{if(!$('p-slug').dataset.edited)$('p-slug').value=slugify($('p-name').value)});
+$('p-slug').addEventListener('input',e=>{e.target.dataset.edited='1';e.target.value=slugify(e.target.value)});
+$('profile-form').addEventListener('submit',async e=>{e.preventDefault();clearNotice('profile-notice');const {data:{user}}=await supabase.auth.getUser();if(!user)return notice('profile-notice','Tu sesión expiró. Volvé a ingresar.',true);const slug=slugify($('p-slug').value);const payload={display_name:$('p-name').value.trim(),public_slug:slug||null,member_type:$('p-type').value,headline:$('p-headline').value.trim(),bio:$('p-bio').value.trim(),organization:$('p-org').value.trim(),city:$('p-city').value.trim(),country:$('p-country').value.trim(),website_url:safeUrl($('p-website').value),linkedin_url:safeUrl($('p-linkedin').value),is_public:$('p-public').checked,updated_at:new Date().toISOString()};if(!payload.display_name)return notice('profile-notice','El nombre visible es obligatorio.',true);const button=e.submitter;button.disabled=true;button.textContent='GUARDANDO…';try{const {error}=await supabase.from('vilanova_id_profiles').update(payload).eq('user_id',user.id);if(error)throw error;$('account-title').textContent=payload.display_name;$('avatar-initials').textContent=payload.display_name.slice(0,1).toUpperCase();notice('profile-notice','Perfil actualizado correctamente. '+(payload.is_public?'Tu perfil es público.':'Tu perfil permanece privado.'));await loadDirectory()}catch(err){notice('profile-notice',err.message||'No se pudo guardar el perfil.',true)}finally{button.disabled=false;button.textContent='GUARDAR PERFIL →'}});
+async function loadDirectory(){const box=$('directory-list');const {data,error}=await supabase.from('vilanova_id_profiles').select('display_name,public_slug,member_type,headline,organization,city,country,website_url,linkedin_url').eq('is_public',true).order('display_name').limit(30);if(error){box.textContent='DIRECTORIO TEMPORALMENTE NO DISPONIBLE';return}if(!data.length){box.textContent='Todavía no hay perfiles públicos. Podés ser el primero.';return}box.replaceChildren();data.forEach(p=>{const item=document.createElement('article');item.className='member';const title=document.createElement('strong');title.textContent=p.display_name||'Miembro Vilanova';const meta=document.createElement('small');meta.textContent=[p.headline,p.organization,[p.city,p.country].filter(Boolean).join(', ')].filter(Boolean).join(' / ');item.append(title,meta);if(p.public_slug){const link=document.createElement('a');link.href='/id/?member='+encodeURIComponent(p.public_slug);link.textContent='VER PERFIL ↗';link.className='micro';item.append(link)}box.append(item)})}
+async function loadPublicMember(){const slug=new URLSearchParams(location.search).get('member');if(!slug)return;const {data,error}=await supabase.from('vilanova_id_profiles').select('display_name,public_slug,member_type,headline,bio,organization,city,country,website_url,linkedin_url').eq('public_slug',slug).eq('is_public',true).maybeSingle();if(error||!data)return;const card=document.createElement('section');card.className='card';card.style.marginBottom='20px';const h=document.createElement('h2');h.textContent=data.display_name;const p=document.createElement('p');p.textContent=[data.headline,data.organization,[data.city,data.country].filter(Boolean).join(', ')].filter(Boolean).join(' · ');const bio=document.createElement('p');bio.textContent=data.bio;card.append(h,p,bio);if(data.website_url){const a=document.createElement('a');a.href=safeUrl(data.website_url);a.target='_blank';a.rel='noopener noreferrer';a.textContent='SITIO WEB ↗';card.append(a)}document.querySelector('.intro').after(card)}
+await loadDirectory();await loadPublicMember();
+const {data:{session}}=await supabase.auth.getSession();if(session)await showAccount(session.user);
+supabase.auth.onAuthStateChange((_event,session)=>{if(session&&accountPanel.classList.contains('hidden'))showAccount(session.user)});
+</script>
+</body>
+</html>
