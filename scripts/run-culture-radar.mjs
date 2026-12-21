@@ -1,6 +1,12 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
+const scheduleAnchor = Date.parse("2026-12-22T11:00:00Z");
+const dayIndex = Math.floor((Date.now() - scheduleAnchor) / 86400000);
+if (dayIndex < 0 || dayIndex % 2 !== 0) {
+  console.log(JSON.stringify({ status: "not_scheduled_today", anchor_utc: "2026-12-22T11:00:00Z", interval_hours: 48 }));
+  process.exit(0);
+}
 const capturedAt = new Date().toISOString();
 async function getJson(url, source) {
   const response = await fetch(url, { headers: { accept: "application/json", "user-agent": "VilanovaGroup-CultureRadar/1.0 (public research prototype)" }, signal: AbortSignal.timeout(30000) });
