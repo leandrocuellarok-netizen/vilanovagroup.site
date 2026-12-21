@@ -19,13 +19,16 @@ const bookQueries = [
   { key:"international", label:"Búsqueda de catálogo internacional", q:"bestseller international books" }
 ];
 const bookResults = [];
+const sourceErrors = [];
 for (const item of bookQueries) {
   const url = new URL("https://www.googleapis.com/books/v1/volumes");
   url.searchParams.set("q", item.q);
   url.searchParams.set("maxResults", "20");
   url.searchParams.set("orderBy", "relevance");
   url.searchParams.set("printType", "books");
-  const data = await getJson(url, "Google Books");
+  let data;
+  try { data = await getJson(url, "Google Books"); }
+  catch (error) { sourceErrors.push({source:"Google Books", group:item.key, message:String(error.message).slice(0,180)}); bookResults.push({key:item.key,label:item.label,provider:"Google Books public catalog API",result_count:null,ranking:null,note:"Source unavailable in this execution; no ranking inferred.",candidates:[]}); continue; }
   bookResults.push({
     key:item.key, label:item.label, provider:"Google Books public catalog API",
     result_count:data.totalItems ?? 0,
@@ -50,7 +53,9 @@ openAlexUrl.searchParams.set("filter", "from_publication_date:"+from+",type:arti
 openAlexUrl.searchParams.set("sort", "publication_date:desc");
 openAlexUrl.searchParams.set("per-page", "50");
 openAlexUrl.searchParams.set("select", "id,doi,title,publication_date,language,authorships,primary_location,biblio");
-const academic = await getJson(openAlexUrl, "OpenAlex");
+let academic = { results: [] };
+try { academic = await getJson(openAlexUrl, "OpenAlex"); }
+catch (error) { sourceErrors.push({source:"OpenAlex", message:String(error.message).slice(0,180)}); }
 const papers = (academic.results ?? []).map(work=>({
   title:work.title ?? null,
   published_date:work.publication_date ?? null,
@@ -65,9 +70,10 @@ const report = {
   product:"Radar AI for Culture Business",
   generated_at:capturedAt,
   timezone_display:"America/Argentina/Buenos_Aires",
-  status:"catalog_discovery_and_paper_search",
+  status:sourceErrors.length ? "partial_or_unavailable_sources" : "catalog_discovery_and_paper_search",
+  source_errors:sourceErrors,
   books:{source:"Google Books public catalog API", groups:bookResults, limitation:"No sales, lending, reading or country-level popularity data is inferred. Catalog relevance is not a bestseller or most-read ranking."},
-  papers:{source:"OpenAlex Works API", query:"philosophy artificial intelligence ethics", published_since:from, result_count:papers.length, items:papers, limitation:"Search results are discovery candidates, not a claim that a paper is globally influential or generating broad discussion. Language follows provider metadata."},
+  papers:{source:"OpenAlex Works API", query:"philosophy artificial intelligence ethics", published_since:from, result_count:papers.length, items:papers, retrieval_status:sourceErrors.some(e=>e.source==="OpenAlex")?"unavailable":"ok", limitation:"Search results are discovery candidates, not a claim that a paper is globally influential or generating broad discussion. Language follows provider metadata."},
   cultural_consumption:{status:"not_measured", note:"No licensed or authoritative comparable audience/consumption dataset is configured. Books/catalog searches do not measure cultural consumption."},
   region_classification:{status:"not_available", note:"Publication region is not inferred from search terms or language; a verified publisher and origin registry is needed to separate regional from international works."},
   limitations:[
