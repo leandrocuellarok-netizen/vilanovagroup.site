@@ -120,16 +120,20 @@ assert.ok(html.includes("THE LAST WARNING WAS ALREADY AUTOMATED.") && html.inclu
 assert.ok(html.includes("SIGNAL LOST / 2040") && html.includes("SEÑAL PERDIDA / 2040"), "The marquee status must display the bilingual lost-signal state");
 assert.ok(html.includes("Señal tecnológica apocalíptica") && html.includes("Apocalyptic technology signal"), "The marquee accessible label must follow the selected language");
 assert.ok(!/APOCALIPSIS 9:6|APOCALYPSE SIGNAL|scripture-marquee|errorBlink|class="error-code"/i.test(html), "Apocalyptic and blinking error treatments must not return to the homepage");
-assert.ok(html.includes("APOCALIPSIS VERSION TECH"), "The homepage must retain the requested APOCALIPSIS VERSION TECH edition line");
-assert.ok(html.includes('class="ticker home-signal-ticker"') && html.includes("THE LAST WARNING WAS ALREADY AUTOMATED."), "The original institutional marquee must remain and carry the new apocalyptic message");
+assert.ok(!html.includes("APOCALIPSIS VERSION TECH"), "The replaced frontier-news edition line must not return");
 const riskGridStart = html.indexOf('<div class="risk-news-grid">');
 const riskGridEnd = html.indexOf('<div class="risk-watch-foot">', riskGridStart);
-assert.ok(riskGridStart >= 0 && riskGridEnd > riskGridStart, "The frontier signals news grid must exist");
+assert.ok(riskGridStart >= 0 && riskGridEnd > riskGridStart, "The VILANOVA AI SOLUTIONS product grid must exist");
 const riskGrid = html.slice(riskGridStart, riskGridEnd);
-assert.equal((riskGrid.match(/class="risk-news-card"/g) || []).length, 6, "The risk watch must contain the five existing stories plus the new Canada cyber alert");
-assert.ok(riskGrid.includes("https://apnews.com/article/6414f4539cba0da4da2fa724f6e36a37"), "The Canada cyber alert must link to its Associated Press source");
-assert.ok(riskGrid.includes("Canada warns AI-assisted intrusion could take public services offline"), "The Canada cyber alert headline must be present");
-assert.ok(html.includes("Canadá advierte que una intrusión asistida por IA podría dejar servicios públicos fuera de línea"), "The new risk story must have a Spanish translation");
+for (const product of ["Influence Radar AI","Vilanova Province Lab","Radar AI for Culture Business"]) {
+  assert.ok(riskGrid.includes(product), "The product grid must include " + product);
+}
+assert.ok(riskGrid.includes("Comunicadores Libres") && riskGrid.includes("https://libres.sbs"), "The product copy must identify Comunicadores Libres and its public site");
+assert.ok(riskGrid.includes("not connected") || riskGrid.includes("sin conexión"), "Unconnected social platforms must be clearly disclosed");
+assert.ok(riskGrid.includes("positive") || riskGrid.includes("positiva"), "Province Lab copy must disclose the approximate media tone dimension");
+assert.ok(html.includes("https://wa.me/5491130538404") && html.includes("Poliqa"), "Poliqa must include the approved WhatsApp consultation link");
+assert.ok(html.includes('href="/docs/VILANOVA-PROVINCE-LAB.md"') && html.includes('href="/docs/RADAR-AI-CULTURE-BUSINESS.md"'),
+  "The new radar products must link to their scope and methodology documents");
 assert.ok(html.includes(".home-signal-ticker>span{display:flex") && html.includes("@media(forced-colors:active)"), "The signal strip must retain responsive and forced-colors styling");
 assert.match(html, /name="description" content="[^"]*VILANOVA AI MAP/i, "Main SEO description must retain VILANOVA AI MAP");
 assert.match(html, /property="og:title" content="[^"]*VILANOVA AI MAP/i, "Open Graph title must retain VILANOVA AI MAP");
