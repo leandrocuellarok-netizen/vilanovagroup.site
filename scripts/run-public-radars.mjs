@@ -2,14 +2,21 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createGdeltDocClient } from "./gdelt-doc-adapter.mjs";
 
-const client = createGdeltDocClient({ minIntervalMs: 6000, maxRetries: 2 });
+const client = createGdeltDocClient({ minIntervalMs: 15000, maxRetries: 3, baseBackoffMs: 15000, maxBackoffMs: 120000 });
 const query = '(politica OR político OR política OR gobierno OR elecciones OR economía OR inflación OR Congreso OR Milei OR kirchnerismo OR peronismo OR "Unión por la Patria" OR "La Libertad Avanza" OR Gelatina OR Carajo) sourcecountry:ARG sourcelang:Spanish';
-const result = await client.search({ query, timespan: "24h", maxRecords: 250, sort: "DateDesc" });
+let result;
+let providerFailure = null;
+try {
+  result = await client.search({ query, timespan: "24h", maxRecords: 250, sort: "DateDesc" });
+} catch (error) {
+  providerFailure = { code: error.code ?? "request_failed", http_status: error.status ?? null };
+  result = { retrieved_at: null, result_count: 0, articles: [] };
+}
 const capturedAt = new Date().toISOString();
 
 const outletGroups = [
   { id: "large_national_outlets", label: "Medios nacionales de gran alcance", domains: ["clarin.com","lanacion.com.ar","infobae.com","pagina12.com.ar","perfil.com","ambito.com","cronista.com","tn.com.ar","c5n.com","canal26.com"] },
-  { id: "political_streams", label: "Streams políticos", domains: ["gelatina.com.ar","carajo.stream","carajostream.com","youtube.com","youtu.be","twitch.tv"] },
+  { id: "political_streams", label: "Streams políticos", domains: ["gelatina.com.ar","carajostream.tv"] },
   { id: "independent_and_niche", label: "Medios independientes o de nicho", domains: ["eldestapeweb.com","eldiarioar.com","cenital.com","elcohetealaluna.com","filonews.com","dataclave.com.ar","datapolitica.com"] }
 ];
 const domainGroup = domain => outletGroups.find(group => group.domains.some(item => domain === item || domain.endsWith("." + item)))?.id ?? "other_or_unclassified";
@@ -40,7 +47,8 @@ const report = {
   timezone_display: "America/Argentina/Buenos_Aires",
   observation_window: "Últimas 24 horas",
   provider: "GDELT DOC 2.0 — búsqueda de noticias abiertas",
-  status: result.result_count ? "headline_discovery_only" : "no_results",
+  status: providerFailure ? "upstream_unavailable" : result.result_count ? "headline_discovery_only" : "no_results",
+  upstream_status: providerFailure ? providerFailure : "ok",
   summary: { articles_returned: result.result_count, terms_ranked: topTerms.length },
   top_terms_in_headlines: topTerms,
   source_groups: bySource,
