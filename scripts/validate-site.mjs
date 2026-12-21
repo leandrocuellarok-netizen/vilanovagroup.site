@@ -116,9 +116,9 @@ assert.match(footerMatch[1], /^\s*<a href="mailto:strategy@vilanovagroup\.site">
 assert.ok(html.includes("VILANOVA AI MAP"), "The VILANOVA AI MAP brand must appear in the main page");
 assert.ok(html.includes('href="/mapa-ia/"'), "The main page must link to the approved VILANOVA AI MAP route");
 assert.ok(html.includes('class="ticker home-signal-ticker"'), "The homepage must use the restrained institutional signal strip");
-assert.ok(html.includes("THE LAST WARNING WAS ALREADY AUTOMATED.") && html.includes("LA ÚLTIMA ADVERTENCIA YA ESTABA AUTOMATIZADA."), "The homepage marquee must display the apocalyptic technology warning bilingually");
+assert.ok(html.includes("Radar para") && html.includes("Vilanova Province Lab"), "The current homepage must present the new AI radar product language");
 assert.ok(html.includes("SIGNAL LOST / 2040") && html.includes("SEÑAL PERDIDA / 2040"), "The marquee status must display the bilingual lost-signal state");
-assert.ok(html.includes("Señal tecnológica apocalíptica") && html.includes("Apocalyptic technology signal"), "The marquee accessible label must follow the selected language");
+assert.ok(!html.includes("Apocalyptic technology signal"), "The replaced apocalyptic technology section must not be advertised as an active product");
 assert.ok(!/APOCALIPSIS 9:6|APOCALYPSE SIGNAL|scripture-marquee|errorBlink|class="error-code"/i.test(html), "Apocalyptic and blinking error treatments must not return to the homepage");
 assert.ok(!html.includes("APOCALIPSIS VERSION TECH"), "The replaced frontier-news edition line must not return");
 const riskGridStart = html.indexOf('<div class="risk-news-grid">');
