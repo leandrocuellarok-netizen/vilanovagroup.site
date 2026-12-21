@@ -50,8 +50,8 @@ const siteContentHasReviewExport = auditScript.includes("exportReviewQueueCsv") 
   workflow.includes("actions/upload-artifact@v4");
 
 const expectedSections = ["ecosystem", "ventures", "intelligence", "network", "ai-solutions"];
-const expectedNav = ["THE ECOSYSTEM", "VENTURES", "VILANOVA AI MEDIA", "VILANOVA AI SOLUTIONS", "NETWORK", "VILANOVA ID®"];
-const expectedNavHrefs = ["/ecosistema/", "/ventures/", "/vilanova-ai-media/", "#ai-solutions", "/network/", "/id/"];
+const expectedNav = ["THE ECOSYSTEM", "VENTURES", "VILANOVA AI MEDIA", "VILANOVA AI SOLUTIONS", "NETWORK", "VILANOVA ID®", "FORMACIÓN 2027"];
+const expectedNavHrefs = ["/ecosistema/", "/ventures/", "/vilanova-ai-media/", "#ai-solutions", "/network/", "/id/", "/formacion/"];
 
 assert.match(html, /<html\s+lang="en"/i, "The document must be English");
 assert.ok(html.includes('class="hero-opportunity-link" href="#ecosystem"') && html.includes('"EXPLORE OPPORTUNITIES ↗":"EXPLORAR OPORTUNIDADES ↗"'), "The homepage hero must expose a bilingual route into the opportunity section");
@@ -68,6 +68,26 @@ const vilanovaIdPage = readFileSync(vilanovaIdPath, "utf8");
 for (const required of ['id="register-form"', 'id="login-form"', 'id="profile-form"', 'id="recovery-form"', 'vilanova_id_profiles', 'emailRedirectTo']) {
   assert.ok(vilanovaIdPage.includes(required), "VILANOVA ID must include " + required);
 }
+const trainingPagePath = resolve(root, "formacion/index.html");
+assert.ok(existsSync(trainingPagePath), "The 2027 training page must exist");
+const trainingPage = readFileSync(trainingPagePath, "utf8");
+for (const required of [
+  'lang="es-AR"',
+  "9 DE ENERO DE 2027",
+  "13 DE FEBRERO DE 2027",
+  "Transformación IA para Profesionales y Empresas",
+  "Comunicación Estratégica e IA",
+  "Virtual por Zoom",
+  "20 participantes por taller",
+  "Beca del 100%",
+  "Lic. Erica Acosta",
+  "Leandro A. Cuellar",
+  "https://wa.me/5491162904196"
+]) {
+  assert.ok(trainingPage.includes(required), "The 2027 training page must include " + required);
+}
+assert.ok(html.includes('href="/formacion/">FORMACIÓN 2027</a>'),
+  "The homepage must link to the 2027 training page");
 
 assert.ok(html.includes("02 / VENTURES") && !html.includes("02 / RESULTS"),
   "The homepage must use the approved VENTURES section label");
