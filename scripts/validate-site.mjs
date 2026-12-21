@@ -129,7 +129,7 @@ for (const product of ["Influence Radar AI","Vilanova Province Lab","Radar AI fo
   assert.ok(riskGrid.includes(product), "The product grid must include " + product);
 }
 assert.ok(riskGrid.includes("Comunicadores Libres") && riskGrid.includes("https://libres.sbs"), "The product copy must identify Comunicadores Libres and its public site");
-assert.ok(riskGrid.includes("not connected") || riskGrid.includes("sin conexión"), "Unconnected social platforms must be clearly disclosed");
+assert.ok(riskGrid.includes("not connected") || riskGrid.includes("no conectadas"), "Unconnected social platforms must be clearly disclosed");
 assert.ok(riskGrid.includes("positive") || riskGrid.includes("positiva"), "Province Lab copy must disclose the approximate media tone dimension");
 assert.ok(html.includes("https://wa.me/5491130538404") && html.includes("Poliqa"), "Poliqa must include the approved WhatsApp consultation link");
 assert.ok(html.includes('href="/docs/VILANOVA-PROVINCE-LAB.md"') && html.includes('href="/docs/RADAR-AI-CULTURE-BUSINESS.md"'),
