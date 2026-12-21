@@ -94,6 +94,9 @@ footer{padding:35px 4vw 28px;border-top:1px solid var(--line);display:flex;justi
 @media(max-width:520px){.entry-gate-panel{padding:25px 20px}.entry-gate h1{font-size:clamp(32px,9vw,48px)}.entry-choice{min-height:58px;font-size:10px;letter-spacing:.06em}}
 @media(prefers-reduced-motion:reduce){.entry-choice{transition:none}}
 
+
+.entry-gate-denied .entry-gate-copy{color:#ff7777;font-weight:700;letter-spacing:.06em}
+.entry-gate-denied .entry-choice-green{filter:saturate(.55);}
 </style>
 
 
@@ -765,16 +768,29 @@ else{frame.src='about:blank';}});
 (()=> {
   const gate=document.getElementById('vilanova-entry-gate');
   if(!gate)return;
-  const key='vilanova-entry-choice';
+  const key='vilanova-human-entry-authorized-v2';
+  const copy=document.getElementById('entry-gate-copy');
   try {
-    if(sessionStorage.getItem(key)){gate.hidden=true;return;}
+    if(sessionStorage.getItem(key)==='yes'){gate.hidden=true;return;}
   } catch(e) {}
   document.body.style.overflow='hidden';
   gate.querySelectorAll('[data-entry-choice]').forEach(button=>{
     button.addEventListener('click',()=>{
-      try{sessionStorage.setItem(key,button.dataset.entryChoice);}catch(e){}
-      gate.hidden=true;
-      document.body.style.overflow='';
+      const choice=button.dataset.entryChoice;
+      if(choice==='HUMAN'){
+        try{sessionStorage.setItem(key,'yes');}catch(e){}
+        gate.hidden=true;
+        document.body.style.overflow='';
+        return;
+      }
+      if(copy){
+        copy.textContent=choice==='ROBOT'
+          ?'ACCESO DENEGADO: los robots no pueden ingresar. Intente otra identidad.'
+          :'ACCESO DENEGADO: los híbridos tampoco están autorizados. Solo puede continuar un simple humano.';
+        copy.setAttribute('role','alert');
+      }
+      gate.classList.add('entry-gate-denied');
+      button.setAttribute('aria-pressed','true');
     });
   });
   const first=gate.querySelector('button');
