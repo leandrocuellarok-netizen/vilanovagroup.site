@@ -88,6 +88,8 @@ for (const required of [
 }
 assert.ok(html.includes('href="/formacion/">FORMACIÓN 2027</a>'),
   "The homepage must link to the 2027 training page");
+const sitemap = readFileSync(resolve(root, "sitemap.xml"), "utf8");
+assert.ok(sitemap.includes("https://vilanovagroup.site/formacion/"), "The sitemap must include the 2027 training page");
 
 assert.ok(html.includes("02 / VENTURES") && !html.includes("02 / RESULTS"),
   "The homepage must use the approved VENTURES section label");
