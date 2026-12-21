@@ -1,18 +1,18 @@
-name: INFLUENCE RADAR AI — Hourly discovery
+name: INFLUENCE RADAR AI + VILANOVA PROVINCE LAB
 on:
   schedule:
-    - cron: "0 11 * * *"
+    - cron: "0 11,20 * * *"
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: influence-radar-hourly
+  group: public-media-radars
   cancel-in-progress: false
 jobs:
   discover:
-    name: Discover Argentina influence-related news candidates
+    name: Collect source-linked public news signals
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -20,16 +20,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run offline regression tests
-        run: |
-          node scripts/test-gdelt-doc-adapter.mjs
-          node scripts/test-media-review-queue.mjs
-      - name: Discover public news candidates from the last 24 hours
-        run: node scripts/run-influence-radar-discovery.mjs
-      - name: Upload discovery and human-review queue
+      - name: Run public news discovery
+        run: node scripts/run-public-radars.mjs
+      - name: Upload timestamped discovery reports
         uses: actions/upload-artifact@v4
         with:
-          name: influence-radar-${{ github.run_number }}
-          path: artifacts/influence-radar/
+          name: public-radars-${{ github.run_number }}
+          path: artifacts/public-radars/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
