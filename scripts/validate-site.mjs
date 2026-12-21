@@ -88,8 +88,8 @@ for (const required of [
 }
 assert.ok(html.includes('href="/formacion/">FORMACIÓN 2027</a>'),
   "The homepage must link to the 2027 training page");
-const sitemap = readFileSync(resolve(root, "sitemap.xml"), "utf8");
-assert.ok(sitemap.includes("https://vilanovagroup.site/formacion/"), "The sitemap must include the 2027 training page");
+const trainingSitemap = readFileSync(resolve(root, "sitemap.xml"), "utf8");
+assert.ok(trainingSitemap.includes("https://vilanovagroup.site/formacion/"), "The sitemap must include the 2027 training page");
 
 assert.ok(html.includes("02 / VENTURES") && !html.includes("02 / RESULTS"),
   "The homepage must use the approved VENTURES section label");
@@ -617,7 +617,7 @@ const sitemapPath = resolve(root, "sitemap.xml");
 assert.ok(existsSync(robotsPath) && existsSync(sitemapPath), "Robots policy and XML sitemap must exist");
 assert.ok(readFileSync(robotsPath, "utf8").includes("https://vilanovagroup.site/sitemap.xml"), "Robots policy must expose the sitemap");
 const sitemap = readFileSync(sitemapPath, "utf8");
-assert.ok(["https://vilanovagroup.site/", "https://vilanovagroup.site/mapa-ia/", ...sectionRoutes.map(route => route.url)].every(url => sitemap.includes(url)),
+assert.ok(["https://vilanovagroup.site/", "https://vilanovagroup.site/mapa-ia/", "https://vilanovagroup.site/formacion/", ...sectionRoutes.map(route => route.url)].every(url => sitemap.includes(url)),
   "Sitemap must include the homepage, VILANOVA AI MAP and every primary section route");
 assert.equal(readFileSync(resolve(root, "CNAME"), "utf8").trim(), "vilanovagroup.site",
   "GitHub Pages custom-domain file must remain unchanged");
