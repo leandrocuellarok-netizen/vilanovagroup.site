@@ -12,7 +12,7 @@ La recolección usa GDELT DOC 2.0, un índice de noticias abiertas. La consulta 
 La clasificación de dominios es un registro inicial y parcial. Los dominios conocidos se agrupan como medios nacionales de gran alcance, streams políticos, o medios independientes/de nicho. Los demás quedan explícitamente como “otros o sin clasificación”. Una nota periodística sobre un stream no significa que se haya analizado la transmisión completa.
 
 ## Lectura regional y tono
-La búsqueda de noticias argentinas no basta para asignar provincia o región. El reporte automático actual no adjudica alcance provincial ni puntúa el tono. La siguiente fase necesita un registro revisado de medios y regiones, criterios de inclusión, y una revisión contextual de menciones. El tono, cuando se habilite, describirá el tratamiento mediático y llevará una muestra de evidencia; no será una medición del apoyo a un espacio político.
+La búsqueda de noticias argentinas no basta para asignar provincia o región. El reporte actual ofrece una proporción descriptiva de titulares recuperados por dominio para observar concentración del conjunto indexado; no es una medida de poder ni de opinión pública. El reporte automático no adjudica alcance provincial ni puntúa el tono. La siguiente fase necesita un registro revisado de medios y regiones, criterios de inclusión, y una revisión contextual de menciones. El tono, cuando se habilite, describirá el tratamiento mediático y llevará una muestra de evidencia; no será una medición del apoyo a un espacio político.
 
 ## Lo que no mide
 - Opinión pública, intención de voto o apoyo electoral.
