@@ -69,6 +69,7 @@ writeFileSync(resolve(out, "vilanova-province-lab.json"), JSON.stringify({
  product: "Vilanova Province Lab", generated_at: capturedAt, status: "regional_source_registry_required",
  description: "El corte automatizado puede descubrir titulares argentinos, pero no asigna provincia, tono de cobertura ni opinión pública sin un registro regional y revisión contextual.",
  headline_discovery: { provider: report.provider, observation_window: report.observation_window, returned: report.summary.articles_returned, examples: result.articles.slice(0,50).map(a=>({title:a.title,url:a.canonical_url,domain:a.source_domain,provider_seen_at:a.provider_seen_at})) },
+ coverage_concentration: (()=>{const counts=new Map();for(const article of result.articles)counts.set(article.source_domain,(counts.get(article.source_domain)??0)+1);const ranked=[...counts.entries()].sort((a,b)=>b[1]-a[1]);return {metric:"proporción de titulares devueltos por dominio",top_domains:ranked.slice(0,10).map(([domain,count])=>({domain,count,share_percent:result.articles.length?Number((count/result.articles.length*100).toFixed(1)):null})),interpretation:"concentración del conjunto indexado, no control de la opinión pública",status:providerFailure?"unavailable":result.articles.length?"descriptive_proxy":"no_results"};})(),
  regional_tone: "not_scored",
  public_opinion: "not_measured",
  limitations: report.limitations
