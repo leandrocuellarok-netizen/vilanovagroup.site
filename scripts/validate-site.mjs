@@ -135,9 +135,9 @@ assert.ok(html.includes("https://wa.me/5491130538404") && html.includes("Poliqa"
 assert.ok(html.includes('href="/docs/VILANOVA-PROVINCE-LAB.md"') && html.includes('href="/docs/RADAR-AI-CULTURE-BUSINESS.md"'),
   "The new radar products must link to their scope and methodology documents");
 assert.ok(html.includes(".home-signal-ticker>span{display:flex") && html.includes("@media(forced-colors:active)"), "The signal strip must retain responsive and forced-colors styling");
-assert.match(html, /name="description" content="[^"]*VILANOVA AI MAP/i, "Main SEO description must retain VILANOVA AI MAP");
-assert.match(html, /property="og:title" content="[^"]*VILANOVA AI MAP/i, "Open Graph title must retain VILANOVA AI MAP");
-assert.match(html, /name="twitter:title" content="[^"]*VILANOVA AI MAP/i, "Twitter title must retain VILANOVA AI MAP");
+assert.match(html, /name="description" content="[^"]*VILANOVA AI SOLUTIONS/i, "Main SEO description must identify VILANOVA AI SOLUTIONS and its radar portfolio");
+assert.match(html, /property="og:title" content="[^"]*VILANOVA AI SOLUTIONS/i, "Open Graph title must identify VILANOVA AI SOLUTIONS");
+assert.match(html, /name="twitter:title" content="[^"]*VILANOVA AI SOLUTIONS/i, "Twitter title must identify VILANOVA AI SOLUTIONS");
 assert.ok(html.includes('meta[property="og:description"]') && html.includes('meta[name="twitter:description"]'),
   "Language switching must update social descriptions");
 const organizationJson = html.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/i);
