@@ -50,8 +50,8 @@ const siteContentHasReviewExport = auditScript.includes("exportReviewQueueCsv") 
   workflow.includes("actions/upload-artifact@v4");
 
 const expectedSections = ["ecosystem", "ventures", "intelligence", "network", "ai-solutions"];
-const expectedNav = ["THE ECOSYSTEM", "VENTURES", "VILANOVA AI MEDIA", "VILANOVA AI SOLUTIONS", "NETWORK"];
-const expectedNavHrefs = ["/ecosistema/", "/ventures/", "/vilanova-ai-media/", "#ai-solutions", "/network/"];
+const expectedNav = ["THE ECOSYSTEM", "VENTURES", "VILANOVA AI MEDIA", "VILANOVA AI SOLUTIONS", "NETWORK", "VILANOVA ID®"];
+const expectedNavHrefs = ["/ecosistema/", "/ventures/", "/vilanova-ai-media/", "#ai-solutions", "/network/", "/id/"];
 
 assert.match(html, /<html\s+lang="en"/i, "The document must be English");
 assert.ok(html.includes('class="hero-opportunity-link" href="#ecosystem"') && html.includes('"EXPLORE OPPORTUNITIES ↗":"EXPLORAR OPORTUNIDADES ↗"'), "The homepage hero must expose a bilingual route into the opportunity section");
@@ -61,7 +61,14 @@ assert.ok(navMatch, "Primary navigation must exist");
 const navLinks = [...navMatch[1].matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)]
   .map(([, href, label]) => ({ href, label: label.replace(/<[^>]*>/g, "").trim() }));
 assert.deepEqual(navLinks.map(x => x.label), expectedNav, "Primary navigation labels and order must match the approved architecture");
-assert.deepEqual(navLinks.map(x => x.href), expectedNavHrefs, "Primary navigation must link to the five dedicated section pages");
+assert.deepEqual(navLinks.map(x => x.href), expectedNavHrefs, "Primary navigation must include the five sections and VILANOVA ID");
+const vilanovaIdPath = resolve(root, "id/index.html");
+assert.ok(existsSync(vilanovaIdPath), "VILANOVA ID registration portal must exist");
+const vilanovaIdPage = readFileSync(vilanovaIdPath, "utf8");
+for (const required of ['id="register-form"', 'id="login-form"', 'id="profile-form"', 'id="recovery-form"', 'vilanova_id_profiles', 'emailRedirectTo']) {
+  assert.ok(vilanovaIdPage.includes(required), "VILANOVA ID must include " + required);
+}
+
 assert.ok(html.includes("02 / VENTURES") && !html.includes("02 / RESULTS"),
   "The homepage must use the approved VENTURES section label");
 
