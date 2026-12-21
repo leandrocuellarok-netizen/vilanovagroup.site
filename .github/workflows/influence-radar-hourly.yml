@@ -1,7 +1,8 @@
 name: INFLUENCE RADAR AI + VILANOVA PROVINCE LAB
 on:
   schedule:
-    - cron: "0 11,20 * * *"
+    - cron: "0 8,17 * * *"
+      timezone: "America/Argentina/Buenos_Aires"
   workflow_dispatch:
 permissions:
   contents: read
