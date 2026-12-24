@@ -77,26 +77,6 @@ footer{padding:35px 4vw 28px;border-top:1px solid var(--line);display:flex;justi
 /* Accessible language controls: full-size pointer and touch targets */
 .language-switch button{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;}
 
-.entry-gate{position:fixed;z-index:1000;inset:0;display:grid;place-items:center;padding:22px;background:rgba(3,5,7,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.entry-gate[hidden]{display:none}
-.entry-gate-panel{width:min(760px,100%);padding:clamp(25px,5vw,58px);border:1px solid #353b3b;background:linear-gradient(145deg,#111817,#080b0c);box-shadow:0 25px 100px #000b}
-.entry-gate-kicker,.entry-gate-foot{font:10px/1.6 var(--mono);letter-spacing:.16em;color:#8d9993}
-.entry-gate h1{margin:34px 0 16px;font-size:clamp(34px,6vw,66px);line-height:.98;font-weight:500;letter-spacing:-.065em;color:#f5f1e8}
-.entry-gate-copy{margin:0 0 30px;color:#aeb6b0;font:12px var(--mono);letter-spacing:.04em}
-.entry-gate-options{display:grid;gap:12px}
-.entry-choice{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:62px;padding:0 20px;border:1px solid;font:12px var(--mono);letter-spacing:.1em;text-align:left;transition:transform .2s,filter .2s,background .2s}
-.entry-choice span{font-size:20px}
-.entry-choice:hover{transform:translateX(5px);filter:brightness(1.2)}
-.entry-choice-green{color:#b8f5c5;border-color:#287b48;background:linear-gradient(90deg,#103d25,#0d2118)}
-.entry-choice-red{color:#ffb1b1;border-color:#8d3038;background:linear-gradient(90deg,#4a1119,#210c10);opacity:.72}
-.entry-choice-red:hover{opacity:1}
-.entry-gate-foot{margin:28px 0 0;color:#68736e}
-@media(max-width:520px){.entry-gate-panel{padding:25px 20px}.entry-gate h1{font-size:clamp(32px,9vw,48px)}.entry-choice{min-height:58px;font-size:10px;letter-spacing:.06em}}
-@media(prefers-reduced-motion:reduce){.entry-choice{transition:none}}
-
-
-.entry-gate-denied .entry-gate-copy{color:#ff7777;font-weight:700;letter-spacing:.06em}
-.entry-gate-denied .entry-choice-green{filter:saturate(.55);}
 </style>
 
 
@@ -376,20 +356,6 @@ a,button,summary,[role="button"]{cursor:url('/assets/yellow-pointer.svg') 3 2,po
 </style>
 </head>
 <body>
-
-<div id="vilanova-entry-gate" class="entry-gate" role="dialog" aria-modal="true" aria-labelledby="entry-gate-title" aria-describedby="entry-gate-copy">
-  <div class="entry-gate-panel">
-    <p class="entry-gate-kicker">VILANOVA GROUP® / ACCESS PROTOCOL 00093</p>
-    <h1 id="entry-gate-title">¿Usted es un robot,<br>un híbrido, o un simple humano?</h1>
-    <p id="entry-gate-copy" class="entry-gate-copy">Seleccione su naturaleza para continuar.</p>
-    <div class="entry-gate-options">
-      <button class="entry-choice entry-choice-green" type="button" data-entry-choice="ROBOT">SOY UN ROBOT <span>→</span></button>
-      <button class="entry-choice entry-choice-green" type="button" data-entry-choice="HYBRID">SOY UN HÍBRIDO <span>→</span></button>
-      <button class="entry-choice entry-choice-red" type="button" data-entry-choice="HUMAN">SOY UN SIMPLE HUMANO <span>!</span></button>
-    </div>
-    <p class="entry-gate-foot">IDENTITY CHECK / NO BIOLOGICAL ASSUMPTIONS REQUIRED</p>
-  </div>
-</div>
 
 <a class="skip-link" href="#main-content">SKIP TO CONTENT</a>
 <div id="reading-progress" role="progressbar" aria-label="Page reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
