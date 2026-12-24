@@ -8,6 +8,7 @@ const root = process.cwd();
 const htmlPath = resolve(root, "index.html");
 assert.ok(existsSync(htmlPath), "index.html must exist");
 const html = readFileSync(htmlPath, "utf8");
+const aiSolutionsSource = readFileSync(resolve(root, "ventures/index.html"), "utf8");
 const spaceGroteskFont = "family=Space+Grotesk:wght@400;500;600;700";
 const gstaticPreconnect = '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>';
 assert.ok(html.includes(spaceGroteskFont) && html.includes(gstaticPreconnect), "The homepage must load its declared Space Grotesk family with a font-file preconnect");
@@ -49,9 +50,9 @@ const siteContentHasReviewExport = auditScript.includes("exportReviewQueueCsv") 
   auditTests.includes("Formula-like") && reviewDocs.includes("--csv > influencer-review-queue.csv") &&
   workflow.includes("actions/upload-artifact@v4");
 
-const expectedSections = ["ecosystem", "ventures", "intelligence", "network", "ai-solutions"];
-const expectedNav = ["THE ECOSYSTEM", "VENTURES", "VILANOVA AI MEDIA", "VILANOVA AI SOLUTIONS", "NETWORK", "VILANOVA ID®", "FORMACIÓN 2027"];
-const expectedNavHrefs = ["/ecosistema/", "/ventures/", "/vilanova-ai-media/", "#ai-solutions", "/network/", "/id/", "/formacion/"];
+const expectedSections = ["ecosystem", "ventures", "intelligence", "network"];
+const expectedNav = ["THE ECOSYSTEM", "VENTURES", "VILANOVA AI MEDIA", "VILANOVA AI FABRIC", "NETWORK", "VILANOVA ID®", "FORMACIÓN 2027"];
+const expectedNavHrefs = ["/ecosistema/", "/ventures/", "/vilanova-ai-media/", "#ai-fabric", "/network/", "/id/", "/formacion/"];
 
 assert.match(html, /<html\s+lang="en"/i, "The document must be English");
 assert.ok(html.includes('class="hero-opportunity-link" href="#ecosystem"') && html.includes('"EXPLORE OPPORTUNITIES ↗":"EXPLORAR OPORTUNIDADES ↗"'), "The homepage hero must expose a bilingual route into the opportunity section");
@@ -116,26 +117,16 @@ assert.match(footerMatch[1], /^\s*<a href="mailto:strategy@vilanovagroup\.site">
 assert.ok(html.includes("VILANOVA AI MAP"), "The VILANOVA AI MAP brand must appear in the main page");
 assert.ok(html.includes('href="/mapa-ia/"'), "The main page must link to the approved VILANOVA AI MAP route");
 assert.ok(html.includes('class="ticker home-signal-ticker"'), "The homepage must use the restrained institutional signal strip");
-assert.ok(html.includes("Radar para") && html.includes("Vilanova Province Lab"), "The current homepage must present the new AI radar product language");
+assert.ok(html.includes('id="ai-fabric"') && !html.includes("Radar para") && !html.includes("Vilanova Province Lab"), "The homepage must retain AI FABRIC and omit the removed radar portfolio");
 assert.ok(html.includes("SIGNAL LOST / 2040") && html.includes("SEÑAL PERDIDA / 2040"), "The marquee status must display the bilingual lost-signal state");
 assert.ok(!html.includes("Apocalyptic technology signal"), "The replaced apocalyptic technology section must not be advertised as an active product");
 assert.ok(!/APOCALIPSIS 9:6|APOCALYPSE SIGNAL|scripture-marquee|errorBlink|class="error-code"/i.test(html), "Apocalyptic and blinking error treatments must not return to the homepage");
 assert.ok(!html.includes("APOCALIPSIS VERSION TECH"), "The replaced frontier-news edition line must not return");
-const riskGridStart = html.indexOf('<div class="risk-news-grid">');
-const riskGridEnd = html.indexOf('<div class="risk-watch-foot">', riskGridStart);
-assert.ok(riskGridStart >= 0 && riskGridEnd > riskGridStart, "The VILANOVA AI SOLUTIONS product grid must exist");
-const riskGrid = html.slice(riskGridStart, riskGridEnd);
-for (const product of ["Influence Radar AI","Vilanova Province Lab","Radar AI for Culture Business"]) {
-  assert.ok(riskGrid.includes(product), "The product grid must include " + product);
-}
-assert.ok(riskGrid.includes("Comunicadores Libres") && riskGrid.includes("https://libres.sbs"), "The product copy must identify Comunicadores Libres and its public site");
-assert.ok(riskGrid.includes("not connected") || riskGrid.includes("no conectadas"), "Unconnected social platforms must be clearly disclosed");
-assert.ok(riskGrid.includes("positive") || riskGrid.includes("positiva"), "Province Lab copy must disclose the approximate media tone dimension");
+assert.ok(!html.includes('id="ai-risk-watch"') && !html.includes('id="ai-solutions"') && !html.includes('id="ai-influence-radar"') && !html.includes('id="vilanova-province-lab"'),
+  "The pasted Radar and AI Solutions sections must be removed from the homepage");
 assert.ok(html.includes("https://wa.me/5491130538404") && html.includes("Poliqa"), "Poliqa must include the approved WhatsApp consultation link");
-assert.ok(html.includes('href="/docs/VILANOVA-PROVINCE-LAB.md"') && html.includes('href="/docs/RADAR-AI-CULTURE-BUSINESS.md"'),
-  "The new radar products must link to their scope and methodology documents");
 assert.ok(html.includes(".home-signal-ticker>span{display:flex") && html.includes("@media(forced-colors:active)"), "The signal strip must retain responsive and forced-colors styling");
-assert.match(html, /name="description" content="[^"]*VILANOVA AI SOLUTIONS/i, "Main SEO description must identify VILANOVA AI SOLUTIONS and its radar portfolio");
+assert.match(html, /name="description" content="[^"]*VILANOVA AI SOLUTIONS/i, "Main SEO description must identify VILANOVA AI SOLUTIONS and its retained prompt work");
 assert.match(html, /property="og:title" content="[^"]*VILANOVA AI SOLUTIONS/i, "Open Graph title must identify VILANOVA AI SOLUTIONS");
 assert.match(html, /name="twitter:title" content="[^"]*VILANOVA AI SOLUTIONS/i, "Twitter title must identify VILANOVA AI SOLUTIONS");
 assert.ok(html.includes('meta[property="og:description"]') && html.includes('meta[name="twitter:description"]'),
@@ -262,7 +253,7 @@ for (const route of sectionRoutes) {
   assert.match(heroPlate, /<svg\b[\s\S]*<title\b[\s\S]*<desc\b/i,
     "Each original hero plate must be a self-contained, described SVG: " + route.heroVisual);
   assert.ok(page.includes('<a class="route-home" href="/">← HOME / THE ECOSYSTEM</a>'), "Each section must use the bilingual home breadcrumb: " + route.path);
-  assert.ok(pageNav.includes('href="/#ai-solutions"'), "VILANOVA AI SOLUTIONS must link to its homepage anchor: " + route.path);
+  assert.ok(pageNav.includes('href="/#ai-fabric"'), "VILANOVA AI FABRIC must link to its homepage anchor: " + route.path);
   assert.ok(page.includes('<div id="cursor" aria-hidden="true"><span>SCAN</span></div>') && page.includes('id="yellow-native-pointer"') && page.includes("body{cursor:url('/assets/yellow-pointer.svg') 3 2,auto!important}") && page.includes("#cursor{display:none!important}"), "Every primary section must use the standard yellow arrow cursor: " + route.path);
   assert.ok(!pageNav.includes("/vilanova-ai-solutions/"), "Navigation must not link to the removed standalone AI Solutions route: " + route.path);
 }
@@ -281,20 +272,8 @@ for (const entry of mediaMarkupPages) {
     "The media signal caption must not be duplicated on " + entry.path);
 }
 const editorialCss = readFileSync(resolve(root, "assets/editorial-instrument.css"), "utf8");
-assert.ok(html.includes('<h2 id="solutions-heading">Signals.<br>Structure. Experiments.</h2>'),
-  "VILANOVA AI SOLUTIONS must describe its modules without promising unlimited execution");
-assert.ok(html.includes('<p class="solutions-deck reveal">Three experimental modules for structuring prompts, defining public-evidence standards and testing front-end code. Each module states its current scope; live feeds and external AI models are not implied when they are not connected.</p>'),
-  "The AI Solutions introduction must state the three module types and disclose disconnected live feeds and external models");
-assert.ok(html.includes('"Signals.":"Señales."') &&
-  html.includes('"Structure. Experiments.":"Estructura. Experimentos."') &&
-  html.includes('"Three experimental modules for structuring prompts, defining public-evidence standards and testing front-end code. Each module states its current scope; live feeds and external AI models are not implied when they are not connected.":"Tres módulos experimentales para estructurar prompts, definir criterios de evidencia pública y probar código front-end. Cada módulo informa su alcance actual; no se presume que haya flujos de datos en vivo ni modelos de IA externos conectados."'),
-  "The AI Solutions heading and scope statement must remain bilingual");
-assert.ok(!html.includes("Infinite execution.") && !html.includes("One sentence."),
-  "The AI Solutions section must not reintroduce its previous overpromising headline");
-assert.ok(editorialCss.includes("border-left: 2px solid rgba(141,43,58,.78);") &&
-  editorialCss.includes("padding: 8px 0 8px 16px;") &&
-  editorialCss.includes("font-size: clamp(15px, 4vw, 17px);"),
-  "The AI Solutions introduction must retain its responsive editorial accent and mobile typography");
+assert.ok(!html.includes('<h2 id="solutions-heading">') && !html.includes('class="solutions-deck reveal"'),
+  "The pasted AI Solutions section must be removed from the homepage");
 
 const opportunityPages = [
   { path: "index.html", page: html },
@@ -611,10 +590,15 @@ const aiSolutionsPages = [
 for (const entry of aiSolutionsPages) {
   assert.ok(entry.page.includes('href="/assets/editorial-instrument.css"'),
     "The shared AI Solutions design system must load on " + entry.path);
-  assert.ok(entry.page.includes('id="ai-solutions"') &&
-    entry.page.includes('class="radar-shell reveal"') &&
-    entry.page.includes('class="fabric-shell reveal"'),
-    "The AI Solutions modules must remain present on " + entry.path);
+  if (entry.path === "index.html") {
+    assert.ok(!entry.page.includes('id="ai-solutions"') && entry.page.includes('class="fabric-shell reveal"'),
+      "The homepage must retain AI FABRIC without the removed AI Solutions section");
+  } else {
+    assert.ok(entry.page.includes('id="ai-solutions"') &&
+      entry.page.includes('class="radar-shell reveal"') &&
+      entry.page.includes('class="fabric-shell reveal"'),
+      "The AI Solutions modules must remain present on " + entry.path);
+  }
 }
 const robotsPath = resolve(root, "robots.txt");
 const sitemapPath = resolve(root, "sitemap.xml");
@@ -673,9 +657,9 @@ const mapFooter = mapPage.match(/<footer>([\s\S]*?)<\/footer>/i);
 assert.ok(mapFooter && /^\s*<a href="mailto:strategy@vilanovagroup\.site">STRATEGY@VILANOVAGROUP\.SITE<\/a>\s*$/i.test(mapFooter[1]),
   "VILANOVA AI MAP footer must contain only the strategy email link");
 
-assert.ok(html.includes("INFLUENCE RADAR AI"), "Influence Radar AI module must exist");
+assert.ok(aiSolutionsSource.includes("INFLUENCE RADAR AI"), "Influence Radar AI must remain available on its existing section pages");
 assert.ok(html.includes("VILANOVA AI FABRIC"), "Vilanova AI Fabric module must exist");
-assert.ok(html.includes("LIVE FEED NOT CONNECTED"), "Influence Radar must not imply an unconnected live feed");
+assert.ok(aiSolutionsSource.includes("LIVE FEED NOT CONNECTED"), "Influence Radar must not imply an unconnected live feed");
 assert.ok(html.includes("DOWNSTREAM EXPANSION REQUIREMENT"), "AI Fabric must distinguish a local blueprint from model-generated expansion");
 assert.ok(html.includes("NO MODEL CONNECTED"), "AI Fabric must disclose that no model is connected");
 assert.ok(!html.includes("while(count<target"), "AI Fabric must not pad word counts by repeating generic sections");
@@ -693,7 +677,7 @@ assert.equal(evidenceLedger.schema_version, "1.0.0", "Evidence ledger version mu
 assert.ok(Array.isArray(evidenceLedger.events), "Evidence ledger events must be an array");
 assert.ok(existsSync(resolve(root, "scripts/validate-evidence-ledger.mjs")), "Evidence validator must exist");
 assert.ok(existsSync(resolve(root, "scripts/test-evidence-ledger.mjs")), "Evidence regression tests must exist");
-assert.ok(html.includes('href="https://github.com/leandrocuellarok-netizen/vilanovagroup.site/blob/main/docs/EVIDENCE-LEDGER.md"'), "The public site must link to its evidence protocol");
+assert.ok(aiSolutionsSource.includes('href="https://github.com/leandrocuellarok-netizen/vilanovagroup.site/blob/main/docs/EVIDENCE-LEDGER.md"'), "The existing AI Solutions pages must link to their evidence protocol");
 assert.ok(existsSync(resolve(root, "schemas/influencer-profile.schema.json")), "The public influencer profile schema must exist");
 assert.ok(existsSync(resolve(root, "data/influencer-profiles.json")), "The public influencer directory must exist");
 assert.ok(existsSync(resolve(root, "scripts/validate-influencer-profiles.mjs")), "The public influencer validator must exist");
@@ -702,11 +686,11 @@ assert.ok(existsSync(resolve(root, "scripts/audit-influencer-freshness.mjs")), "
 assert.ok(existsSync(resolve(root, "scripts/test-influencer-freshness.mjs")), "The public influencer freshness audit tests must exist");
 assert.ok(existsSync(resolve(root, "docs/PROFILE-REVIEW-CADENCE.md")), "The profile review cadence must be documented");
 assert.ok(siteContentHasReviewExport, "Spreadsheet-safe review queue export and CI artifact must remain wired and documented");
-assert.ok(html.includes("PROFILE-REVIEW-CADENCE.md"), "The public site must link to the profile review cadence");
+assert.ok(aiSolutionsSource.includes("PROFILE-REVIEW-CADENCE.md"), "The existing AI Solutions pages must link to the profile review cadence");
 assert.ok(existsSync(resolve(root, "scripts/build-commercial-intelligence.mjs")), "Commercial intelligence report builder must exist");
 assert.ok(existsSync(resolve(root, "scripts/test-commercial-intelligence.mjs")), "Commercial intelligence regression tests must exist");
 assert.ok(existsSync(resolve(root, "docs/COMMERCIAL-INTELLIGENCE-REPORT.md")), "Commercial intelligence report standard must exist");
-assert.ok(html.includes('href="https://github.com/leandrocuellarok-netizen/vilanovagroup.site/blob/main/docs/COMMERCIAL-INTELLIGENCE-REPORT.md"'), "The public site must link to the commercial intelligence standard");
+assert.ok(aiSolutionsSource.includes('href="https://github.com/leandrocuellarok-netizen/vilanovagroup.site/blob/main/docs/COMMERCIAL-INTELLIGENCE-REPORT.md"'), "The existing AI Solutions pages must link to the commercial intelligence standard");
 assert.ok(workflow.includes("node scripts/build-commercial-intelligence.mjs --json") && workflow.includes("commercial-intelligence-report"), "Commercial intelligence JSON/CSV artifact must be wired into CI");
 assert.ok(commercialBuilder.includes("commercialEventKey") && commercialBuilder.includes("duplicate_source_event") &&
   commercialTests.includes("tracking-parameter duplicate") && commercialDocs.includes("Source-level deduplication"),
@@ -724,7 +708,7 @@ assert.ok(providerTestsSource.includes("synthetic-secret-must-never-be-stored") 
   "Provider regression tests must cover credential leakage and duplicate records");
 assert.ok(providerDocs.includes("Research checked") && providerDocs.includes("No provider is connected"),
   "Provider readiness assessment must state its review date and unconnected status");
-assert.ok(html.includes('href="https://github.com/leandrocuellarok-netizen/vilanovagroup.site/blob/main/docs/DATA-PROVIDER-READINESS.md"'),
+assert.ok(aiSolutionsSource.includes('href="https://github.com/leandrocuellarok-netizen/vilanovagroup.site/blob/main/docs/DATA-PROVIDER-READINESS.md"'),
   "Influence Radar must link to the provider readiness assessment");
 
 const gdeltAdapterPath = resolve(root, "scripts/gdelt-doc-adapter.mjs");
@@ -818,7 +802,7 @@ const influencerDirectory = JSON.parse(readFileSync(resolve(root, "data/influenc
 assert.equal(influencerSchema.$schema, "https://json-schema.org/draft/2020-12/schema", "Influencer profile schema must declare JSON Schema 2020-12");
 assert.equal(influencerDirectory.schema_version, "1.0.0", "Influencer directory version must be explicit");
 assert.ok(Array.isArray(influencerDirectory.profiles), "Influencer directory profiles must be an array");
-assert.ok(html.includes('href="https://github.com/leandrocuellarok-netizen/vilanovagroup.site/blob/main/docs/ARGENTINA-INFLUENCER-DIRECTORY.md"'), "The public site must link to the Argentina influencer directory protocol");
+assert.ok(aiSolutionsSource.includes('href="https://github.com/leandrocuellarok-netizen/vilanovagroup.site/blob/main/docs/ARGENTINA-INFLUENCER-DIRECTORY.md"'), "The existing AI Solutions pages must link to the Argentina influencer directory protocol");
 
 const ecosystemProfilePage = readFileSync(resolve(root, "ecosistema/index.html"), "utf8");
 const editorialStyles = readFileSync(resolve(root, "assets/editorial-instrument.css"), "utf8");
@@ -926,40 +910,13 @@ assert.ok(html.includes('href="https://github.com/leandrocuellarok-netizen/vilan
 assert.ok(workflow.includes("node scripts/validate-media-ownership-registry.mjs") && workflow.includes("node scripts/test-media-ownership-registry.mjs"), "Media ownership validation and tests must run in CI");
 
 
-const solutionsIndex = html.match(/<nav class="solutions-index reveal" aria-label="VILANOVA AI SOLUTIONS modules">([\s\S]*?)<\/nav>/i);
-assert.ok(solutionsIndex, "VILANOVA AI SOLUTIONS must provide a direct module index");
-const solutionCards = [...solutionsIndex[1].matchAll(/<a class="solutions-index-card" href="([^"]+)">([\s\S]*?)<\/a>/gi)]
-  .map(([, href, card]) => ({ href, title: card.match(/<h3>([\s\S]*?)<\/h3>/i)?.[1]?.trim() }));
-assert.deepEqual(solutionCards, [
-  { href: "#ai-influence-radar", title: "INFLUENCE RADAR AI" },
-  { href: "#ai-fabric", title: "VILANOVA AI FABRIC" },
-  { href: "#vilanova-province-lab", title: "VILANOVA PROVINCE LAB" }
-], "The module index must link to the three current AI Solutions modules in the approved order");
-assert.ok(html.includes('id="ai-influence-radar"') && html.includes('id="ai-fabric"') && html.includes('id="vilanova-province-lab"'),
-  "Every AI Solutions index destination must have a stable unique anchor");
-const aiSolutionsStart = html.indexOf('<section id="ai-solutions"');
-const solutionsIndexPosition = html.indexOf('<nav class="solutions-index reveal"');
-const radarPosition = html.indexOf('id="ai-influence-radar"');
-assert.ok(aiSolutionsStart >= 0 && aiSolutionsStart < solutionsIndexPosition && solutionsIndexPosition < radarPosition,
-  "The module index must appear inside VILANOVA AI SOLUTIONS before the first module");
-for (const [source, target] of [
-  ["PUBLIC EVIDENCE", "EVIDENCIA PÚBLICA"],
-  ["Review public signals with source attribution and explicit uncertainty.", "Revisá señales públicas con atribución de fuentes e incertidumbre explícita."],
-  ["PROMPT ARCHITECTURE", "ARQUITECTURA DE PROMPTS"],
-  ["Turn a Spanish brief into a structured English prompt blueprint in the local prototype.", "Convertí una idea en español en un esquema estructurado de instrucciones en inglés dentro del prototipo local."],
-  ["REGIONAL MEDIA OBSERVATORY", "OBSERVATORIO DE MEDIOS REGIONALES"],
-  ["Observe regional media coverage, topics and political communication with source-linked evidence.", "Observá la cobertura mediática regional, sus temas y la comunicación política con evidencia enlazada."],
-  ["OPEN MODULE ↗", "ABRIR MÓDULO ↗"]
-]) {
-  assert.ok(html.includes(JSON.stringify(source) + ":" + JSON.stringify(target)),
-    "AI Solutions module index must include its Spanish translation: " + source);
-}
-assert.ok(html.includes("document.querySelector('.solutions-index')?.setAttribute('aria-label',spanish?'Módulos de VILANOVA AI SOLUTIONS':'VILANOVA AI SOLUTIONS modules')"),
-  "AI Solutions module navigation must update its accessible label with the selected language");
+assert.ok(html.includes('id="ai-fabric"') && html.includes("VILANOVA AI FABRIC") &&
+  !html.includes('class="solutions-index reveal"'),
+  "The homepage navigation must point to the retained AI FABRIC panel without the removed module index");
 assert.ok(!html.includes('class="action-studio"') && !html.includes('id="lab-preview"') && !html.includes('id="vilanova-code-lab"'),
   "The retired Code Lab interface and runtime must not remain");
-assert.ok(html.includes('id="vilanova-province-lab"') && html.includes("La puntuación automática de tono aún no está habilitada"),
-  "Province Lab must show its current development status and media-tone limitation");
+assert.ok(!html.includes('id="vilanova-province-lab"'),
+  "The pasted Province Lab section must not remain on the homepage");
 assert.ok(editorialStyles.includes(".solutions-index-card") &&
   editorialStyles.includes("@media (max-width: 900px)") &&
   editorialStyles.includes("@media (max-width: 760px)") &&

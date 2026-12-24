@@ -3,17 +3,17 @@ import { readFileSync } from "node:fs";
 
 const css = readFileSync("assets/editorial-instrument.css", "utf8");
 const pages = {
-  "index.html": ["/ecosistema/", "/ventures/", "/vilanova-ai-media/", "#ai-solutions", "/network/", "/id/", "/formacion/"],
-  "ecosistema/index.html": ["/ecosistema/", "/ventures/", "/vilanova-ai-media/", "/#ai-solutions", "/network/"],
-  "ventures/index.html": ["/ecosistema/", "/ventures/", "/vilanova-ai-media/", "/#ai-solutions", "/network/"],
-  "vilanova-ai-media/index.html": ["/ecosistema/", "/ventures/", "/vilanova-ai-media/", "/#ai-solutions", "/network/"],
-  "network/index.html": ["/ecosistema/", "/ventures/", "/vilanova-ai-media/", "/#ai-solutions", "/network/"]
+  "index.html": ["/ecosistema/", "/ventures/", "/vilanova-ai-media/", "#ai-fabric", "/network/", "/id/", "/formacion/"],
+  "ecosistema/index.html": ["/ecosistema/", "/ventures/", "/vilanova-ai-media/", "/#ai-fabric", "/network/"],
+  "ventures/index.html": ["/ecosistema/", "/ventures/", "/vilanova-ai-media/", "/#ai-fabric", "/network/"],
+  "vilanova-ai-media/index.html": ["/ecosistema/", "/ventures/", "/vilanova-ai-media/", "/#ai-fabric", "/network/"],
+  "network/index.html": ["/ecosistema/", "/ventures/", "/vilanova-ai-media/", "/#ai-fabric", "/network/"]
 };
 const labels = [
   "THE ECOSYSTEM",
   "VENTURES",
   "VILANOVA AI MEDIA",
-  "VILANOVA AI SOLUTIONS",
+  "VILANOVA AI FABRIC",
   "NETWORK"
 ];
 
