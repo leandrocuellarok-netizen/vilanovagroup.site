@@ -31,9 +31,56 @@ footer hr{margin:0 0 18px}
 .contact{text-align:center;margin:22px 0 26px;color:var(--wine);font-size:14px;line-height:1.5}
 .legal{border-top:1px solid var(--line);padding-top:14px;font-size:12px}
 @media(max-width:700px){header{padding-top:20px}.directory{grid-template-columns:1fr;column-gap:0}.project{padding:13px 0}.project a{font-size:17px}main{padding-top:12px}}
+.world-clock{position:fixed;z-index:20;top:10px;left:12px;width:230px;padding:7px 9px;background:rgba(255,255,255,.96);border:1px solid #e4dadd;color:#5a1024;font-family:Arial,sans-serif;box-shadow:0 2px 8px rgba(30,0,10,.05)}
+.world-clock-title{font-size:8px;letter-spacing:.12em;font-weight:700;margin-bottom:5px;color:#5a1024}
+.world-clock-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;row-gap:3px}
+.world-clock-grid span{display:flex;justify-content:space-between;gap:5px;white-space:nowrap;font-size:9px;line-height:1.25;color:#5a1024}
+.world-clock-grid time{font-variant-numeric:tabular-nums;font-weight:700}
+@media(max-width:700px){.world-clock{top:7px;left:7px;width:196px;padding:5px 7px}.world-clock-title{font-size:7px}.world-clock-grid span{font-size:8px}}
 </style>
 </head>
 <body>
+<aside class="world-clock" aria-label="Reloj internacional">
+<div class="world-clock-title">HORARIOS INTERNACIONALES</div>
+<div class="world-clock-grid" id="world-clock-grid">
+<span>ARG <time data-zone="America/Argentina/Buenos_Aires">--:--</time></span>
+<span>CH <time data-zone="America/Santiago">--:--</time></span>
+<span>MÉX <time data-zone="America/Mexico_City">--:--</time></span>
+<span>COL <time data-zone="America/Bogota">--:--</time></span>
+<span>REINO UNIDO <time data-zone="Europe/London">--:--</time></span>
+<span>ESPAÑA <time data-zone="Europe/Madrid">--:--</time></span>
+<span>ITALIA <time data-zone="Europe/Rome">--:--</time></span>
+<span>JAPÓN <time data-zone="Asia/Tokyo">--:--</time></span>
+<span>CHINA <time data-zone="Asia/Shanghai">--:--</time></span>
+<span>SUDÁFRICA <time data-zone="Africa/Johannesburg">--:--</time></span>
+<span>INDIA <time data-zone="Asia/Kolkata">--:--</time></span>
+<span>AUSTRALIA <time data-zone="Australia/Sydney">--:--</time></span>
+<span>NUEVA ZELANDA <time data-zone="Pacific/Auckland">--:--</time></span>
+</div>
+</aside>
+<script>
+(function(){
+ const grid=document.getElementById('world-clock-grid');
+ if(!grid)return;
+ const items=Array.from(grid.children);
+ function update(){
+  const now=new Date();
+  items.forEach(item=>{
+   const time=item.querySelector('time');
+   const zone=time.dataset.zone;
+   time.textContent=new Intl.DateTimeFormat('es-AR',{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(now);
+   const parts=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now);
+   const hour=Number(parts.find(p=>p.type==='hour').value);
+   const minute=Number(parts.find(p=>p.type==='minute').value);
+   item.dataset.minutes=String(hour*60+minute).padStart(4,'0');
+  });
+  items.sort((a,b)=>a.dataset.minutes.localeCompare(b.dataset.minutes));
+  items.forEach(item=>grid.appendChild(item));
+ }
+ update();
+ setInterval(update,15000);
+})();
+</script>
 <header>
 <img class="logo" src="/assets/LOGOVILANOVAGROUP.png" alt="Logotipo de Vilanova Group">
 <p class="address">Belén de Escobar, Provincia de Buenos Aires (Argentina)</p>
