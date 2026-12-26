@@ -2,23 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://vilanovagroup.site/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://vilanovagroup.site/mapa-ia/</loc>
-  </url>
-  <url>
-    <loc>https://vilanovagroup.site/network/</loc>
-  </url>
-  <url>
-    <loc>https://vilanovagroup.site/vilanova-ai-media/</loc>
-  </url>
-  <url>
-    <loc>https://vilanovagroup.site/ventures/</loc>
-  </url>
-  <url>
-    <loc>https://vilanovagroup.site/ecosistema/</loc>
-  </url>
-  <url>
-    <loc>https://vilanovagroup.site/formacion/</loc>
+    <loc>https://vilanovagroup.site/id/legal/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
 </urlset>
